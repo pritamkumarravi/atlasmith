@@ -66,13 +66,16 @@ cd pipeline
 
 # 4. composite: the 4500 x 5400 atlas page (build/vof/atlas.png) and parchment-free art for the tee
 ../.venv/bin/python composite.py
+../.venv/bin/python composite.py --placeholders   # same page with code-drawn stand-in art, for the site's slider
 
 # 5. export: tee, poster, mockups, web previews, with print checks
 ../.venv/bin/python export.py
 ```
 
 The frozen assets are committed, so steps 1, 2, 4 and 5 reproduce the page without a GPU.
-Open `web/index.html` for the gallery. It is a static page with no backend.
+Open `web/index.html` for the gallery. It is a static page with no backend. A before/after slider at the top
+compares the same page rendered two ways: with simple code-drawn stand-in art (`composite.py --placeholders`), and
+with the frozen Klein assets. Geometry, labels and layout are identical, so the only difference is what the model painted.
 
 ## Print exports
 

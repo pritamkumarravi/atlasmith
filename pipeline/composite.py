@@ -6,7 +6,9 @@ stroke is >= 5 px for print-on-demand. Same inputs always give the same page (fi
 If an asset PNG is missing from assets/, a plain code-drawn placeholder is used and a warning
 is printed, so the pipeline runs end to end before the Klein pack is frozen.
 
-Out: build/vof/atlas.png (RGBA, opaque paper inside the outer rule, transparent outside)
+Out: build/vof/atlas.png (RGBA, opaque paper inside the outer rule, transparent outside),
+     build/vof/atlas_art.png (tee artwork, no parchment fill)
+     --placeholders: build/vof/atlas_code_only.png, the same page with code-drawn stand-in art only
 """
 import json
 import math
@@ -61,11 +63,12 @@ def P(x, y):
 
 # --- assets -------------------------------------------------------------------
 MISSING = []
+FORCE_PLACEHOLDERS = False   # --placeholders: code-drawn stand-ins only, for the before/after comparison
 
 
 def asset(name):
     p = ASSETS / f"{name}.png"
-    if p.exists():
+    if p.exists() and not FORCE_PLACEHOLDERS:
         return Image.open(p).convert("RGBA")
     MISSING.append(name)
     return placeholder(name)
@@ -567,6 +570,13 @@ def main():
 
     # parchment page (poster) and the same artwork with no parchment fill (tee)
     page = build(page_background())
+    if FORCE_PLACEHOLDERS:
+        # same seed, layout and geometry; only the art differs. Used for the site's before/after slider.
+        out = BUILD / "atlas_code_only.png"
+        page.save(out, dpi=(300, 300))
+        print("code-drawn stand-ins for:", ", ".join(sorted(set(MISSING))))
+        print("wrote", out)
+        return
     build(Image.new("RGBA", (PAGE_W, PAGE_H), (0, 0, 0, 0)), strip=True).save(BUILD / "atlas_art.png", dpi=(300, 300))
 
     out = BUILD / "atlas.png"
@@ -578,4 +588,6 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    FORCE_PLACEHOLDERS = "--placeholders" in sys.argv
     main()

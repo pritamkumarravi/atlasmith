@@ -109,37 +109,73 @@ def main():
     for old in WEB.glob("*.jpg"):          # previews are WebP now
         old.unlink()
     webp = dict(quality=80, method=6)
-    page_rgb.resize((1500, 1800), Image.LANCZOS).save(WEB / "atlas.webp", **webp)
+    (WEB / "atlas.webp").unlink(missing_ok=True)   # the slider's "after" image is the page preview now
+    slider_pair()
     im = Image.open(BUILD / "base.png").convert("RGB")
-    im.resize((1500, round(1500 * im.height / im.width)), Image.LANCZOS).save(WEB / "base.webp", **webp)
+    im.resize((1400, round(1400 * im.height / im.width)), Image.LANCZOS).save(WEB / "base.webp", quality=72, method=6)
     mt.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee.webp", **webp)
     ml.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee_light.webp", **webp)
     mp.resize((1200, 960), Image.LANCZOS).save(WEB / "mockup_poster.webp", **webp)
     # detail crop at full resolution: Ghangaria and the mouth of the valley
-    page_rgb.crop((1300, 1500, 2700, 2500)).save(WEB / "detail.webp", quality=84, method=6)
+    page_rgb.crop((1300, 1500, 2700, 2500)).save(WEB / "detail.webp", quality=74, method=6)
     pack = asset_sheet()
     print("asset sheet:", pack or "no frozen assets yet")
     print("wrote", OUT)
 
 
-ASSET_ORDER = ["anchor", "tex_meadow", "tex_forest", "tex_rock", "tex_water",
+def webp_under(im, path, limit_kb=400, q=84):
+    """save as WebP at the highest quality that stays under limit_kb"""
+    while True:
+        im.save(path, quality=q, method=6)
+        if path.stat().st_size <= limit_kb * 1024 or q <= 40:
+            return q
+        q -= 4
+
+
+def slider_pair(width=1600):
+    """before/after previews for the site: identical size and crop, so the divider lines up exactly.
+    before = composite.py --placeholders (code-drawn stand-ins), after = the page with the frozen Klein art."""
+    pair = [("atlas_code_only.png", "before.webp"), ("atlas.png", "after.webp")]
+    if not (BUILD / pair[0][0]).exists():
+        print("slider: run `composite.py --placeholders` first; skipped")
+        return
+    ims = []
+    for src, dst in pair:
+        pg = Image.open(BUILD / src).convert("RGBA")
+        flat = Image.new("RGB", pg.size, MAT)
+        flat.paste(pg, mask=pg.split()[3])
+        ims.append((flat.resize((width, round(width * flat.height / flat.width)), Image.LANCZOS), WEB / dst))
+    # one shared quality for both halves, so encoding never differs across the divider
+    q = min(webp_under(im, path, limit_kb=380) for im, path in ims)
+    for im, path in ims:
+        im.save(path, quality=q, method=6)
+        print(f"slider: {path.name} {im.width}x{im.height} q{q} {path.stat().st_size // 1024} KiB")
+
+
+# the nine assets that appear on the page (the anchor is only the style reference, so it is not shown)
+ASSET_ORDER = ["tex_meadow", "tex_forest", "tex_rock", "tex_water",
                "icon_peak", "icon_tree", "icon_camp", "border", "cartouche"]
 
 
-def asset_sheet(cell=360, cols=5):
-    """Contact sheet of the frozen Klein pack for the gallery (web/img/assets.jpg)."""
-    from common import ASSETS
+def asset_sheet(cell=300, cols=5, label_h=56):
+    """Labelled contact sheet of the frozen Klein pack (web/img/assets.webp)."""
+    from PIL import ImageFont
+    from common import ASSETS, ROOT
     have = [n for n in ASSET_ORDER if (ASSETS / f"{n}.png").exists()]
     if not have:
         return None
+    f = ImageFont.truetype(str(ROOT / "fonts" / "IMFeENit28P.ttf"), 30)
     rows = (len(have) + cols - 1) // cols
-    sheet = Image.new("RGB", (cols * cell, rows * cell), (255, 255, 255))
+    sheet = Image.new("RGB", (cols * cell, rows * (cell + label_h)), (255, 255, 255))
+    d = ImageDraw.Draw(sheet)
     for i, n in enumerate(have):
         im = Image.open(ASSETS / f"{n}.png").convert("RGBA")
-        im.thumbnail((cell - 40, cell - 40), Image.LANCZOS)
+        im.thumbnail((cell - 36, cell - 36), Image.LANCZOS)
         tile = Image.new("RGBA", (cell, cell), (255, 255, 255, 255))
         tile.alpha_composite(im, ((cell - im.width) // 2, (cell - im.height) // 2))
-        sheet.paste(tile.convert("RGB"), ((i % cols) * cell, (i // cols) * cell))
+        x, y = (i % cols) * cell, (i // cols) * (cell + label_h)
+        sheet.paste(tile.convert("RGB"), (x, y))
+        d.text((x + cell / 2, y + cell + 8), n, font=f, fill=(72, 50, 32), anchor="mt")
     out = WEB / "assets.webp"
     sheet.save(out, quality=82, method=6)
     return out
