@@ -58,10 +58,10 @@ def mockup_tee(design, shirt=(38, 44, 52), bg_col=(226, 222, 214)):
     d.chord([cx - 240, 120, cx + 240, 400], 0, 180, fill=bg_col + (255,))      # neckline
     d.arc([cx - 250, 110, cx + 250, 410], 0, 180, fill=tuple(int(c * 0.7) for c in shirt), width=26)
     shadowed(bg, body, (0, 0), blur=30, off=(0, 18), alpha=80)
-    art = design.resize((640, 768), Image.LANCZOS)
+    art = design.resize((760, 912), Image.LANCZOS)                  # ~80% of the torso so the design reads
     a = np.asarray(art).copy()
     a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
-    bg.alpha_composite(Image.fromarray(a, "RGBA"), (cx - 320, 520))
+    bg.alpha_composite(Image.fromarray(a, "RGBA"), (cx - 380, 470))
     return bg.convert("RGB")
 
 
@@ -116,8 +116,10 @@ def main():
     mt.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee.webp", **webp)
     ml.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee_light.webp", **webp)
     mp.resize((1200, 960), Image.LANCZOS).save(WEB / "mockup_poster.webp", **webp)
-    # detail crop at full resolution: Ghangaria and the mouth of the valley
-    page_rgb.crop((1300, 1500, 2700, 2500)).save(WEB / "detail.webp", quality=74, method=6)
+    # two close-ups for the site, 4:3 each: the valley label over the meadow, and the Klein border + cartouche
+    (WEB / "detail.webp").unlink(missing_ok=True)
+    for box, name in [((1500, 1450, 3500, 2950), "detail_valley.webp"), ((100, 0, 3100, 2250), "detail_frame.webp")]:
+        webp_under(page_rgb.crop(box).resize((1200, 900), Image.LANCZOS), WEB / name, limit_kb=250)
     pack = asset_sheet()
     print("asset sheet:", pack or "no frozen assets yet")
     print("wrote", OUT)

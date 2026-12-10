@@ -13,7 +13,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink);
          font: 19px/1.55 "Fell", Georgia, serif; }
-  header, section, footer { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header, section, footer { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   header { padding-top: 28px; padding-bottom: 4px; }
   h1 { font: 400 64px/1.05 "FellSC", Georgia, serif; margin: 0 0 8px; letter-spacing: .01em; }
   h2 { font: 400 32px/1.2 "FellSC", Georgia, serif; margin: 0 0 6px; }
@@ -21,9 +21,14 @@
   section { padding-top: 56px; padding-bottom: 8px; }
   section + section { border-top: 1px solid var(--rule); margin-top: 48px; }
   .step { font: italic 16px "Fell", serif; color: var(--accent); margin: 0 0 4px; }
-  p { max-width: 44em; }
+  p { max-width: 70ch; }
   figure { margin: 20px 0 0; }
   figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+  /* tall single images: fit one screen, centred, aspect kept */
+  figure.fit { text-align: center; }
+  figure.fit img { width: auto; max-width: 100%; max-height: 60vh; margin: 0 auto; }
+  .full { font-size: 16px; margin: 6px 0 0; text-align: center; }
+  .pair img { max-height: 55vh; width: auto; max-width: 100%; margin: 0 auto; }
   figcaption { font-style: italic; font-size: 16px; color: var(--muted); margin-top: 8px; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
   .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; }
@@ -59,11 +64,16 @@
   .names { columns: 3; column-gap: 24px; padding: 0; margin: 12px 0 0; list-style: none; font-style: italic; }
   .names code { font-style: normal; }
 
+  @media (max-width: 699px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair img { width: 100%; max-height: none; }
+  }
   @media (max-width: 760px) {
     header { padding-top: 24px; }
     h1 { font-size: 44px; }
     .lede { font-size: 19px; }
-    .pair, .trio { grid-template-columns: 1fr; }
+    .trio { grid-template-columns: 1fr; }
+    .trio img { width: auto; max-width: 100%; max-height: 70vh; margin: 0 auto; }
     .names { columns: 2; }
     .ba-tag { font-size: 12px; top: 8px; padding: 3px 7px; }
     .ba-tag.left { left: 8px; } .ba-tag.right { right: 8px; }
@@ -89,9 +99,8 @@
       <span class="ba-tag left" aria-hidden="true">Before: code only</span>
       <span class="ba-tag right" aria-hidden="true">After: with FLUX 3 Image Klein art</span>
     </div>
+    <figcaption class="ba-help">Drag to see what the model painted: the border, cartouche, icons and textures.</figcaption>
     <p class="ba-links"><a href="img/after.webp" target="_blank" rel="noopener">View full size</a></p>
-    <figcaption class="ba-help">Drag the divider, or focus it and use the arrow keys. The geometry, labels and layout are
-      identical on both sides; only the art changes.</figcaption>
   </figure>
 </section>
 
@@ -102,7 +111,7 @@
     hillshade and every label. FLUX 3 Image Klein, run through Diffusers on Modal, painted only the nine art assets below,
     in one locked style against a single anchor image. They were generated once, picked by eye and frozen; the pipeline
     never calls the model again.</p>
-  <figure><img src="img/assets.webp" width="1500" height="712" loading="lazy"
+  <figure class="fit"><img src="img/assets.webp" width="1500" height="712" loading="lazy"
        alt="Contact sheet of the nine frozen Klein assets: meadow, forest, rock and water textures; peak, tree and camp icons; the page border; and the title cartouche.">
     <figcaption>The frozen pack, as committed in <code>assets/</code>.</figcaption></figure>
   <ul class="names">
@@ -125,9 +134,10 @@
     The Copernicus 30 m elevation model gives the hillshade and contours. Land cover is approximated from elevation
     bands and slope, not from survey data. The red dashes are the real trail from Govindghat through Pulna and
     Ghangaria into the valley.</p>
-  <figure><img src="img/base.webp" width="1400" height="1628" loading="lazy"
+  <figure class="fit"><img src="img/base.webp" width="1400" height="1628" loading="lazy"
        alt="Plain cartographic base map of the Valley of Flowers region with trails, rivers, contours and hillshade">
-    <figcaption>Deterministic base map: 3600 × 4186 px at 4.8 m per pixel.</figcaption></figure>
+    <figcaption>Deterministic base map: 3600 × 4186 px at 4.8 m per pixel.</figcaption>
+    <p class="full"><a href="img/base.webp" target="_blank" rel="noopener">View full size</a></p></figure>
 </section>
 
 <section>
@@ -136,9 +146,14 @@
   <p>Land cover is filled with the tiled textures through masks, with the hillshade multiplied on top.
     Trails, rivers and contours are vector strokes, icons sit on real peaks and camps, and every word is set in
     IM Fell English, following the OpenStreetMap name tags.</p>
-  <figure><img src="img/detail.webp" width="1400" height="1000" loading="lazy"
-       alt="Full-resolution detail of Ghangaria and the mouth of the Valley of Flowers">
-    <figcaption>Full-resolution detail: Ghangaria and the mouth of the valley.</figcaption></figure>
+  <div class="pair">
+    <figure><img src="img/detail_valley.webp" width="1200" height="900" loading="lazy"
+         alt="Close-up of the Valley of Flowers label curving over the painted meadow, with Ghangaria, Hemkund and the red trail below">
+      <figcaption>The valley label on the painted meadow, above Ghangaria.</figcaption></figure>
+    <figure><img src="img/detail_frame.webp" width="1200" height="900" loading="lazy"
+         alt="Close-up of the top-left corner: the Klein floral border and the scroll cartouche with the title set in IM Fell English">
+      <figcaption>The Klein border and cartouche; the title is a real font.</figcaption></figure>
+  </div>
 </section>
 
 <section>
@@ -189,6 +204,7 @@
   };
   let dragging = false;
   frame.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") e.preventDefault();   // stop mousedown from moving focus off the range
     dragging = true;
     frame.setPointerCapture(e.pointerId);
     fromX(e.clientX);
