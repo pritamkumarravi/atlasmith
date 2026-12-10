@@ -14,7 +14,7 @@
   body { margin: 0; background: var(--paper); color: var(--ink);
          font: 19px/1.55 "Fell", Georgia, serif; }
   header, section, footer { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  header { padding-top: 56px; padding-bottom: 20px; }
+  header { padding-top: 28px; padding-bottom: 4px; }
   h1 { font: 400 64px/1.05 "FellSC", Georgia, serif; margin: 0 0 8px; letter-spacing: .01em; }
   h2 { font: 400 32px/1.2 "FellSC", Georgia, serif; margin: 0 0 6px; }
   .lede { font-style: italic; font-size: 22px; color: var(--muted); max-width: 46em; margin: 0; }
@@ -33,7 +33,10 @@
            font-size: 15px; color: var(--muted); }
 
   /* before / after slider */
-  .ba { max-width: 760px; margin: 28px auto 0; }
+  /* fit the viewport: height = width x 1.2 (1600x1920), capped at 78vh, so the whole image shows */
+  .ba { width: min(100%, 760px, calc(78vh * 1600 / 1920)); margin: 12px auto 0; }
+  @supports (height: 1dvh) { .ba { width: min(100%, 760px, calc(78dvh * 1600 / 1920)); } }
+  .ba-links { text-align: center; margin: 8px 0 0; font-size: 16px; }
   .ba-frame { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #f3ecdc;
               aspect-ratio: 1600 / 1920; cursor: ew-resize; touch-action: pan-y; user-select: none;
               -webkit-user-select: none; --pos: 50%; }
@@ -57,7 +60,7 @@
   .names code { font-style: normal; }
 
   @media (max-width: 760px) {
-    header { padding-top: 36px; }
+    header { padding-top: 24px; }
     h1 { font-size: 44px; }
     .lede { font-size: 19px; }
     .pair, .trio { grid-template-columns: 1fr; }
@@ -70,8 +73,7 @@
 <body>
 <header>
   <h1>Valley of Flowers</h1>
-  <p class="lede">A trek turned into a hand-drawn atlas page, ready to print on a tee or a poster.
-    Code draws the real geography, an image model paints only the art, and every label is set in a real typeface.</p>
+  <p class="lede">Real geography drawn by code, art painted by FLUX 3 Image Klein, ready to print.</p>
 </header>
 
 <section style="padding-top: 8px">
@@ -87,6 +89,7 @@
       <span class="ba-tag left" aria-hidden="true">Before: code only</span>
       <span class="ba-tag right" aria-hidden="true">After: with FLUX 3 Image Klein art</span>
     </div>
+    <p class="ba-links"><a href="img/after.webp" target="_blank" rel="noopener">View full size</a></p>
     <figcaption class="ba-help">Drag the divider, or focus it and use the arrow keys. The geometry, labels and layout are
       identical on both sides; only the art changes.</figcaption>
   </figure>
@@ -157,7 +160,7 @@
 
 <section>
   <p class="step">The build</p>
-  <h2>Claude Code built the pipeline, Klein paints the art</h2>
+  <h2>I built it with Claude Code</h2>
   <p>Five scripts run in order: fetch, base map, art assets, composite, export. Only the art step uses a GPU,
     once, on Modal, through Diffusers. Everything else is deterministic Python on a laptop, so the same inputs always
     give the same page. This is a keepsake, not a navigation tool.</p>
