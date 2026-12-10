@@ -1,0 +1,7 @@
+requests
+numpy
+scipy
+pillow
+rasterio
+contourpy
+modal

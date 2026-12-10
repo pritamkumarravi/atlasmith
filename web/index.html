@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlasmith · Valley of Flowers</title>
+<style>
+  @font-face { font-family: "Fell"; src: url("fonts/IMFeENrm28P.ttf"); }
+  @font-face { font-family: "Fell"; font-style: italic; src: url("fonts/IMFeENit28P.ttf"); }
+  @font-face { font-family: "FellSC"; src: url("fonts/IMFeENsc28P.ttf"); }
+  :root { --paper: #eee3c8; --ink: #48321f; --muted: #7a6249; --rule: #c9b48f; --accent: #a4261c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 19px/1.55 "Fell", Georgia, serif; }
+  header, section, footer { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 64px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+  h1 { font: 400 64px/1.05 "FellSC", Georgia, serif; margin: 0 0 8px; letter-spacing: .01em; }
+  h2 { font: 400 32px/1.2 "FellSC", Georgia, serif; margin: 0 0 6px; }
+  .lede { font-style: italic; font-size: 22px; color: var(--muted); max-width: 46em; margin: 0; }
+  section { padding-top: 56px; padding-bottom: 8px; }
+  .step { font: italic 16px "Fell", serif; color: var(--accent); margin: 0 0 4px; }
+  p { max-width: 44em; }
+  figure { margin: 20px 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+  figcaption { font-style: italic; font-size: 16px; color: var(--muted); margin-top: 8px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } h1 { font-size: 44px; } }
+  .note { border-left: 3px solid var(--rule); padding-left: 14px; color: var(--muted); font-style: italic; }
+  .hidden { display: none; }
+  footer { margin-top: 72px; padding-top: 20px; padding-bottom: 48px; border-top: 1px solid var(--rule);
+           font-size: 15px; color: var(--muted); }
+  a { color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Valley of Flowers</h1>
+  <p class="lede">A trek turned into a hand-drawn atlas page, ready to print on a tee or a poster.
+    Code draws the real geography, an image model paints only the art, and every label is set in a real typeface.</p>
+</header>
+
+<section>
+  <p class="step">1 · The ground truth</p>
+  <h2>Plain base map from OpenStreetMap and elevation data</h2>
+  <p>One Overpass query gives the trails, rivers, lakes, passes and the national park boundary.
+    The Copernicus 30 m elevation model gives the hillshade, contours and land-cover bands.
+    The red dashes are the real trail from Govindghat through Pulna and Ghangaria into the valley.</p>
+  <figure><img src="img/base.jpg" alt="Plain cartographic base map of the Valley of Flowers region with trails, rivers, contours and hillshade" loading="lazy">
+    <figcaption>Deterministic base map: 3600 × 4186 px at 4.8 m per pixel.</figcaption></figure>
+</section>
+
+<section>
+  <p class="step">2 · One style, frozen</p>
+  <h2>The asset pack</h2>
+  <p>FLUX 3 Image Klein painted every texture, icon, border and cartouche once, against a single anchor
+    style image. The best seed for each asset was picked by eye, cut out on white with hard alpha, and committed.
+    The pipeline never calls the model again.</p>
+  <figure id="pack"><img src="img/assets.jpg" alt="Contact sheet of the frozen art assets: anchor, four textures, three icons, border and cartouche" loading="lazy"
+       onerror="document.getElementById('pack').classList.add('hidden');document.getElementById('pack-missing').classList.remove('hidden')">
+    <figcaption>Anchor, meadow, forest, rock and water textures, peak, tree and camp icons, border, cartouche.</figcaption></figure>
+  <p id="pack-missing" class="note hidden">The asset pack has not been frozen yet.</p>
+</section>
+
+<section>
+  <p class="step">3 · The atlas page</p>
+  <h2>Geometry by code, texture by Klein</h2>
+  <p>Land cover is filled with the tiled textures through masks, with the hillshade multiplied on top.
+    Trails, rivers and contours are vector strokes, icons sit on real peaks and camps, and every word is set in IM Fell English.</p>
+  <div class="pair">
+    <figure><img src="img/atlas.jpg" alt="Finished atlas page of the Valley of Flowers" loading="lazy">
+      <figcaption>The finished page, 15 × 18 in at 300 DPI.</figcaption></figure>
+    <figure><img src="img/detail.jpg" alt="Full-resolution detail of Ghangaria and the mouth of the Valley of Flowers" loading="lazy">
+      <figcaption>Full-resolution detail: Ghangaria and the mouth of the valley.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="step">4 · Ready to print</p>
+  <h2>Tee and poster</h2>
+  <p>The tee file is a 4500 × 5400 transparent PNG with hard alpha edges only, which print-on-demand underbases require.
+    The poster is an opaque 16 × 20 in print at 300 DPI. Both carry the OpenStreetMap credit and the words “Not for navigation”.</p>
+  <div class="pair">
+    <figure><img src="img/mockup_tee.jpg" alt="Mockup of the atlas page printed on a dark tee" loading="lazy">
+      <figcaption>Tee mockup.</figcaption></figure>
+    <figure><img src="img/mockup_poster.jpg" alt="Mockup of the atlas poster framed on a wall" loading="lazy">
+      <figcaption>Poster mockup.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="step">The build</p>
+  <h2>Claude Code built the pipeline, Klein paints the art</h2>
+  <p>Five scripts run in order: fetch, base map, art assets, composite, export. Only the art step uses a GPU,
+    once, on Modal. Everything else is deterministic Python on a laptop, so the same inputs always give the same page.
+    This is a keepsake, not a navigation tool.</p>
+</section>
+
+<footer>
+  Map data © OpenStreetMap contributors, available under the Open Database Licence.
+  Elevation: Copernicus DEM GLO-30. Typeface: IM FELL English by Igino Marini (SIL Open Font Licence).
+  Art assets painted with FLUX 3 Image Klein (non-commercial licence). Not for navigation.
+  No international boundaries are shown.
+</footer>
+</body>
+</html>

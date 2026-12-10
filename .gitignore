@@ -1,0 +1,13 @@
+.venv/
+build/
+data/vof/dem.tif
+__pycache__/
+*.pyc
+.env
+.DS_Store
+assets/_candidates/
+# full-resolution print exports (30+ MB each): added once at the end, not on every iteration
+exports/*.png
+.vercel/
+*.log
+.claude/settings.local.json
