@@ -116,10 +116,11 @@ def main():
     mt.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee.webp", **webp)
     ml.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee_light.webp", **webp)
     mp.resize((1200, 960), Image.LANCZOS).save(WEB / "mockup_poster.webp", **webp)
-    # two close-ups for the site, 4:3 each: the valley label over the meadow, and the Klein border + cartouche
+    # two close-ups for the site, 3:2 each, boxes chosen so no label is cut by the crop edge:
+    # the valley arc with Ghangaria and Hemkund, and the whole Klein cartouche with a strip of border
     (WEB / "detail.webp").unlink(missing_ok=True)
-    for box, name in [((1500, 1450, 3500, 2950), "detail_valley.webp"), ((100, 0, 3100, 2250), "detail_frame.webp")]:
-        webp_under(page_rgb.crop(box).resize((1200, 900), Image.LANCZOS), WEB / name, limit_kb=250)
+    for box, name in [((1150, 1450, 3430, 2970), "detail_valley.webp"), ((1250, 210, 3250, 1543), "detail_frame.webp")]:
+        webp_under(page_rgb.crop(box).resize((1200, 800), Image.LANCZOS), WEB / name, limit_kb=235)
     pack = asset_sheet()
     print("asset sheet:", pack or "no frozen assets yet")
     print("wrote", OUT)
