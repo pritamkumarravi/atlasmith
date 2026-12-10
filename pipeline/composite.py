@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
 
 from base import draw_lines
-from common import ASSETS, BUILD, LAYERS, M_PER_PX, MAP_H, MAP_W, ROOT, to_px
+from common import ASSETS, BUILD, DATA, LAYERS, M_PER_PX, MAP_H, MAP_W, ROOT, to_px
 
 RNG_SEED = 7
 PAGE_W, PAGE_H = 4500, 5400
@@ -37,13 +37,16 @@ SNOW = (247, 244, 236)
 FONTS = ROOT / "fonts"
 ATTRIBUTION = "© OpenStreetMap contributors  ·  Elevation: Copernicus DEM GLO-30  ·  Not for navigation"
 
-# OSM spellings -> display names (a short hand-written list, as the spec allows)
-ALIAS = {"Bhyudar": "Bhyundar", "Pandukeshar": "Pandukeshwar", "Bhiundar Ganga": "Bhyundar Ganga",
-         "Bhlundhar Ganga": "Bhyundar Ganga"}
+# Every label is drawn verbatim from its OSM name tag, except the clear spelling typos below.
+# Each override is logged in build/vof/labels.tsv next to the original OSM tag.
+OVERRIDES = {"Pandukeshar": "Pandukeshwar", "Bhyudar": "Bhyundar",
+             "Bhiundar Ganga": "Bhyundar Ganga", "Bhlundhar Ganga": "Bhyundar Ganga"}
 SKIP_NAMES = {"Will Pulna", "Lokpāl", "Kajila", "Ghangharia Camping Ground"}
-TOWNS = {"Govindghat", "Ghangaria", "Pulna", "Bhyundar", "Pandukeshwar"}
-RIVER_LABELS = {"Alaknanda", "Bhyundar Ganga", "Laxman Ganga", "Pushpawati"}
-VALLEY = {"lonlat": (79.617, 30.734), "angle": 14}   # the meadow upstream of Ghangaria
+TOWNS = {"Govindghat", "Ghangaria", "Pulna", "Bhyudar", "Pandukeshar"}
+# OSM name -> river it belongs to (one label per river, on its longest way; the text is that way's tag)
+RIVER_LABELS = {"Alaknanda": "alaknanda", "Bhiundar Ganga": "bhyundar", "Bhlundhar Ganga": "bhyundar",
+                "Laxman Ganga": "laxman", "Pushpawati Nal": "pushpawati"}
+VALLEY = {"lonlat": (79.625, 30.7265), "angle": 14}   # the meadow upstream of Ghangaria
 
 
 def font(kind, size):
@@ -135,6 +138,13 @@ def tiled(tex, w, h, tile, target=None):
     return np.tile(block, reps)[:h, :w].astype("float32")
 
 
+def darken(im, k):
+    """multiply RGB toward ink (alpha untouched), for pale icons on mid-tone ground"""
+    a = np.asarray(im).astype("float32")
+    a[..., :3] = a[..., :3] * k + np.array(INK, "float32") * (1 - k) * 0.35
+    return Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA")
+
+
 def fit(im, w=None, h=None):
     bb = im.getbbox()
     if bb:
@@ -208,7 +218,7 @@ def draw_strokes(m, geom):
 def place_icons(m, anchors, geom):
     rng = np.random.default_rng(RNG_SEED)
     tree = fit(asset("icon_tree"), w=72)
-    peak = fit(asset("icon_peak"), w=300)
+    peak = darken(fit(asset("icon_peak"), w=300), 0.72)
     camp = fit(asset("icon_camp"), w=170)
 
     # keep-out: water and trails (so trees never sit on a stroke)
@@ -281,59 +291,148 @@ def along(line, frac=0.5, win=260):
     return line[i], ang
 
 
+class Placer:
+    """Greedy label placement: try candidate positions in order, keep the first that does not
+    overlap anything already placed (boxes per 120 px strip, so rotated text stays tight)."""
+
+    def __init__(self, m, pad=12):
+        self.m, self.pad, self.boxes, self.log = m, pad, [], []
+
+    def _boxes(self, im, x0, y0):
+        a = np.asarray(im.split()[3])
+        out = []
+        for sx in range(0, a.shape[1], 120):
+            col = a[:, sx:sx + 120]
+            ys = np.nonzero(col.max(1))[0]
+            xs = np.nonzero(col.max(0))[0]
+            if len(ys):
+                out.append((x0 + sx + xs[0], y0 + ys[0], x0 + sx + xs[-1], y0 + ys[-1]))
+        return out
+
+    def free(self, boxes):
+        p = self.pad
+        for a in boxes:
+            if a[0] < 0 or a[1] < 0 or a[2] > MW or a[3] > MH:
+                return False
+            for b in self.boxes:
+                if a[0] < b[2] + p and b[0] < a[2] + p and a[1] < b[3] + p and b[1] < a[3] + p:
+                    return False
+        return True
+
+    def block(self, x0, y0, x1, y1):
+        self.boxes.append((x0, y0, x1, y1))
+
+    def place(self, im, cands, label, src, force=False):
+        """cands: [(x, y, anchor, angle)]; src: (osm tag, osm element, note)"""
+        for x, y, anchor, angle in cands:
+            r = im.rotate(angle, resample=Image.BICUBIC, expand=True) if angle else im
+            ox = {"l": 0, "m": r.width / 2, "r": r.width}[anchor[0]]
+            oy = {"t": 0, "m": r.height / 2, "b": r.height}[anchor[1]]
+            x0, y0 = int(x - ox), int(y - oy)
+            bx = self._boxes(r, x0, y0)
+            if force or self.free(bx):
+                self.m.alpha_composite(r, (x0, y0))
+                self.boxes += bx
+                self.log.append((label, *src, "drawn"))
+                return True
+        self.log.append((label, *src, "DROPPED (collision)"))
+        return False
+
+
+def osm_names():
+    """name tag -> 'type/id key=value' for the verification table"""
+    data = json.loads((DATA / "osm.json").read_text())
+    out = {}
+    for el in data["elements"]:
+        t = el.get("tags", {})
+        if "name" in t:
+            kind = next((f"{k}={t[k]}" for k in ("place", "natural", "waterway", "tourism", "boundary") if k in t), "")
+            out.setdefault(t["name"], f"{el['type']}/{el['id']} {kind}")
+    return out
+
+
 def label_map(m, anchors, geom):
-    f_town, f_peak, f_pass, f_water = font("sc", 74), font("it", 58), font("it", 54), font("it", 62)
+    f_town, f_peak, f_water = font("sc", 74), font("it", 58), font("it", 62)
+    L = Placer(m)
+    tags = osm_names()
 
-    # the valley itself
+    def src(orig):
+        note = f"override of OSM tag '{orig}'" if orig in OVERRIDES else "verbatim"
+        return (orig, tags.get(orig, "NOT IN OSM"), note)
+
+    def disp(orig):
+        return OVERRIDES.get(orig, orig)
+
+    # 1. the valley: name taken from the national park boundary (OSM name "Valley of Flowers National Park")
     vx, vy = P(*to_px(*VALLEY["lonlat"]))
-    put(m, text_img("VALLEY  OF  FLOWERS", font("it", 120), fill=(96, 48, 70), spacing=1, halo_w=9),
-        vx, vy, angle=VALLEY["angle"], anchor="mm")
+    park = next((b["name"] for b in geom["boundary"] if b["name"]), None)
+    L.place(text_img("VALLEY  OF  FLOWERS", font("it", 120), fill=(96, 48, 70), spacing=1, halo_w=9),
+            [(vx, vy, "mm", VALLEY["angle"])], "VALLEY OF FLOWERS",
+            (park, tags.get(park, "NOT IN OSM"), "shortened from the park boundary name"), force=True)
 
-    # rivers, once each, along the longest piece
-    best = {}
-    for r in geom["rivers"] + geom["streams"]:
-        name = ALIAS.get(r["name"], r["name"])
-        if name in RIVER_LABELS:
-            ln = scaled([r["pts"]])[0]
-            L = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(ln, ln[1:]))
-            if L > best.get(name, (0,))[0]:
-                best[name] = (L, ln)
-    for name, (L, ln) in best.items():
-        (x, y), ang = along(ln, 0.42 if name != "Alaknanda" else 0.3)
-        put(m, text_img(name, f_water, fill=WATER_INK, spacing=0), x, y - 34, angle=ang, anchor="mm")
-
-    for w in geom["water"]:
-        if w["name"] and len(w["pts"]) > 2:
-            xs, ys = zip(*scaled([w["pts"]])[0])
-            if max(xs) < MW * 0.8:
-                put(m, text_img(w["name"], f_water, fill=WATER_INK), max(xs) + 24, sum(ys) / len(ys))
-            else:
-                put(m, text_img(w["name"], f_water, fill=WATER_INK), min(xs) - 24, sum(ys) / len(ys), anchor="rm")
-
+    # symbols first, so labels avoid them
+    towns, summits = [], []
     for a in anchors:
-        name = ALIAS.get(a["name"], a["name"])
-        if name in SKIP_NAMES:
+        name = a["name"]
+        if not name or name in SKIP_NAMES:
             continue
         x, y = P(a["x"], a["y"])
-        right = x < MW * 0.8
-        dx, anc = (34, "lm") if right else (-34, "rm")
         if a["kind"] in ("village", "hamlet") and name in TOWNS:
             r = 16
             ImageDraw.Draw(m).ellipse([x - r, y - r, x + r, y + r], fill=INK, outline=PAPER, width=5)
-            put(m, text_img(name, f_town), x + dx, y, anchor=anc)
-        elif a["kind"] in ("peak", "dem_peak"):
-            txt = f"{name}  {a['ele']} m" if name else (f"{a['ele']} m" if a["ele"] else "")
-            if txt:
-                if x < MW * 0.88:
-                    put(m, text_img(txt, f_peak), x, y + 46, anchor="mt")
-                else:
-                    put(m, text_img(txt, f_peak), x - 70, y + 46, anchor="rt")
-        elif a["kind"] == "saddle" and name:
-            d = ImageDraw.Draw(m)
-            d.arc([x - 34, y - 26, x - 2, y + 26], 270, 90, fill=INK, width=7)
-            d.arc([x + 2, y - 26, x + 34, y + 26], 90, 270, fill=INK, width=7)
-            txt = f"{name}  {a['ele']} m" if a["ele"] else name
-            put(m, text_img(txt, f_pass), x + dx * 1.4, y, anchor=anc)
+            L.block(x - r, y - r, x + r, y + r)
+            towns.append((name, x, y))
+        elif a["kind"] in ("peak", "saddle"):          # named summits and passes only; no bare DEM heights
+            if a["kind"] == "saddle":
+                d = ImageDraw.Draw(m)
+                d.arc([x - 34, y - 26, x - 2, y + 26], 270, 90, fill=INK, width=7)
+                d.arc([x + 2, y - 26, x + 34, y + 26], 90, 270, fill=INK, width=7)
+                L.block(x - 34, y - 26, x + 34, y + 26)
+            summits.append((name, a["ele"], x, y))
+
+    def around(x, y, d=34):
+        return [(x + d, y, "lm", 0), (x - d, y, "rm", 0), (x, y - d, "mb", 0), (x, y + d, "mt", 0),
+                (x + d, y - d, "lb", 0), (x - d, y - d, "rb", 0), (x + d, y + d, "lt", 0), (x - d, y + d, "rt", 0)]
+
+    # 2. towns  3. named summits and passes  4. lakes  5. rivers  (names beat everything below them)
+    for name, x, y in towns:
+        L.place(text_img(disp(name), f_town), around(x, y), disp(name), src(name))
+    for name, ele, x, y in summits:
+        txt = f"{disp(name)}  {ele} m" if ele else disp(name)
+        L.place(text_img(txt, f_peak), around(x, y, 46), txt, src(name))
+    for w in geom["water"]:
+        if w["name"] and len(w["pts"]) > 2:
+            xs, ys = zip(*scaled([w["pts"]])[0])
+            cy = sum(ys) / len(ys)
+            cands = [(max(xs) + 24, cy, "lm", 0), (min(xs) - 24, cy, "rm", 0),
+                     (sum(xs) / len(xs), min(ys) - 20, "mb", 0), (sum(xs) / len(xs), max(ys) + 20, "mt", 0)]
+            L.place(text_img(disp(w["name"]), f_water, fill=WATER_INK), cands, disp(w["name"]), src(w["name"]))
+    best = {}
+    for r in geom["rivers"] + geom["streams"]:
+        key = RIVER_LABELS.get(r["name"])
+        if key:
+            ln = scaled([r["pts"]])[0]
+            length = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(ln, ln[1:]))
+            if length > best.get(key, (0,))[0]:
+                best[key] = (length, ln, r["name"])
+    for key, (length, ln, name) in best.items():
+        cands = []
+        for frac in (0.42, 0.3, 0.55, 0.2, 0.68):
+            (x, y), ang = along(ln, frac)
+            cands += [(x, y - 34, "mm", ang), (x, y + 34, "mm", ang)]
+        L.place(text_img(disp(name), f_water, fill=WATER_INK), cands, disp(name), src(name))
+
+    used = {row[1] for row in L.log}
+    for orig, new in OVERRIDES.items():
+        if orig not in used:
+            L.log.append((new, orig, tags.get(orig, "NOT IN OSM"), f"override of OSM tag '{orig}'",
+                          "not drawn (label carried by another way of the same feature)"))
+    print("\nlabel verification (drawn text vs OSM name tag):")
+    print(f"  {'drawn':24s} {'OSM tag':32s} {'OSM element':36s} {'note':40s} status")
+    for row in L.log:
+        print("  {:24s} {:32s} {:36s} {:40s} {}".format(*row))
+    (BUILD / "labels.tsv").write_text("drawn\tosm_tag\tosm_element\tnote\tstatus\n"
+                                      + "".join("\t".join(r) + "\n" for r in L.log))
 
 
 # --- page furniture -----------------------------------------------------------
@@ -388,11 +487,25 @@ def cartouche(page):
     while font("sc", size).getlength("Valley of Flowers") > c.width * 0.66:
         size -= 4
     put(page, text_img("Valley of Flowers", font("sc", size), halo=None), cx, cy - 55, anchor="mm")
-    sub = "Govindghat · Ghangaria · Bhyundar Valley · Uttarakhand"
+    sub = "Govindghat · Ghangaria · Hemkund · Uttarakhand"   # place names as tagged in OSM
     size = 66
     while font("it", size).getlength(sub) > c.width * 0.62:
         size -= 2
     put(page, text_img(sub, font("it", size), halo=None), cx, cy + 85, anchor="mm")
+
+
+def band_strip(page):
+    """Tee only: a hard-edged parchment plate behind the scale, legend and attribution, so they stay
+    readable on any shirt colour. Fill is sampled from the Klein cartouche scroll; outline matches its ink."""
+    c = np.asarray(asset("cartouche"))
+    h, w = c.shape[:2]
+    core = c[h // 3: 2 * h // 3, w // 3: 2 * w // 3]
+    fill = tuple(int(v) for v in np.median(core[core[..., 3] == 255][:, :3], axis=0))
+    x0, x1 = MX + 440, MX + MW - 440
+    y0, y1 = BAND_Y + 58, BAND_Y + 400
+    d = ImageDraw.Draw(page)
+    d.rounded_rectangle([x0, y0, x1, y1], 28, fill=fill + (255,), outline=INK + (255,), width=8)
+    d.rounded_rectangle([x0 + 16, y0 + 16, x1 - 16, y1 - 16], 18, outline=INK + (255,), width=3)
 
 
 def bottom_band(page):
@@ -408,11 +521,11 @@ def bottom_band(page):
     for k in range(4):
         put(page, text_img(f"{k}" + (" km" if k == 3 else ""), f, halo=None), x0 + k * px_per_km, y + 70, anchor="mm")
     # legend
-    lx = MX + 1450
+    lx = MX + 1340
     items = [("Trek route", "trail"), ("National park boundary", "park"), ("River", "river"),
              ("Contour, 200 m", "contour")]
     for i, (txt, kind) in enumerate(items):
-        ix, iy = lx + (i % 2) * 760, y - 20 + (i // 2) * 100
+        ix, iy = lx + (i % 2) * 720, y - 20 + (i // 2) * 100
         seg = [(ix, iy), (ix + 150, iy)]
         if kind == "trail":
             draw_lines(page, [seg], PAPER + (255,), 17)
@@ -425,7 +538,7 @@ def bottom_band(page):
             d.line(seg, fill=INK, width=6)
         put(page, text_img(txt, font("it", 54), halo=None), ix + 180, iy)
     # north arrow
-    nx, ny = MX + MW - 560, y + 60
+    nx, ny = MX + MW - 560, y + 100
     d.polygon([(nx, ny - 120), (nx + 42, ny + 60), (nx, ny + 28)], fill=INK)
     d.polygon([(nx, ny - 120), (nx - 42, ny + 60), (nx, ny + 28)], fill=PAPER, outline=INK, width=6)
     put(page, text_img("N", font("sc", 72), halo=None), nx, ny - 160, anchor="mm")
@@ -442,11 +555,19 @@ def main():
     place_icons(m, anchors, geom)
     label_map(m, anchors, geom)
 
-    page = page_background()
-    page.alpha_composite(m, (MX, MY))
-    frame(page)
-    cartouche(page)
-    bottom_band(page)
+    def build(bg, strip=False):
+        page = bg
+        page.alpha_composite(m, (MX, MY))
+        frame(page)
+        cartouche(page)
+        if strip:
+            band_strip(page)
+        bottom_band(page)
+        return page
+
+    # parchment page (poster) and the same artwork with no parchment fill (tee)
+    page = build(page_background())
+    build(Image.new("RGBA", (PAGE_W, PAGE_H), (0, 0, 0, 0)), strip=True).save(BUILD / "atlas_art.png", dpi=(300, 300))
 
     out = BUILD / "atlas.png"
     page.save(out, dpi=(300, 300))

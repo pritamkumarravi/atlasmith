@@ -3,7 +3,7 @@
   exports/vof_tee.png      4500 x 5400 PNG-24 + alpha, sRGB, 300 DPI, hard alpha (0/255 only)
   exports/vof_poster.png   16 x 20 in at 300 DPI (4800 x 6000), opaque, sRGB
   exports/mockup_tee.jpg, exports/mockup_poster.jpg   previews for the gallery and demo video
-  web/img/*.jpg            web-sized copies for the static gallery
+  web/img/*.webp           web-sized previews for the static gallery (full-res files stay in exports/)
 """
 import numpy as np
 from PIL import Image, ImageCms, ImageDraw, ImageFilter
@@ -45,9 +45,9 @@ def shadowed(canvas, art, xy, blur=28, off=(18, 26), alpha=110):
     canvas.alpha_composite(art, xy)
 
 
-def mockup_tee(design, shirt=(38, 44, 52)):
+def mockup_tee(design, shirt=(38, 44, 52), bg_col=(226, 222, 214)):
     W, H = 1800, 2000
-    bg = Image.new("RGBA", (W, H), (226, 222, 214, 255))
+    bg = Image.new("RGBA", (W, H), bg_col + (255,))
     body = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(body)
     cx = W // 2
@@ -55,7 +55,7 @@ def mockup_tee(design, shirt=(38, 44, 52)):
                (cx - 470, 1860), (cx + 470, 1860), (cx + 470, 700), (cx + 620, 860), (cx + 820, 720),
                (cx + 520, 330), (cx + 230, 230)]
     d.polygon(outline, fill=shirt + (255,))
-    d.chord([cx - 240, 120, cx + 240, 400], 0, 180, fill=(226, 222, 214, 255))      # neckline
+    d.chord([cx - 240, 120, cx + 240, 400], 0, 180, fill=bg_col + (255,))      # neckline
     d.arc([cx - 250, 110, cx + 250, 410], 0, 180, fill=tuple(int(c * 0.7) for c in shirt), width=26)
     shadowed(bg, body, (0, 0), blur=30, off=(0, 18), alpha=80)
     art = design.resize((640, 768), Image.LANCZOS)
@@ -88,11 +88,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     WEB.mkdir(parents=True, exist_ok=True)
     page = Image.open(BUILD / "atlas.png").convert("RGBA")
-    t = tee(page)
+    t = tee(Image.open(BUILD / "atlas_art.png").convert("RGBA"))   # no parchment fill
     p = poster(page)
-    mt = mockup_tee(t)
+    mt = mockup_tee(t)                                            # dark shirt
+    ml = mockup_tee(t, shirt=(236, 234, 228), bg_col=(196, 200, 206))  # light shirt
     mp = mockup_poster(p)
     mt.save(OUT / "mockup_tee.jpg", quality=90)
+    ml.save(OUT / "mockup_tee_light.jpg", quality=90)
     mp.save(OUT / "mockup_poster.jpg", quality=90)
 
     # print checks (reported, and asserted where they are hard requirements)
@@ -104,14 +106,17 @@ def main():
     # web copies
     page_rgb = Image.new("RGB", page.size, MAT)
     page_rgb.paste(page, mask=page.split()[3])
-    page_rgb.resize((1500, 1800), Image.LANCZOS).save(WEB / "atlas.jpg", quality=86)
-    for src, name in [(BUILD / "base.png", "base.jpg")]:
-        im = Image.open(src).convert("RGB")
-        im.resize((1500, round(1500 * im.height / im.width)), Image.LANCZOS).save(WEB / name, quality=86)
-    mt.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee.jpg", quality=86)
-    mp.resize((1200, 960), Image.LANCZOS).save(WEB / "mockup_poster.jpg", quality=86)
+    for old in WEB.glob("*.jpg"):          # previews are WebP now
+        old.unlink()
+    webp = dict(quality=80, method=6)
+    page_rgb.resize((1500, 1800), Image.LANCZOS).save(WEB / "atlas.webp", **webp)
+    im = Image.open(BUILD / "base.png").convert("RGB")
+    im.resize((1500, round(1500 * im.height / im.width)), Image.LANCZOS).save(WEB / "base.webp", **webp)
+    mt.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee.webp", **webp)
+    ml.resize((900, 1000), Image.LANCZOS).save(WEB / "mockup_tee_light.webp", **webp)
+    mp.resize((1200, 960), Image.LANCZOS).save(WEB / "mockup_poster.webp", **webp)
     # detail crop at full resolution: Ghangaria and the mouth of the valley
-    page_rgb.crop((1300, 1500, 2700, 2500)).save(WEB / "detail.jpg", quality=88)
+    page_rgb.crop((1300, 1500, 2700, 2500)).save(WEB / "detail.webp", quality=84, method=6)
     pack = asset_sheet()
     print("asset sheet:", pack or "no frozen assets yet")
     print("wrote", OUT)
@@ -135,8 +140,8 @@ def asset_sheet(cell=360, cols=5):
         tile = Image.new("RGBA", (cell, cell), (255, 255, 255, 255))
         tile.alpha_composite(im, ((cell - im.width) // 2, (cell - im.height) // 2))
         sheet.paste(tile.convert("RGB"), ((i % cols) * cell, (i // cols) * cell))
-    out = WEB / "assets.jpg"
-    sheet.save(out, quality=88)
+    out = WEB / "assets.webp"
+    sheet.save(out, quality=82, method=6)
     return out
 
 

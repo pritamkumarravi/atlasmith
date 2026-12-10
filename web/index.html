@@ -45,7 +45,7 @@
   <p>One Overpass query gives the trails, rivers, lakes, passes and the national park boundary.
     The Copernicus 30 m elevation model gives the hillshade, contours and land-cover bands.
     The red dashes are the real trail from Govindghat through Pulna and Ghangaria into the valley.</p>
-  <figure><img src="img/base.jpg" alt="Plain cartographic base map of the Valley of Flowers region with trails, rivers, contours and hillshade" loading="lazy">
+  <figure><img src="img/base.webp" alt="Plain cartographic base map of the Valley of Flowers region with trails, rivers, contours and hillshade" loading="lazy">
     <figcaption>Deterministic base map: 3600 × 4186 px at 4.8 m per pixel.</figcaption></figure>
 </section>
 
@@ -55,7 +55,7 @@
   <p>FLUX 3 Image Klein painted every texture, icon, border and cartouche once, against a single anchor
     style image. The best seed for each asset was picked by eye, cut out on white with hard alpha, and committed.
     The pipeline never calls the model again.</p>
-  <figure id="pack"><img src="img/assets.jpg" alt="Contact sheet of the frozen art assets: anchor, four textures, three icons, border and cartouche" loading="lazy"
+  <figure id="pack"><img src="img/assets.webp" alt="Contact sheet of the frozen art assets: anchor, four textures, three icons, border and cartouche" loading="lazy"
        onerror="document.getElementById('pack').classList.add('hidden');document.getElementById('pack-missing').classList.remove('hidden')">
     <figcaption>Anchor, meadow, forest, rock and water textures, peak, tree and camp icons, border, cartouche.</figcaption></figure>
   <p id="pack-missing" class="note hidden">The asset pack has not been frozen yet.</p>
@@ -67,9 +67,9 @@
   <p>Land cover is filled with the tiled textures through masks, with the hillshade multiplied on top.
     Trails, rivers and contours are vector strokes, icons sit on real peaks and camps, and every word is set in IM Fell English.</p>
   <div class="pair">
-    <figure><img src="img/atlas.jpg" alt="Finished atlas page of the Valley of Flowers" loading="lazy">
+    <figure><img src="img/atlas.webp" alt="Finished atlas page of the Valley of Flowers" loading="lazy">
       <figcaption>The finished page, 15 × 18 in at 300 DPI.</figcaption></figure>
-    <figure><img src="img/detail.jpg" alt="Full-resolution detail of Ghangaria and the mouth of the Valley of Flowers" loading="lazy">
+    <figure><img src="img/detail.webp" alt="Full-resolution detail of Ghangaria and the mouth of the Valley of Flowers" loading="lazy">
       <figcaption>Full-resolution detail: Ghangaria and the mouth of the valley.</figcaption></figure>
   </div>
 </section>
@@ -78,11 +78,14 @@
   <p class="step">4 · Ready to print</p>
   <h2>Tee and poster</h2>
   <p>The tee file is a 4500 × 5400 transparent PNG with hard alpha edges only, which print-on-demand underbases require.
-    The poster is an opaque 16 × 20 in print at 300 DPI. Both carry the OpenStreetMap credit and the words “Not for navigation”.</p>
+    The poster is an opaque 16 × 20 in print at 300 DPI. Both carry the OpenStreetMap credit and the words “Not for navigation”.
+    The full-resolution print files live in the repository’s <code>exports/</code> folder, not on this site.</p>
   <div class="pair">
-    <figure><img src="img/mockup_tee.jpg" alt="Mockup of the atlas page printed on a dark tee" loading="lazy">
-      <figcaption>Tee mockup.</figcaption></figure>
-    <figure><img src="img/mockup_poster.jpg" alt="Mockup of the atlas poster framed on a wall" loading="lazy">
+    <figure><img src="img/mockup_tee.webp" alt="Mockup of the atlas page printed on a dark tee" loading="lazy">
+      <figcaption>Tee mockup, dark shirt.</figcaption></figure>
+    <figure><img src="img/mockup_tee_light.webp" alt="Mockup of the atlas page printed on a light tee" loading="lazy">
+      <figcaption>Tee mockup, light shirt.</figcaption></figure>
+    <figure><img src="img/mockup_poster.webp" alt="Mockup of the atlas poster framed on a wall" loading="lazy">
       <figcaption>Poster mockup.</figcaption></figure>
   </div>
 </section>
