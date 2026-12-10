@@ -1,12 +1,14 @@
 # Atlasmith: Valley of Flowers
 
+Live site: https://atlasmith-iota.vercel.app · Print-ready files: https://github.com/pritamkumarravi/atlasmith/releases/tag/v1.0
+
 Atlasmith turns a trek into a hand-drawn, atlas-style keepsake map that is ready to print on a tee or a poster.
 The demo region is the Valley of Flowers in Uttarakhand: the trail from Govindghat through Pulna and
 Ghangaria into the valley, with the Hemkund spur.
 
 It is a keepsake, not a navigation tool.
 
-![Finished atlas page](web/img/atlas.webp)
+![Valley of Flowers atlas page](web/img/after.webp)
 
 ## How it is built
 
@@ -19,8 +21,8 @@ Image models draw beautiful but wrong geography, and navigation maps are accurat
   (treeline about 3350 m, rock above about 4300 m or on steep ground, snow above about 4900 m, plus OSM glaciers),
   not from survey or land-cover data.
 - **The image model paints only the art assets.** FLUX 3 Image Klein, run through Diffusers on Modal, painted
-  ten assets: an anchor style image, then four textures, three icons, a border and a cartouche generated
-  against that anchor. Three seeds were made per asset, the best was picked by eye, cut out on white with hard
+  nine art assets (four textures, three icons, a border and a cartouche), generated against one anchor style image.
+  Three seeds were made per asset, the best was picked by eye, cut out on white with hard
   alpha, and committed to `assets/`. The pipeline never calls the model again.
 - **Labels are real fonts and follow OSM.** Every name is set in IM Fell English and drawn as tagged in
   OpenStreetMap, with the corrections listed below. `composite.py` writes `build/vof/labels.tsv`, which puts each drawn
@@ -79,11 +81,14 @@ with the frozen Klein assets. Geometry, labels and layout are identical, so the 
 
 ## Print exports
 
+The two full-resolution PNGs are too large for the repo and are not tracked. Download them from the
+[v1.0 release](https://github.com/pritamkumarravi/atlasmith/releases/tag/v1.0), or rebuild them with steps 1 to 5.
+
 | File | Spec |
 |---|---|
-| `exports/vof_tee.png` | PNG-24 with alpha, 4500 × 5400 (15 × 18 in at 300 DPI), sRGB, no parchment fill except a narrow hard-edged plate behind the legend and attribution, so they stay readable on dark shirts. Alpha is binary (0 or 255 only), and `export.py` asserts it |
-| `exports/vof_poster.png` | Opaque, 4800 × 6000 (16 × 20 in at 300 DPI), sRGB |
-| `exports/mockup_*.jpg` | Tee (dark and light shirt) and poster previews |
+| `vof_tee.png` (release) | PNG-24 with alpha, 4500 × 5400 (15 × 18 in at 300 DPI), sRGB, no parchment fill except a narrow hard-edged plate behind the legend and attribution, so they stay readable on dark shirts. Alpha is binary (0 or 255 only), and `export.py` asserts it |
+| `vof_poster.png` (release) | Opaque, 4800 × 6000 (16 × 20 in at 300 DPI), sRGB |
+| [`exports/mockup_tee.jpg`](exports/mockup_tee.jpg), [`mockup_tee_light.jpg`](exports/mockup_tee_light.jpg), [`mockup_poster.jpg`](exports/mockup_poster.jpg) | Tee (dark and light shirt) and poster previews |
 
 Every stroke is drawn at final resolution and is at least 5 px wide. Every export carries
 "© OpenStreetMap contributors" and "Not for navigation". The map shows only the national park boundary, and no
