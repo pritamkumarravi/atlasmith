@@ -3,220 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlasmith · Valley of Flowers</title>
-<meta name="description" content="A trek turned into a hand-drawn atlas page. Code draws the real geography; FLUX 3 Image Klein painted only the art.">
-<style>
-  @font-face { font-family: "Fell"; src: url("fonts/IMFeENrm28P.ttf"); font-display: swap; }
-  @font-face { font-family: "Fell"; font-style: italic; src: url("fonts/IMFeENit28P.ttf"); font-display: swap; }
-  @font-face { font-family: "FellSC"; src: url("fonts/IMFeENsc28P.ttf"); font-display: swap; }
-  :root { --paper: #eee3c8; --ink: #48321f; --muted: #6f5842; --rule: #c9b48f; --accent: #a4261c; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-         font: 19px/1.55 "Fell", Georgia, serif; }
-  header, section, footer { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  header { padding-top: 28px; padding-bottom: 4px; }
-  h1 { font: 400 64px/1.05 "FellSC", Georgia, serif; margin: 0 0 8px; letter-spacing: .01em; }
-  h2 { font: 400 32px/1.2 "FellSC", Georgia, serif; margin: 0 0 6px; }
-  .lede { font-style: italic; font-size: 22px; color: var(--muted); max-width: 46em; margin: 0; }
-  section { padding-top: 56px; padding-bottom: 8px; }
-  section + section { border-top: 1px solid var(--rule); margin-top: 48px; }
-  .step { font: italic 16px "Fell", serif; color: var(--accent); margin: 0 0 4px; }
-  p { max-width: 70ch; }
-  figure { margin: 20px 0 0; }
-  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
-  /* tall single images: fit one screen, centred, aspect kept */
-  figure.fit { text-align: center; }
-  figure.fit img { width: auto; max-width: 100%; max-height: 60vh; margin: 0 auto; }
-  .full { font-size: 16px; margin: 6px 0 0; text-align: center; }
-  .pair img { max-height: 55vh; width: auto; max-width: 100%; margin: 0 auto; }
-  figcaption { font-style: italic; font-size: 16px; color: var(--muted); margin-top: 8px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; }
-  code { font-size: .85em; }
-  a { color: var(--ink); }
-  footer { margin-top: 72px; padding-top: 20px; padding-bottom: 48px; border-top: 1px solid var(--rule);
-           font-size: 15px; color: var(--muted); }
-
-  /* before / after slider */
-  /* fit the viewport: height = width x 1.2 (1600x1920), capped at 78vh, so the whole image shows */
-  .ba { width: min(100%, 760px, calc(78vh * 1600 / 1920)); margin: 12px auto 0; }
-  @supports (height: 1dvh) { .ba { width: min(100%, 760px, calc(78dvh * 1600 / 1920)); } }
-  .ba-links { text-align: center; margin: 8px 0 0; font-size: 16px; }
-  .ba-frame { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #f3ecdc;
-              aspect-ratio: 1600 / 1920; cursor: ew-resize; touch-action: pan-y; user-select: none;
-              -webkit-user-select: none; --pos: 50%; }
-  .ba-frame img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
-                  pointer-events: none; -webkit-user-drag: none; }
-  .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-  .ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px;
-             background: var(--paper); box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
-  .ba-knob { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
-             border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
-             display: grid; place-items: center; font: 20px/1 Georgia, serif; color: var(--ink); }
-  .ba-tag { position: absolute; top: 12px; padding: 4px 10px; background: rgba(72, 50, 31, .88); color: #f6eedb;
-            font: italic 15px/1.3 "Fell", Georgia, serif; border-radius: 3px; pointer-events: none; max-width: 46%; }
-  .ba-tag.left { left: 12px; }
-  .ba-tag.right { right: 12px; text-align: right; }
-  .ba-range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .ba-range:focus-visible + .ba-line .ba-knob { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .ba-help { text-align: center; }
-
-  .names { columns: 3; column-gap: 24px; padding: 0; margin: 12px 0 0; list-style: none; font-style: italic; }
-  .names code { font-style: normal; }
-
-  @media (max-width: 699px) {
-    .pair { grid-template-columns: 1fr; }
-    .pair img { width: 100%; max-height: none; }
-  }
-  @media (max-width: 760px) {
-    header { padding-top: 24px; }
-    h1 { font-size: 44px; }
-    .lede { font-size: 19px; }
-    .trio { grid-template-columns: 1fr; }
-    .trio img { width: auto; max-width: 100%; max-height: 70vh; margin: 0 auto; }
-    .names { columns: 2; }
-    .ba-tag { font-size: 12px; top: 8px; padding: 3px 7px; }
-    .ba-tag.left { left: 8px; } .ba-tag.right { right: 8px; }
-  }
-</style>
+<title>Atlasmith · Print-ready trek atlases</title>
+<meta name="description" content="Pick a trek, pick a style, get a print-ready atlas. Code draws the real map; an image model paints only the art.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atlasmith · Print-ready trek atlases">
+<meta property="og:description" content="Pick a trek, pick a style, get a print-ready atlas. Code draws the real map; an image model paints only the art.">
+<meta property="og:image" content="https://atlasmith-iota.vercel.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3B2D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header>
-  <h1>Valley of Flowers</h1>
-  <p class="lede">Real geography drawn by code, art painted by FLUX 3 Image Klein, ready to print.</p>
+<a class="skip" href="#studio">Skip to the studio</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="Atlasmith, back to top">
+      <img src="img/logo-mark.svg" width="36" height="36" alt="">
+      <span>Atlasmith</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#studio">Studio</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/pritamkumarravi/atlasmith">GitHub</a>
+    </nav>
+  </div>
 </header>
 
-<section style="padding-top: 8px">
-  <figure class="ba">
-    <div class="ba-frame" id="ba">
-      <img class="ba-after" src="img/after.webp" width="1600" height="1920"
-           alt="After: the atlas page with FLUX 3 Image Klein art. Painted meadow, forest, rock and water textures, ink peak, tree and tent icons, a floral border and a scroll cartouche.">
-      <img class="ba-before" src="img/before.webp" width="1600" height="1920"
-           alt="Before: the same atlas page with code-drawn stand-in art. Flat stippled fills, plain triangle icons, a ruled frame and a simple title box. Trails, rivers, contours and labels are identical.">
-      <input class="ba-range" id="ba-range" type="range" min="0" max="100" step="1" value="50"
-             aria-label="Before and after divider. Left arrow shows more of the Klein art, right arrow more of the code-only version.">
-      <div class="ba-line" aria-hidden="true"><div class="ba-knob">&#x2194;</div></div>
-      <span class="ba-tag left" aria-hidden="true">Before: code only</span>
-      <span class="ba-tag right" aria-hidden="true">After: with FLUX 3 Image Klein art</span>
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <p class="eyebrow">Trek atlases, made to print</p>
+      <h1 id="hero-h">Pick a trek, pick a style, get a print&#8209;ready atlas.</h1>
+      <p class="lede">Code draws the real map from OpenStreetMap and elevation data. An image model paints only the art.</p>
+      <a class="btn" href="#studio">Make yours</a>
     </div>
-    <figcaption class="ba-help">Drag to see what the model painted: the border, cartouche, icons and textures.</figcaption>
-    <p class="ba-links"><a href="img/after.webp" target="_blank" rel="noopener">View full size</a></p>
-  </figure>
-</section>
+    <figure class="hero-art">
+      <img src="img/after.webp" width="1600" height="1920" fetchpriority="high"
+           alt="The Valley of Flowers atlas page: a hand-painted map of the trail from Govindghat to Ghangaria and into the valley, framed by a floral border with a scroll title.">
+    </figure>
+  </section>
 
-<section>
-  <p class="step">What the model made</p>
-  <h2>Nine art assets, one locked style</h2>
-  <p>Geometry comes from OpenStreetMap and the Copernicus DEM, and code draws it: trails, rivers, lakes, contours,
-    hillshade and every label. FLUX 3 Image Klein, run through Diffusers on Modal, painted only the nine art assets below,
-    in one locked style against a single anchor image. They were generated once, picked by eye and frozen; the pipeline
-    never calls the model again.</p>
-  <figure class="fit"><img src="img/assets.webp" width="1500" height="712" loading="lazy"
-       alt="Contact sheet of the nine frozen Klein assets: meadow, forest, rock and water textures; peak, tree and camp icons; the page border; and the title cartouche.">
-    <figcaption>The frozen pack, as committed in <code>assets/</code>.</figcaption></figure>
-  <ul class="names">
-    <li><code>tex_meadow</code> meadow fill</li>
-    <li><code>tex_forest</code> forest fill</li>
-    <li><code>tex_rock</code> scree and rock fill</li>
-    <li><code>tex_water</code> lake fill</li>
-    <li><code>icon_peak</code> summit icon</li>
-    <li><code>icon_tree</code> forest icon</li>
-    <li><code>icon_camp</code> camp icon</li>
-    <li><code>border</code> page frame</li>
-    <li><code>cartouche</code> title plate</li>
-  </ul>
-</section>
+  <!-- 2. Problem → solution -->
+  <section class="beats" aria-label="Why Atlasmith">
+    <ol class="wrap beats-in">
+      <li><span class="beat-n">1</span><p>Trail maps are accurate but plain.</p></li>
+      <li><span class="beat-n">2</span><p>AI art is beautiful but gets geography wrong.</p></li>
+      <li class="beat-answer"><span class="beat-n">3</span><p>Atlasmith: code draws the map, the model paints the art.</p></li>
+    </ol>
+  </section>
 
-<section>
-  <p class="step">1 · The ground truth</p>
-  <h2>Plain base map from OpenStreetMap and elevation data</h2>
-  <p>One Overpass query gives the trails, rivers, lakes, passes and the national park boundary.
-    The Copernicus 30 m elevation model gives the hillshade and contours. Land cover is approximated from elevation
-    bands and slope, not from survey data. The red dashes are the real trail from Govindghat through Pulna and
-    Ghangaria into the valley.</p>
-  <figure class="fit"><img src="img/base.webp" width="1400" height="1628" loading="lazy"
-       alt="Plain cartographic base map of the Valley of Flowers region with trails, rivers, contours and hillshade">
-    <figcaption>Deterministic base map: 3600 × 4186 px at 4.8 m per pixel.</figcaption>
-    <p class="full"><a href="img/base.webp" target="_blank" rel="noopener">View full size</a></p></figure>
-</section>
+  <!-- 3. Studio -->
+  <section class="studio wrap" id="studio" aria-labelledby="studio-h">
+    <header class="sec-head">
+      <p class="eyebrow">Studio</p>
+      <h2 id="studio-h">Make your atlas</h2>
+    </header>
 
-<section>
-  <p class="step">2 · The atlas page, up close</p>
-  <h2>Geometry by code, texture by Klein</h2>
-  <p>Land cover is filled with the tiled textures through masks, with the hillshade multiplied on top.
-    Trails, rivers and contours are vector strokes, icons sit on real peaks and camps, and every word is set in
-    IM Fell English, following the OpenStreetMap name tags.</p>
-  <div class="pair">
-    <figure><img src="img/detail_valley.webp" width="1200" height="800" loading="lazy"
-         alt="Close-up of the Valley of Flowers label curving over the painted meadow, with Ghangaria, Hemkund and the red trail below">
-      <figcaption>The valley label on the painted meadow, above Ghangaria.</figcaption></figure>
-    <figure><img src="img/detail_frame.webp" width="1200" height="800" loading="lazy"
-         alt="Close-up of the whole title cartouche: the Klein scroll and flowers with a strip of the border, the title set in IM Fell English">
-      <figcaption>The Klein cartouche and border; the title is a real font.</figcaption></figure>
+    <div class="studio-grid">
+      <div class="controls">
+        <fieldset class="picker">
+          <legend>1 · Trek</legend>
+          <div class="cards" id="trek-list" role="radiogroup" aria-label="Trek"></div>
+          <p class="note" id="trek-note"></p>
+        </fieldset>
+
+        <fieldset class="picker">
+          <legend>2 · Style</legend>
+          <div class="cards" id="style-list" role="radiogroup" aria-label="Style"></div>
+        </fieldset>
+
+        <fieldset class="picker">
+          <legend>3 · Personalise</legend>
+          <label class="field">Title
+            <input id="f-title" type="text" maxlength="40" autocomplete="off">
+          </label>
+          <label class="field">Subtitle
+            <input id="f-sub" type="text" maxlength="70" autocomplete="off">
+          </label>
+          <label class="field">Trek date <span class="opt">optional</span>
+            <input id="f-date" type="text" maxlength="40" placeholder="e.g. August 2026" autocomplete="off">
+          </label>
+          <button class="link-btn" type="button" id="f-reset">Reset to the map's names</button>
+        </fieldset>
+
+        <fieldset class="picker">
+          <legend>4 · Download</legend>
+          <button class="btn" type="button" id="dl-poster">Download my poster (PNG)</button>
+          <p class="note" id="dl-status" role="status" aria-live="polite"></p>
+          <ul class="dl-links" id="dl-links"></ul>
+        </fieldset>
+      </div>
+
+      <div class="stage">
+        <div class="stage-tabs" role="group" aria-label="Preview">
+          <button type="button" id="mode-compare" aria-pressed="false">See what the model painted</button>
+        </div>
+
+        <figure class="preview" id="preview">
+          <canvas id="poster-canvas" width="800" height="960" role="img"
+                  aria-label="Preview of your atlas page with your title on the scroll"></canvas>
+          <figcaption class="note" id="preview-cap">Your title is set in IM Fell English on the model's scroll.</figcaption>
+        </figure>
+
+        <figure class="compare" id="compare" hidden>
+          <div class="ba-frame" id="ba">
+            <img class="ba-after" id="ba-after" alt="">
+            <img class="ba-before" id="ba-before" alt="">
+            <input class="ba-range" id="ba-range" type="range" min="0" max="100" step="1" value="50"
+                   aria-label="Before and after divider. Left arrow shows more of the painted art, right arrow more of the code-only version.">
+            <div class="ba-line" aria-hidden="true"><div class="ba-knob">&#x2194;</div></div>
+            <span class="ba-tag left" aria-hidden="true">Code only</span>
+            <span class="ba-tag right" aria-hidden="true" id="ba-tag-right">With the model's art</span>
+          </div>
+          <figcaption class="note">Drag the divider or use the arrow keys. Trails, rivers, contours and labels are identical on both sides; only the art changes.</figcaption>
+        </figure>
+
+        <div class="tee-block">
+          <h3>On a tee</h3>
+          <div class="tee-swatches" role="radiogroup" aria-label="Shirt colour" id="shirt-list"></div>
+          <figure class="tee" id="tee">
+            <svg class="tee-shirt" viewBox="0 0 400 440" aria-hidden="true">
+              <path id="shirt-path" d="M150 20 Q200 58 250 20 L330 46 L392 120 L342 156 L312 128 L312 428 L88 428 L88 128 L58 156 L8 120 L70 46 Z"/>
+            </svg>
+            <canvas id="tee-canvas" width="300" height="360" role="img" aria-label="The transparent tee design on the chosen shirt colour"></canvas>
+          </figure>
+          <p class="note">The tee file is transparent, with hard edges only, so it prints on any shirt colour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">Five steps. Only one uses a model.</h2>
+      </header>
+      <ol class="pipe">
+        <li><span class="pipe-n">1</span><h3>Fetch</h3><p>One Overpass query for trails, rivers, lakes, passes and the park boundary, plus Copernicus 30 m elevation.</p><span class="tag">Laptop · code</span></li>
+        <li><span class="pipe-n">2</span><h3>Base map</h3><p>Hillshade, contours and land cover from elevation and slope, with OSM geometry projected on top.</p><span class="tag">Laptop · code</span></li>
+        <li class="pipe-model"><span class="pipe-n">3</span><h3>Art assets</h3><p>The model paints nine assets once against one style image: four textures, three icons, a border and a cartouche. They are frozen.</p><span class="tag">Modal GPU · once</span></li>
+        <li><span class="pipe-n">4</span><h3>Composite</h3><p>Textures fill the land cover through masks; icons sit on real peaks and camps; every label is a real font.</p><span class="tag">Laptop · code</span></li>
+        <li><span class="pipe-n">5</span><h3>Export</h3><p>A 4500 × 5400 transparent tee with hard alpha, and a 16 × 20 in poster at 300 DPI.</p><span class="tag">Laptop · code</span></li>
+      </ol>
+
+      <h3 class="credits-h">Who made each style</h3>
+      <table class="credits" id="credits">
+        <thead><tr><th scope="col">Style</th><th scope="col">Model</th><th scope="col">Engine</th><th scope="col">Licence</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">The model never draws geography or text. If it did not exist, the map would still be correct, only plainer.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><img src="img/logo-mark.svg" width="28" height="28" alt=""><span>Atlasmith</span></a>
+      <p>A keepsake, not for navigation.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="https://github.com/pritamkumarravi/atlasmith">Code on GitHub</a></li>
+      <li><a href="https://github.com/pritamkumarravi/atlasmith/releases/tag/v1.0">Print files (v1.0 release)</a></li>
+      <li><span class="muted">Demo video: link coming soon</span></li>
+    </ul>
+    <p class="foot-credits">
+      Map data © OpenStreetMap contributors, Open Database Licence. Elevation: Copernicus DEM GLO-30.
+      Art assets: FLUX 3 Image Klein (Black Forest Labs), non-commercial licence; this is a demo, not a commercial product.
+      Type: Fraunces and Inter (SIL Open Font Licence); maps set in IM FELL English by Igino Marini (SIL OFL).
+      No international boundaries are shown. Not for navigation.
+    </p>
   </div>
-</section>
-
-<section>
-  <p class="step">3 · Ready to print</p>
-  <h2>Tee and poster</h2>
-  <p>The tee file is a 4500 × 5400 transparent PNG with hard alpha edges only, which print-on-demand underbases require,
-    and a parchment plate behind the legend so the credits read on any shirt colour. The poster is an opaque
-    16 × 20 in print at 300 DPI. Both carry the OpenStreetMap credit and the words “Not for navigation”.
-    The full-resolution print files live in the repository’s <code>exports/</code> folder, not on this site.</p>
-  <div class="trio">
-    <figure><img src="img/mockup_tee.webp" width="900" height="1000" loading="lazy" alt="Mockup of the atlas design printed on a dark tee">
-      <figcaption>Tee, dark shirt.</figcaption></figure>
-    <figure><img src="img/mockup_tee_light.webp" width="900" height="1000" loading="lazy" alt="Mockup of the atlas design printed on a light tee">
-      <figcaption>Tee, light shirt.</figcaption></figure>
-    <figure><img src="img/mockup_poster.webp" width="1200" height="960" loading="lazy" alt="Mockup of the atlas poster framed on a wall">
-      <figcaption>Poster, 16 × 20 in.</figcaption></figure>
-  </div>
-</section>
-
-<section>
-  <p class="step">The build</p>
-  <h2>I built it with Claude Code</h2>
-  <p>Five scripts run in order: fetch, base map, art assets, composite, export. Only the art step uses a GPU,
-    once, on Modal, through Diffusers. Everything else is deterministic Python on a laptop, so the same inputs always
-    give the same page. This is a keepsake, not a navigation tool.</p>
-</section>
-
-<footer>
-  Map data © OpenStreetMap contributors, available under the Open Database Licence.
-  Elevation: Copernicus DEM GLO-30. Typeface: IM FELL English by Igino Marini (SIL Open Font Licence).
-  Art assets painted with FLUX 3 Image Klein under its non-commercial licence; this is a demo, not a commercial product.
-  No international boundaries are shown. Not for navigation.
 </footer>
 
-<script>
-(() => {
-  const frame = document.getElementById("ba");
-  const range = document.getElementById("ba-range");
-  const set = (v) => {
-    v = Math.max(0, Math.min(100, v));
-    frame.style.setProperty("--pos", v + "%");
-    range.value = Math.round(v);
-    range.setAttribute("aria-valuetext", Math.round(v) + "% code-only shown");
-  };
-  const fromX = (x) => {
-    const r = frame.getBoundingClientRect();
-    set(((x - r.left) / r.width) * 100);
-  };
-  let dragging = false;
-  frame.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse") e.preventDefault();   // stop mousedown from moving focus off the range
-    dragging = true;
-    frame.setPointerCapture(e.pointerId);
-    fromX(e.clientX);
-    range.focus({ preventScroll: true });
-  });
-  frame.addEventListener("pointermove", (e) => { if (dragging) fromX(e.clientX); });
-  const stop = () => { dragging = false; };
-  frame.addEventListener("pointerup", stop);
-  frame.addEventListener("pointercancel", stop);
-  range.addEventListener("input", () => set(+range.value));
-  set(50);
-})();
-</script>
+<script src="js/studio.js" defer></script>
 </body>
 </html>

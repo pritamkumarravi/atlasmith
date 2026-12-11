@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "treks": [
+    {
+      "id": "vof",
+      "name": "Valley of Flowers",
+      "region": "Chamoli, Uttarakhand, India",
+      "route": "Govindghat → Ghangaria → Valley of Flowers, with the Hemkund spur",
+      "distance_km": null,
+      "bbox": [
+        30.68,
+        79.55,
+        30.78,
+        79.68
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "id": "klein",
+      "name": "Hand-drawn atlas",
+      "model": "FLUX 3 Image Klein",
+      "engine": "Diffusers on Modal",
+      "licence": "non-commercial",
+      "swatch_img": {
+        "src": "img/detail_valley.webp",
+        "w": 1200,
+        "h": 800
+      },
+      "assets": 9
+    }
+  ],
+  "renders": [
+    {
+      "trek": "vof",
+      "style": "klein",
+      "preview": {
+        "src": "img/after.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "before": {
+        "src": "img/before.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "blank": {
+        "src": "img/vof_klein_blank.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "print_blank": {
+        "src": "img/vof_klein_print_blank.webp",
+        "w": 2500,
+        "h": 3000
+      },
+      "tee_blank": {
+        "src": "img/vof_klein_tee_blank.webp",
+        "w": 750,
+        "h": 900
+      },
+      "full_res": {
+        "poster": "https://github.com/pritamkumarravi/atlasmith/releases/download/v1.0/vof_poster.png",
+        "tee": "https://github.com/pritamkumarravi/atlasmith/releases/download/v1.0/vof_tee.png",
+        "release": "https://github.com/pritamkumarravi/atlasmith/releases/tag/v1.0"
+      },
+      "page": {
+        "w": 4500,
+        "h": 5400,
+        "dpi": 300
+      },
+      "cartouche": {
+        "title": {
+          "x": 2250,
+          "y": 690,
+          "max_w": 1254,
+          "size": 160,
+          "font": "IM Fell English SC",
+          "default": "Valley of Flowers"
+        },
+        "subtitle": {
+          "x": 2250,
+          "y": 830,
+          "max_w": 1178,
+          "size": 62,
+          "font": "IM Fell English italic",
+          "default": "Govindghat · Ghangaria · Hemkund · Uttarakhand"
+        },
+        "date": {
+          "x": 2250,
+          "y": 920,
+          "max_w": 760,
+          "size": 52,
+          "font": "IM Fell English italic",
+          "default": ""
+        },
+        "ink": "#483220"
+      }
+    }
+  ]
+}

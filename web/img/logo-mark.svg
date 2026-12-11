@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Atlasmith">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 54 L25 19 Q32 7 39 19 L59 54" stroke="#1F3B2D" stroke-width="4"/>
+    <path d="M15 54 L28 30 Q32 23 36 30 L49 54" stroke="#1F3B2D" stroke-width="4"/>
+    <path d="M25 54 L31 42 Q32 40 33 42 L39 54" stroke="#B23A3A" stroke-width="4"/>
+  </g>
+</svg>
