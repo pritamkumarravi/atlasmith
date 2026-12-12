@@ -140,14 +140,12 @@
     const fr = r.full_res;
     $("dl-tee").href = fr.tee;
     $("dl-links").innerHTML = "";
-    [["Full-resolution poster", fr.poster, "4800 × 6000 PNG, about 32 MB"],
-     ["Full-resolution tee", fr.tee, "4500 × 5400 transparent PNG, about 35 MB"]].forEach(([t, href, d]) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<a></a> <span class="muted"></span>`;
-      li.querySelector("a").href = href; li.querySelector("a").textContent = t;
-      li.querySelector("span").textContent = `· ${d}, with the map's own title`;
-      $("dl-links").appendChild(li);
-    });
+    // tertiary: the full-resolution poster only (the tee has its own button under the mockup)
+    const li = document.createElement("li");
+    li.innerHTML = `<a></a> <span></span>`;
+    li.querySelector("a").href = fr.poster; li.querySelector("a").textContent = "Full-resolution poster";
+    li.querySelector("span").textContent = "· 4800 × 6000 PNG, about 32 MB, with the map's original title";
+    $("dl-links").appendChild(li);
     drawPreview();
   }
   function resetFields() {
