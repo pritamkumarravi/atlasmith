@@ -138,6 +138,7 @@
     $("ba-before").alt = "Before: the same page with simple code-drawn stand-in art.";
     $("ba-tag-right").textContent = `With ${s.model} art`;
     const fr = r.full_res;
+    $("dl-tee").href = fr.tee;
     $("dl-links").innerHTML = "";
     [["Full-resolution poster", fr.poster, "4800 × 6000 PNG, about 32 MB"],
      ["Full-resolution tee", fr.tee, "4500 × 5400 transparent PNG, about 35 MB"]].forEach(([t, href, d]) => {

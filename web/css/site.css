@@ -41,6 +41,9 @@ h3 { font-size: 22px; line-height: 1.25; }
 .btn:hover { background: #2A4D3C; }
 .btn:active { transform: scale(.98); }
 .btn[disabled] { opacity: .6; cursor: progress; }
+.btn-outline { background: transparent; color: var(--pine); box-shadow: inset 0 0 0 1.5px var(--pine); }
+.btn-outline:hover { background: var(--snow-2); }
+.tee-dl { margin-top: 24px; }
 .link-btn { background: none; border: 0; padding: 4px 0; font: 500 14px var(--sans); color: var(--pine); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* hero */
