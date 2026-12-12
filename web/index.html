@@ -79,6 +79,7 @@
         <fieldset class="picker">
           <legend>2 · Style</legend>
           <div class="cards" id="style-list" role="radiogroup" aria-label="Style"></div>
+          <p class="note" id="style-note"></p>
         </fieldset>
 
         <fieldset class="picker">
@@ -98,6 +99,7 @@
         <fieldset class="picker">
           <legend>4 · Download</legend>
           <button class="btn" type="button" id="dl-poster">Download my poster (PNG)</button>
+          <p class="note">2500 × 3000 px, with your title and date.</p>
           <p class="note" id="dl-status" role="status" aria-live="polite"></p>
           <ul class="dl-links" id="dl-links"></ul>
         </fieldset>
@@ -105,7 +107,7 @@
 
       <div class="stage">
         <div class="stage-tabs" role="group" aria-label="Preview">
-          <button type="button" id="mode-compare" aria-pressed="false">See what the model painted</button>
+          <button class="btn btn-outline" type="button" id="mode-compare" aria-pressed="false">See what the model painted</button>
         </div>
 
         <figure class="preview" id="preview">
@@ -126,21 +128,21 @@
           </div>
           <figcaption class="note">Drag the divider or use the arrow keys. Trails, rivers, contours and labels are identical on both sides; only the art changes.</figcaption>
         </figure>
+      </div>
+    </div>
 
-        <div class="tee-block">
-          <h3>On a tee</h3>
-          <div class="tee-swatches" role="radiogroup" aria-label="Shirt colour" id="shirt-list"></div>
-          <figure class="tee" id="tee">
-            <svg class="tee-shirt" viewBox="0 0 400 440" aria-hidden="true">
-              <path id="shirt-path" d="M150 20 Q200 58 250 20 L330 46 L392 120 L342 156 L312 128 L312 428 L88 428 L88 128 L58 156 L8 120 L70 46 Z"/>
-            </svg>
-            <canvas id="tee-canvas" width="300" height="360" role="img" aria-label="The transparent tee design on the chosen shirt colour"></canvas>
-          </figure>
-          <div class="tee-dl">
-            <a class="btn btn-outline" id="dl-tee" href="https://github.com/pritamkumarravi/atlasmith/releases/download/v1.0/vof_tee.png">Download tee art (transparent PNG)</a>
-            <p class="note">Prints on any shirt colour. 4500&nbsp;×&nbsp;5400, about 35&nbsp;MB. Uses the map's original title.</p>
-          </div>
-        </div>
+    <div class="tee-block">
+      <h3>On a tee</h3>
+      <div class="tee-swatches" role="radiogroup" aria-label="Shirt colour" id="shirt-list"></div>
+      <figure class="tee" id="tee">
+        <svg class="tee-shirt" viewBox="0 0 400 440" aria-hidden="true">
+          <path id="shirt-path" d="M150 20 Q200 58 250 20 L330 46 L392 120 L342 156 L312 128 L312 428 L88 428 L88 128 L58 156 L8 120 L70 46 Z"/>
+        </svg>
+        <canvas id="tee-canvas" width="300" height="360" role="img" aria-label="The transparent tee design, with the map's original title, on the chosen shirt colour"></canvas>
+      </figure>
+      <div class="tee-dl">
+        <a class="btn btn-outline" id="dl-tee" href="https://github.com/pritamkumarravi/atlasmith/releases/download/v1.0/vof_tee.png">Download tee art (transparent PNG)</a>
+        <p class="note">Prints on any shirt colour. 4500&nbsp;×&nbsp;5400, about 35&nbsp;MB. Uses the map's original title.</p>
       </div>
     </div>
   </section>

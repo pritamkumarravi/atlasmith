@@ -44,8 +44,9 @@
 
   // ---------- text on the cartouche ----------
   const fields = () => ({ title: $("f-title").value.trim(), subtitle: $("f-sub").value.trim(), date: $("f-date").value.trim() });
-  function drawText(ctx, r, k) {
-    const c = r.cartouche, v = fields();
+  const defaults = (r) => ({ title: r.cartouche.title.default, subtitle: r.cartouche.subtitle.default, date: r.cartouche.date.default });
+  function drawText(ctx, r, k, v = fields()) {
+    const c = r.cartouche;
     ctx.fillStyle = c.ink;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -79,7 +80,6 @@
     const v = fields();
     cv.setAttribute("aria-label", `Preview of the ${styleOf(r.style).name} atlas page titled "${v.title || "untitled"}"` +
       (v.subtitle ? `, subtitle "${v.subtitle}"` : "") + (v.date ? `, dated ${v.date}` : ""));
-    drawTee(r);
   }
 
   async function drawTee(r) {
@@ -90,7 +90,7 @@
     const ctx = cv.getContext("2d");
     ctx.clearRect(0, 0, w, h);
     ctx.drawImage(im, 0, 0, w, h);
-    drawText(ctx, r, w / r.page.w);
+    drawText(ctx, r, w / r.page.w, defaults(r));   // the tee file carries the map's original title, so the mockup does too
   }
 
   // ---------- pickers (radiogroups with roving focus) ----------
@@ -108,19 +108,21 @@
       b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1;
     });
     sync(current);
-    el.addEventListener("click", (e) => { const b = e.target.closest("[role=radio]"); if (b) { sync(b.dataset.id); onPick(b.dataset.id); } });
+    let cur = current;
+    const pick = (id) => { sync(id); if (id !== cur) { cur = id; onPick(id); } };
+    el.addEventListener("click", (e) => { const b = e.target.closest("[role=radio]"); if (b) pick(b.dataset.id); });
     el.addEventListener("keydown", (e) => {
       const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
       if (!(e.key in keys)) return;
       e.preventDefault();
       const bs = [...el.querySelectorAll("[role=radio]")];
       const i = (bs.indexOf(document.activeElement) + keys[e.key] + bs.length) % bs.length;
-      bs[i].focus(); sync(bs[i].dataset.id); onPick(bs[i].dataset.id);
+      bs[i].focus(); pick(bs[i].dataset.id);
     });
   }
-  const card = (thumb, title, sub) => {
-    const b = document.createElement("button");
-    b.className = "card";
+  const card = (thumb, title, sub, tag = "button") => {
+    const b = document.createElement(tag);
+    b.className = tag === "button" ? "card" : "card card-static";
     b.innerHTML = `<img src="${thumb}" alt="" loading="lazy" width="64" height="64"><span><b></b><small></small></span>`;
     b.querySelector("b").textContent = title;
     b.querySelector("small").textContent = sub;
@@ -146,7 +148,7 @@
     li.querySelector("a").href = fr.poster; li.querySelector("a").textContent = "Full-resolution poster";
     li.querySelector("span").textContent = "· 4800 × 6000 PNG, about 32 MB, with the map's original title";
     $("dl-links").appendChild(li);
-    drawPreview();
+    drawPreview(); drawTee(r);
   }
   function resetFields() {
     const c = render().cartouche;
@@ -203,14 +205,20 @@
     const m = state.m = await (await fetch("data/manifest.json")).json();
     state.trek = m.renders[0].trek; state.style = m.renders[0].style;
 
-    radioGroup($("trek-list"), m.treks, state.trek, (id) => { state.trek = id; setRender(); }, (t) => {
+    // A picker with one option is shown as a plain card, so it does not promise a choice it cannot give.
+    const picker = (el, items, current, onPick, build, noteEl, note) => {
+      if (items.length > 1) { radioGroup(el, items, current, onPick, (it) => build(it, "button")); noteEl.textContent = ""; return; }
+      el.removeAttribute("role"); el.removeAttribute("aria-label");
+      el.innerHTML = ""; el.appendChild(build(items[0], "div"));
+      noteEl.textContent = note;
+    };
+    picker($("trek-list"), m.treks, state.trek, (id) => { state.trek = id; setRender(); }, (t, tag) => {
       const r = m.renders.find((x) => x.trek === t.id);
       return card(r ? r.preview.src : "img/logo-mark.svg", t.name,
-        [t.region, t.distance_km ? `${t.distance_km} km` : null].filter(Boolean).join(" · "));
-    });
-    $("trek-note").textContent = m.treks.length === 1 ? "Only this trek is rendered so far." : "";
-    radioGroup($("style-list"), m.styles, state.style, (id) => { state.style = id; setRender(); },
-      (s) => card(s.swatch_img.src, s.name, `Painted by ${s.model}`));
+        [t.region, t.distance_km ? `${t.distance_km} km` : null].filter(Boolean).join(" · "), tag);
+    }, $("trek-note"), "Only this trek is rendered so far. More are coming.");
+    picker($("style-list"), m.styles, state.style, (id) => { state.style = id; setRender(); },
+      (s, tag) => card(s.swatch_img.src, s.name, `Painted by ${s.model}`, tag), $("style-note"), "Only this style is painted so far. More are coming.");
     radioGroup($("shirt-list"), SHIRTS, state.shirt, (id) => {
       state.shirt = id; $("tee").style.setProperty("--shirt", SHIRTS.find((s) => s.id === id).color);
     }, (s) => {
@@ -233,6 +241,7 @@
     $("mode-compare").addEventListener("click", () => {
       state.compare = !state.compare;
       $("mode-compare").setAttribute("aria-pressed", state.compare);
+      $("mode-compare").textContent = state.compare ? "Back to my atlas" : "See what the model painted";
       $("preview").hidden = state.compare; $("compare").hidden = !state.compare;
     });
     slider();
