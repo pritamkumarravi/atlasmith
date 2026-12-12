@@ -43,7 +43,7 @@
   };
 
   // ---------- text on the cartouche ----------
-  const fields = () => ({ title: $("f-title").value.trim(), subtitle: $("f-sub").value.trim(), date: $("f-date").value.trim() });
+  const fields = () => ({ title: $("f-title").value.trim(), subtitle: $("f-sub").value.replace(/\s+/g, " ").trim(), date: $("f-date").value.trim() });
   const defaults = (r) => ({ title: r.cartouche.title.default, subtitle: r.cartouche.subtitle.default, date: r.cartouche.date.default });
   function drawText(ctx, r, k, v = fields()) {
     const c = r.cartouche;
@@ -236,6 +236,8 @@
     resetFields(); state.resetOnSwitch = false;
     setRender();
     ["f-title", "f-sub", "f-date"].forEach((id) => $(id).addEventListener("input", drawPreview));
+    // the subtitle wraps on screen but is one line on the map, so Enter does not add a line break
+    $("f-sub").addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
     $("f-reset").addEventListener("click", () => { resetFields(); drawPreview(); });
     $("dl-poster").addEventListener("click", downloadPoster);
     $("mode-compare").addEventListener("click", () => {
