@@ -1,0 +1,10 @@
+# Great Lakes of Kashmir. Shortlist candidate: bbox is a first guess around the trek, widened to the page's aspect.
+id: great-lakes-of-kashmir
+name: Great Lakes of Kashmir
+region: Ganderbal, Jammu and Kashmir, India
+# Cropped: the first box (34.27, 74.88, 34.47, 75.32, widened to the page) caught the Line of Control in
+# its north-east corner (34.565 N, 75.304 E and beyond). This box, widened, ends at 34.558 N and 75.30 E.
+bbox: [34.21, 74.93, 34.55, 75.30]
+route:
+  via: [Sonamarg, Nichinai Campsite, Vishensar Campsite, Gadsar campsite, Gangbal campsite, Naranag]
+  label: Sonamarg to Naranag past the lakes, one way

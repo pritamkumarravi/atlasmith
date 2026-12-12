@@ -1,13 +1,16 @@
 .venv/
 build/
-data/vof/dem.tif
+data/*/dem.tif
 __pycache__/
 *.pyc
 .env
 .DS_Store
-assets/_candidates/
+styles/*/_candidates/
 # full-resolution print exports (30+ MB each): added once at the end, not on every iteration
 exports/*.png
 .vercel/
 *.log
 .claude/settings.local.json
+
+# raw Overpass responses, cached by query hash; data/<id>/osm.json and boundaries.json are the committed copies
+data/*/overpass/

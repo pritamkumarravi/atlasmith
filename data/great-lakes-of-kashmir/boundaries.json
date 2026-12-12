@@ -1,0 +1,10047 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-12T06:27:01Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "relation",
+   "id": 13414392,
+   "bounds": {
+    "minlat": 34.5648026,
+    "minlon": 75.3041889,
+    "maxlat": 34.5811828,
+    "maxlon": 75.320012
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 288962101,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1498755882,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1498755887,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201989210,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 131631559,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 310177073,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 310177074,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 719015795,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 848875339,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 551819555,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 719015792,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 46246261,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 46246263,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 668050629,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 46343247,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 718975625,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 689360301,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 668028054,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753232402,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 46343251,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 668028074,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 718975612,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 46343249,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753080690,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 718975609,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 913461723,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 913461721,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753080682,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753080678,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753080683,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753080679,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753080684,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586687995,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753080693,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1190576581,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 687829923,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1190576580,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753192802,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1190576550,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586687994,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753192807,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753192810,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586687993,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1034042791,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 687791426,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1034042790,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753192811,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753220687,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208657659,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403826,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403827,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403829,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703157,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1253359920,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1253359921,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208662329,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703156,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711425439,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753220693,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 687791386,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703109,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703155,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703153,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 914054260,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226350,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226352,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704559,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704556,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703151,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226353,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753873784,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704558,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703152,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 715330050,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 715330049,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704561,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703149,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703142,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753873786,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753862699,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703110,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753881192,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703128,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208805194,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703112,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 687745245,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754022064,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754022067,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703111,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168813188,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711800848,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+       "lat": 34.5811828,
+       "lon": 75.3041889
+      },
+      {
+       "lat": 34.5810474,
+       "lon": 75.3043856
+      },
+      {
+       "lat": 34.5807922,
+       "lon": 75.3045568
+      },
+      {
+       "lat": 34.5807228,
+       "lon": 75.3046968
+      },
+      {
+       "lat": 34.5805374,
+       "lon": 75.3049025
+      },
+      {
+       "lat": 34.580418,
+       "lon": 75.3051022
+      },
+      {
+       "lat": 34.5803014,
+       "lon": 75.3052031
+      },
+      {
+       "lat": 34.5802193,
+       "lon": 75.3052528
+      },
+      {
+       "lat": 34.5800069,
+       "lon": 75.3055094
+      },
+      {
+       "lat": 34.5798166,
+       "lon": 75.3056442
+      },
+      {
+       "lat": 34.5795931,
+       "lon": 75.3058334
+      },
+      {
+       "lat": 34.5794091,
+       "lon": 75.3059586
+      },
+      {
+       "lat": 34.5792478,
+       "lon": 75.3060099
+      },
+      {
+       "lat": 34.5791375,
+       "lon": 75.306081
+      },
+      {
+       "lat": 34.5789774,
+       "lon": 75.3061615
+      },
+      {
+       "lat": 34.5789498,
+       "lon": 75.3062244
+      },
+      {
+       "lat": 34.5789172,
+       "lon": 75.3065677
+      },
+      {
+       "lat": 34.5789398,
+       "lon": 75.3069706
+      },
+      {
+       "lat": 34.5789397,
+       "lon": 75.3073694
+      },
+      {
+       "lat": 34.5789207,
+       "lon": 75.3075143
+      },
+      {
+       "lat": 34.5788913,
+       "lon": 75.3077724
+      },
+      {
+       "lat": 34.5789057,
+       "lon": 75.3079058
+      },
+      {
+       "lat": 34.578871,
+       "lon": 75.308042
+      },
+      {
+       "lat": 34.5788013,
+       "lon": 75.3081147
+      },
+      {
+       "lat": 34.5787874,
+       "lon": 75.3082467
+      },
+      {
+       "lat": 34.5787601,
+       "lon": 75.3083565
+      },
+      {
+       "lat": 34.5786956,
+       "lon": 75.3085335
+      },
+      {
+       "lat": 34.5786124,
+       "lon": 75.3086704
+      },
+      {
+       "lat": 34.5785593,
+       "lon": 75.3087336
+      },
+      {
+       "lat": 34.5784837,
+       "lon": 75.3087934
+      },
+      {
+       "lat": 34.5783731,
+       "lon": 75.3087943
+      },
+      {
+       "lat": 34.5783281,
+       "lon": 75.3088492
+      },
+      {
+       "lat": 34.5783044,
+       "lon": 75.3091025
+      },
+      {
+       "lat": 34.5782696,
+       "lon": 75.3091938
+      },
+      {
+       "lat": 34.5781871,
+       "lon": 75.3093173
+      },
+      {
+       "lat": 34.5781483,
+       "lon": 75.3095257
+      },
+      {
+       "lat": 34.5781145,
+       "lon": 75.3096105
+      },
+      {
+       "lat": 34.5780931,
+       "lon": 75.3098369
+      },
+      {
+       "lat": 34.5780625,
+       "lon": 75.3099222
+      },
+      {
+       "lat": 34.578059,
+       "lon": 75.3100122
+      },
+      {
+       "lat": 34.578016,
+       "lon": 75.3101125
+      },
+      {
+       "lat": 34.5780146,
+       "lon": 75.3101498
+      },
+      {
+       "lat": 34.5779881,
+       "lon": 75.3102055
+      },
+      {
+       "lat": 34.5779599,
+       "lon": 75.3102408
+      },
+      {
+       "lat": 34.5779217,
+       "lon": 75.3102542
+      },
+      {
+       "lat": 34.5778463,
+       "lon": 75.3103528
+      },
+      {
+       "lat": 34.5777826,
+       "lon": 75.3104246
+      },
+      {
+       "lat": 34.5776882,
+       "lon": 75.3104405
+      },
+      {
+       "lat": 34.5776198,
+       "lon": 75.3105346
+      },
+      {
+       "lat": 34.5775689,
+       "lon": 75.310589
+      },
+      {
+       "lat": 34.5774945,
+       "lon": 75.3107425
+      },
+      {
+       "lat": 34.5773669,
+       "lon": 75.3108311
+      },
+      {
+       "lat": 34.577196,
+       "lon": 75.3109148
+      },
+      {
+       "lat": 34.5771662,
+       "lon": 75.3109647
+      },
+      {
+       "lat": 34.5771045,
+       "lon": 75.310991
+      },
+      {
+       "lat": 34.5770579,
+       "lon": 75.3110112
+      },
+      {
+       "lat": 34.5770082,
+       "lon": 75.3110519
+      },
+      {
+       "lat": 34.5769408,
+       "lon": 75.3111416
+      },
+      {
+       "lat": 34.5768805,
+       "lon": 75.3111765
+      },
+      {
+       "lat": 34.5768702,
+       "lon": 75.3112256
+      },
+      {
+       "lat": 34.5768457,
+       "lon": 75.3112519
+      },
+      {
+       "lat": 34.5768064,
+       "lon": 75.3112488
+      },
+      {
+       "lat": 34.5767636,
+       "lon": 75.3112786
+      },
+      {
+       "lat": 34.5767148,
+       "lon": 75.3112804
+      },
+      {
+       "lat": 34.5766566,
+       "lon": 75.3112984
+      },
+      {
+       "lat": 34.5765456,
+       "lon": 75.3113656
+      },
+      {
+       "lat": 34.5764021,
+       "lon": 75.3114425
+      },
+      {
+       "lat": 34.5763484,
+       "lon": 75.3114655
+      },
+      {
+       "lat": 34.5762449,
+       "lon": 75.3114621
+      },
+      {
+       "lat": 34.5762167,
+       "lon": 75.311513
+      },
+      {
+       "lat": 34.5761336,
+       "lon": 75.3115247
+      },
+      {
+       "lat": 34.576035,
+       "lon": 75.3115031
+      },
+      {
+       "lat": 34.5758731,
+       "lon": 75.3115399
+      },
+      {
+       "lat": 34.5758244,
+       "lon": 75.3115831
+      },
+      {
+       "lat": 34.5756959,
+       "lon": 75.3116284
+      },
+      {
+       "lat": 34.5756542,
+       "lon": 75.3116737
+      },
+      {
+       "lat": 34.5755945,
+       "lon": 75.3117019
+      },
+      {
+       "lat": 34.5755668,
+       "lon": 75.3117517
+      },
+      {
+       "lat": 34.5755099,
+       "lon": 75.3118099
+      },
+      {
+       "lat": 34.5753344,
+       "lon": 75.3119955
+      },
+      {
+       "lat": 34.5752841,
+       "lon": 75.3120468
+      },
+      {
+       "lat": 34.5751942,
+       "lon": 75.3120873
+      },
+      {
+       "lat": 34.5751094,
+       "lon": 75.3121872
+      },
+      {
+       "lat": 34.5750412,
+       "lon": 75.3122242
+      },
+      {
+       "lat": 34.5749761,
+       "lon": 75.312224
+      },
+      {
+       "lat": 34.5748832,
+       "lon": 75.312326
+      },
+      {
+       "lat": 34.5747187,
+       "lon": 75.3123768
+      },
+      {
+       "lat": 34.5746294,
+       "lon": 75.3124501
+      },
+      {
+       "lat": 34.5745313,
+       "lon": 75.3125196
+      },
+      {
+       "lat": 34.5744392,
+       "lon": 75.312538
+      },
+      {
+       "lat": 34.5743253,
+       "lon": 75.3126471
+      },
+      {
+       "lat": 34.5742488,
+       "lon": 75.3127515
+      },
+      {
+       "lat": 34.5741272,
+       "lon": 75.3128211
+      },
+      {
+       "lat": 34.5740783,
+       "lon": 75.3129148
+      },
+      {
+       "lat": 34.5738965,
+       "lon": 75.3130114
+      },
+      {
+       "lat": 34.5738023,
+       "lon": 75.3130701
+      },
+      {
+       "lat": 34.5735963,
+       "lon": 75.3132676
+      },
+      {
+       "lat": 34.5734947,
+       "lon": 75.3133023
+      },
+      {
+       "lat": 34.5734401,
+       "lon": 75.3133619
+      },
+      {
+       "lat": 34.5733585,
+       "lon": 75.3134203
+      },
+      {
+       "lat": 34.5732726,
+       "lon": 75.3135588
+      },
+      {
+       "lat": 34.5732246,
+       "lon": 75.3136332
+      },
+      {
+       "lat": 34.573128,
+       "lon": 75.3136811
+      },
+      {
+       "lat": 34.5730682,
+       "lon": 75.3138698
+      },
+      {
+       "lat": 34.5730272,
+       "lon": 75.3139027
+      },
+      {
+       "lat": 34.5729738,
+       "lon": 75.3140175
+      },
+      {
+       "lat": 34.5729341,
+       "lon": 75.3140539
+      },
+      {
+       "lat": 34.5729339,
+       "lon": 75.3140896
+      },
+      {
+       "lat": 34.5728406,
+       "lon": 75.3141737
+      },
+      {
+       "lat": 34.5727684,
+       "lon": 75.3141743
+      },
+      {
+       "lat": 34.5727222,
+       "lon": 75.3142241
+      },
+      {
+       "lat": 34.5726766,
+       "lon": 75.3143271
+      },
+      {
+       "lat": 34.5725804,
+       "lon": 75.314433
+      },
+      {
+       "lat": 34.5724568,
+       "lon": 75.3144025
+      },
+      {
+       "lat": 34.572424,
+       "lon": 75.3144278
+      },
+      {
+       "lat": 34.5722848,
+       "lon": 75.314426
+      },
+      {
+       "lat": 34.5720062,
+       "lon": 75.3144257
+      },
+      {
+       "lat": 34.5718826,
+       "lon": 75.3143379
+      },
+      {
+       "lat": 34.5718135,
+       "lon": 75.3143923
+      },
+      {
+       "lat": 34.5717465,
+       "lon": 75.3144015
+      },
+      {
+       "lat": 34.5716944,
+       "lon": 75.3144533
+      },
+      {
+       "lat": 34.5715808,
+       "lon": 75.314548
+      },
+      {
+       "lat": 34.571487,
+       "lon": 75.3145892
+      },
+      {
+       "lat": 34.5713267,
+       "lon": 75.3146511
+      },
+      {
+       "lat": 34.5712353,
+       "lon": 75.3146521
+      },
+      {
+       "lat": 34.5711493,
+       "lon": 75.3147062
+      },
+      {
+       "lat": 34.5710333,
+       "lon": 75.3147488
+      },
+      {
+       "lat": 34.5709296,
+       "lon": 75.314752
+      },
+      {
+       "lat": 34.5708823,
+       "lon": 75.3148142
+      },
+      {
+       "lat": 34.5707369,
+       "lon": 75.31483
+      },
+      {
+       "lat": 34.5706117,
+       "lon": 75.3148169
+      },
+      {
+       "lat": 34.5705713,
+       "lon": 75.3148433
+      },
+      {
+       "lat": 34.5704924,
+       "lon": 75.3148327
+      },
+      {
+       "lat": 34.570409,
+       "lon": 75.3147145
+      },
+      {
+       "lat": 34.5703559,
+       "lon": 75.3147342
+      },
+      {
+       "lat": 34.5702143,
+       "lon": 75.3147345
+      },
+      {
+       "lat": 34.5700477,
+       "lon": 75.3147647
+      },
+      {
+       "lat": 34.5699227,
+       "lon": 75.3147415
+      },
+      {
+       "lat": 34.5698323,
+       "lon": 75.3148319
+      },
+      {
+       "lat": 34.5697691,
+       "lon": 75.3148816
+      },
+      {
+       "lat": 34.5697615,
+       "lon": 75.3149333
+      },
+      {
+       "lat": 34.569707,
+       "lon": 75.3150602
+      },
+      {
+       "lat": 34.5695596,
+       "lon": 75.3152573
+      },
+      {
+       "lat": 34.5694744,
+       "lon": 75.3153685
+      },
+      {
+       "lat": 34.5694158,
+       "lon": 75.3154174
+      },
+      {
+       "lat": 34.5693176,
+       "lon": 75.3154377
+      },
+      {
+       "lat": 34.5691608,
+       "lon": 75.3153973
+      },
+      {
+       "lat": 34.5690584,
+       "lon": 75.3153607
+      },
+      {
+       "lat": 34.5689645,
+       "lon": 75.3156246
+      },
+      {
+       "lat": 34.5689015,
+       "lon": 75.3156993
+      },
+      {
+       "lat": 34.5687291,
+       "lon": 75.3158292
+      },
+      {
+       "lat": 34.5685413,
+       "lon": 75.3160674
+      },
+      {
+       "lat": 34.5684798,
+       "lon": 75.3161734
+      },
+      {
+       "lat": 34.5684716,
+       "lon": 75.3162166
+      },
+      {
+       "lat": 34.5684162,
+       "lon": 75.3162931
+      },
+      {
+       "lat": 34.5683282,
+       "lon": 75.3163799
+      },
+      {
+       "lat": 34.5681834,
+       "lon": 75.3164784
+      },
+      {
+       "lat": 34.5680892,
+       "lon": 75.3165606
+      },
+      {
+       "lat": 34.5679467,
+       "lon": 75.3166518
+      },
+      {
+       "lat": 34.5678846,
+       "lon": 75.3167687
+      },
+      {
+       "lat": 34.5677999,
+       "lon": 75.3169291
+      },
+      {
+       "lat": 34.5677088,
+       "lon": 75.3170603
+      },
+      {
+       "lat": 34.5674883,
+       "lon": 75.3172154
+      },
+      {
+       "lat": 34.5674421,
+       "lon": 75.3172549
+      },
+      {
+       "lat": 34.5672762,
+       "lon": 75.3173363
+      },
+      {
+       "lat": 34.5672288,
+       "lon": 75.3173787
+      },
+      {
+       "lat": 34.5671777,
+       "lon": 75.3174794
+      },
+      {
+       "lat": 34.5671042,
+       "lon": 75.3175144
+      },
+      {
+       "lat": 34.5670355,
+       "lon": 75.3175569
+      },
+      {
+       "lat": 34.5669966,
+       "lon": 75.3176749
+      },
+      {
+       "lat": 34.5668833,
+       "lon": 75.3177773
+      },
+      {
+       "lat": 34.5668438,
+       "lon": 75.3177878
+      },
+      {
+       "lat": 34.5667152,
+       "lon": 75.3179275
+      },
+      {
+       "lat": 34.5666205,
+       "lon": 75.3180407
+      },
+      {
+       "lat": 34.5665721,
+       "lon": 75.3181197
+      },
+      {
+       "lat": 34.5664257,
+       "lon": 75.318212
+      },
+      {
+       "lat": 34.5663951,
+       "lon": 75.3182941
+      },
+      {
+       "lat": 34.5662804,
+       "lon": 75.318362
+      },
+      {
+       "lat": 34.5661814,
+       "lon": 75.3183839
+      },
+      {
+       "lat": 34.5660986,
+       "lon": 75.3183898
+      },
+      {
+       "lat": 34.565986,
+       "lon": 75.3185387
+      },
+      {
+       "lat": 34.5658821,
+       "lon": 75.318784
+      },
+      {
+       "lat": 34.5658145,
+       "lon": 75.3188582
+      },
+      {
+       "lat": 34.5657445,
+       "lon": 75.3189245
+      },
+      {
+       "lat": 34.5657376,
+       "lon": 75.3190332
+      },
+      {
+       "lat": 34.5656351,
+       "lon": 75.3190749
+      },
+      {
+       "lat": 34.5655611,
+       "lon": 75.319193
+      },
+      {
+       "lat": 34.5654852,
+       "lon": 75.3192161
+      },
+      {
+       "lat": 34.5654074,
+       "lon": 75.319308
+      },
+      {
+       "lat": 34.5653265,
+       "lon": 75.3193596
+      },
+      {
+       "lat": 34.5652025,
+       "lon": 75.3193993
+      },
+      {
+       "lat": 34.5651038,
+       "lon": 75.319483
+      },
+      {
+       "lat": 34.5650584,
+       "lon": 75.3196275
+      },
+      {
+       "lat": 34.5650167,
+       "lon": 75.3197181
+      },
+      {
+       "lat": 34.5649632,
+       "lon": 75.3197555
+      },
+      {
+       "lat": 34.5649076,
+       "lon": 75.3197829
+      },
+      {
+       "lat": 34.5648693,
+       "lon": 75.3198414
+      },
+      {
+       "lat": 34.56484,
+       "lon": 75.3199168
+      },
+      {
+       "lat": 34.5648026,
+       "lon": 75.320012
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 711800850,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 831326962,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831326963,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831328508,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831368208,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831368207,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804847,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1327845756,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703114,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703113,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 741956963,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804844,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703158,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754090663,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 132959991,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1276291269,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 905717165,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 329316222,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 484308119,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804850,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1536432437,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201864290,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 204784124,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 340317211,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201864297,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 204779878,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1493090667,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 563799816,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 525054377,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 296644252,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 973960227,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 973960228,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201864292,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 895941548,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 826045692,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 898009158,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1453878643,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 899519646,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1453878646,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201864293,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201864296,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1305062635,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201864295,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1454180185,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201864294,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 804672674,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 817049118,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201963203,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201963202,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 911415831,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201963204,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1361381572,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1361381570,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1361381571,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 845790750,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 845790751,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1305062634,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 843910193,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201963201,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201989205,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 537069331,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1452774042,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201989209,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 484553387,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 484548020,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1558046131,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 537053851,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201989219,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201989218,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201989207,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 536962322,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1498755884,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 868036658,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "relation",
+     "ref": 1943188,
+     "role": "subarea"
+    },
+    {
+     "type": "relation",
+     "ref": 5515045,
+     "role": "subarea"
+    }
+   ],
+   "tags": {
+    "alt_name": "Indian Occupied Kashmir",
+    "alt_name:fr": "Cachemire occup\u00e9 par l'Inde",
+    "alt_name:ur": "\u0645\u0642\u0628\u0648\u0636\u06c1 \u06a9\u0634\u0645\u06cc\u0631;\u0628\u06be\u0627\u0631\u062a\u06cc \u0645\u0642\u0628\u0648\u0636\u06c1 \u06a9\u0634\u0645\u06cc\u0631",
+    "boundary": "disputed",
+    "claimed_by": "PK",
+    "controlled_by": "IN",
+    "name": "Indian-administered Kashmir",
+    "name:de": "Kaschmir unter indischer Verwaltung",
+    "name:el": "\u0394\u03b9\u03bf\u03b9\u03ba\u03bf\u03cd\u03bc\u03b5\u03bd\u03bf \u03b1\u03c0\u03cc \u03c4\u03b7\u03bd \u0399\u03bd\u03b4\u03af\u03b1 \u039a\u03b1\u03c3\u03bc\u03af\u03c1",
+    "name:es": "Cachemira administrada por India",
+    "name:fr": "Cachemire sous administration indienne",
+    "name:ko": "\uc778\ub3c4\ub839 \uce74\uc288\ubbf8\ub974",
+    "name:ur": "\u0628\u06be\u0627\u0631\u062a \u06a9\u06d2 \u0632\u06cc\u0631 \u0627\u0646\u062a\u0638\u0627\u0645 \u06a9\u0634\u0645\u06cc\u0631",
+    "name:zh": "\u5370\u63a7\u514b\u4ec0\u7c73\u5c14",
+    "type": "boundary",
+    "wikidata": "Q12823845"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13414393,
+   "bounds": {
+    "minlat": 34.5648026,
+    "minlon": 75.3041889,
+    "maxlat": 34.5811828,
+    "maxlon": 75.320012
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 1276291269,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 905717165,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 329316222,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 484308119,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804850,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1536432437,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1500252672,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201863238,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168299826,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201863240,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201863239,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 340317212,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1493090662,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 202062117,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1554713339,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201863237,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201799448,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1493107878,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1244219099,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1493090664,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1244219106,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201799446,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798560,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798568,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798582,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798559,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798570,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798567,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798569,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168299829,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798571,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798558,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 201798573,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1218836855,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1243969348,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 444940287,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1243965663,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1218931239,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219538972,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1286382780,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219538973,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1286382779,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219548544,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219552045,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219557174,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219552047,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219569157,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219567572,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1219560005,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208805193,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1243838320,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577802772,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577828101,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577826555,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 45777828,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 45777455,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 583367329,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208689883,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577851975,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 583361840,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577572679,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 575707164,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577502705,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 575708187,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577713065,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577567421,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 577336133,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 576435158,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 579357364,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 584405672,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208412320,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208412321,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208657662,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 584409847,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1190576456,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208412323,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1034042791,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 687791426,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1034042790,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753192811,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753220687,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208657659,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403826,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403827,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403829,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703157,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1253359920,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1253359921,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208662329,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703156,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711425439,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753220693,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 687791386,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703109,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703155,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703153,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 914054260,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226350,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226352,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704559,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704556,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703151,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226353,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753873784,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704558,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703152,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 715330050,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 715330049,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704561,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703149,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703142,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753873786,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753862699,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703110,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753881192,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703128,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208805194,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703112,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 687745245,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754022064,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754022067,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703111,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168813188,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711800848,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+       "lat": 34.5811828,
+       "lon": 75.3041889
+      },
+      {
+       "lat": 34.5810474,
+       "lon": 75.3043856
+      },
+      {
+       "lat": 34.5807922,
+       "lon": 75.3045568
+      },
+      {
+       "lat": 34.5807228,
+       "lon": 75.3046968
+      },
+      {
+       "lat": 34.5805374,
+       "lon": 75.3049025
+      },
+      {
+       "lat": 34.580418,
+       "lon": 75.3051022
+      },
+      {
+       "lat": 34.5803014,
+       "lon": 75.3052031
+      },
+      {
+       "lat": 34.5802193,
+       "lon": 75.3052528
+      },
+      {
+       "lat": 34.5800069,
+       "lon": 75.3055094
+      },
+      {
+       "lat": 34.5798166,
+       "lon": 75.3056442
+      },
+      {
+       "lat": 34.5795931,
+       "lon": 75.3058334
+      },
+      {
+       "lat": 34.5794091,
+       "lon": 75.3059586
+      },
+      {
+       "lat": 34.5792478,
+       "lon": 75.3060099
+      },
+      {
+       "lat": 34.5791375,
+       "lon": 75.306081
+      },
+      {
+       "lat": 34.5789774,
+       "lon": 75.3061615
+      },
+      {
+       "lat": 34.5789498,
+       "lon": 75.3062244
+      },
+      {
+       "lat": 34.5789172,
+       "lon": 75.3065677
+      },
+      {
+       "lat": 34.5789398,
+       "lon": 75.3069706
+      },
+      {
+       "lat": 34.5789397,
+       "lon": 75.3073694
+      },
+      {
+       "lat": 34.5789207,
+       "lon": 75.3075143
+      },
+      {
+       "lat": 34.5788913,
+       "lon": 75.3077724
+      },
+      {
+       "lat": 34.5789057,
+       "lon": 75.3079058
+      },
+      {
+       "lat": 34.578871,
+       "lon": 75.308042
+      },
+      {
+       "lat": 34.5788013,
+       "lon": 75.3081147
+      },
+      {
+       "lat": 34.5787874,
+       "lon": 75.3082467
+      },
+      {
+       "lat": 34.5787601,
+       "lon": 75.3083565
+      },
+      {
+       "lat": 34.5786956,
+       "lon": 75.3085335
+      },
+      {
+       "lat": 34.5786124,
+       "lon": 75.3086704
+      },
+      {
+       "lat": 34.5785593,
+       "lon": 75.3087336
+      },
+      {
+       "lat": 34.5784837,
+       "lon": 75.3087934
+      },
+      {
+       "lat": 34.5783731,
+       "lon": 75.3087943
+      },
+      {
+       "lat": 34.5783281,
+       "lon": 75.3088492
+      },
+      {
+       "lat": 34.5783044,
+       "lon": 75.3091025
+      },
+      {
+       "lat": 34.5782696,
+       "lon": 75.3091938
+      },
+      {
+       "lat": 34.5781871,
+       "lon": 75.3093173
+      },
+      {
+       "lat": 34.5781483,
+       "lon": 75.3095257
+      },
+      {
+       "lat": 34.5781145,
+       "lon": 75.3096105
+      },
+      {
+       "lat": 34.5780931,
+       "lon": 75.3098369
+      },
+      {
+       "lat": 34.5780625,
+       "lon": 75.3099222
+      },
+      {
+       "lat": 34.578059,
+       "lon": 75.3100122
+      },
+      {
+       "lat": 34.578016,
+       "lon": 75.3101125
+      },
+      {
+       "lat": 34.5780146,
+       "lon": 75.3101498
+      },
+      {
+       "lat": 34.5779881,
+       "lon": 75.3102055
+      },
+      {
+       "lat": 34.5779599,
+       "lon": 75.3102408
+      },
+      {
+       "lat": 34.5779217,
+       "lon": 75.3102542
+      },
+      {
+       "lat": 34.5778463,
+       "lon": 75.3103528
+      },
+      {
+       "lat": 34.5777826,
+       "lon": 75.3104246
+      },
+      {
+       "lat": 34.5776882,
+       "lon": 75.3104405
+      },
+      {
+       "lat": 34.5776198,
+       "lon": 75.3105346
+      },
+      {
+       "lat": 34.5775689,
+       "lon": 75.310589
+      },
+      {
+       "lat": 34.5774945,
+       "lon": 75.3107425
+      },
+      {
+       "lat": 34.5773669,
+       "lon": 75.3108311
+      },
+      {
+       "lat": 34.577196,
+       "lon": 75.3109148
+      },
+      {
+       "lat": 34.5771662,
+       "lon": 75.3109647
+      },
+      {
+       "lat": 34.5771045,
+       "lon": 75.310991
+      },
+      {
+       "lat": 34.5770579,
+       "lon": 75.3110112
+      },
+      {
+       "lat": 34.5770082,
+       "lon": 75.3110519
+      },
+      {
+       "lat": 34.5769408,
+       "lon": 75.3111416
+      },
+      {
+       "lat": 34.5768805,
+       "lon": 75.3111765
+      },
+      {
+       "lat": 34.5768702,
+       "lon": 75.3112256
+      },
+      {
+       "lat": 34.5768457,
+       "lon": 75.3112519
+      },
+      {
+       "lat": 34.5768064,
+       "lon": 75.3112488
+      },
+      {
+       "lat": 34.5767636,
+       "lon": 75.3112786
+      },
+      {
+       "lat": 34.5767148,
+       "lon": 75.3112804
+      },
+      {
+       "lat": 34.5766566,
+       "lon": 75.3112984
+      },
+      {
+       "lat": 34.5765456,
+       "lon": 75.3113656
+      },
+      {
+       "lat": 34.5764021,
+       "lon": 75.3114425
+      },
+      {
+       "lat": 34.5763484,
+       "lon": 75.3114655
+      },
+      {
+       "lat": 34.5762449,
+       "lon": 75.3114621
+      },
+      {
+       "lat": 34.5762167,
+       "lon": 75.311513
+      },
+      {
+       "lat": 34.5761336,
+       "lon": 75.3115247
+      },
+      {
+       "lat": 34.576035,
+       "lon": 75.3115031
+      },
+      {
+       "lat": 34.5758731,
+       "lon": 75.3115399
+      },
+      {
+       "lat": 34.5758244,
+       "lon": 75.3115831
+      },
+      {
+       "lat": 34.5756959,
+       "lon": 75.3116284
+      },
+      {
+       "lat": 34.5756542,
+       "lon": 75.3116737
+      },
+      {
+       "lat": 34.5755945,
+       "lon": 75.3117019
+      },
+      {
+       "lat": 34.5755668,
+       "lon": 75.3117517
+      },
+      {
+       "lat": 34.5755099,
+       "lon": 75.3118099
+      },
+      {
+       "lat": 34.5753344,
+       "lon": 75.3119955
+      },
+      {
+       "lat": 34.5752841,
+       "lon": 75.3120468
+      },
+      {
+       "lat": 34.5751942,
+       "lon": 75.3120873
+      },
+      {
+       "lat": 34.5751094,
+       "lon": 75.3121872
+      },
+      {
+       "lat": 34.5750412,
+       "lon": 75.3122242
+      },
+      {
+       "lat": 34.5749761,
+       "lon": 75.312224
+      },
+      {
+       "lat": 34.5748832,
+       "lon": 75.312326
+      },
+      {
+       "lat": 34.5747187,
+       "lon": 75.3123768
+      },
+      {
+       "lat": 34.5746294,
+       "lon": 75.3124501
+      },
+      {
+       "lat": 34.5745313,
+       "lon": 75.3125196
+      },
+      {
+       "lat": 34.5744392,
+       "lon": 75.312538
+      },
+      {
+       "lat": 34.5743253,
+       "lon": 75.3126471
+      },
+      {
+       "lat": 34.5742488,
+       "lon": 75.3127515
+      },
+      {
+       "lat": 34.5741272,
+       "lon": 75.3128211
+      },
+      {
+       "lat": 34.5740783,
+       "lon": 75.3129148
+      },
+      {
+       "lat": 34.5738965,
+       "lon": 75.3130114
+      },
+      {
+       "lat": 34.5738023,
+       "lon": 75.3130701
+      },
+      {
+       "lat": 34.5735963,
+       "lon": 75.3132676
+      },
+      {
+       "lat": 34.5734947,
+       "lon": 75.3133023
+      },
+      {
+       "lat": 34.5734401,
+       "lon": 75.3133619
+      },
+      {
+       "lat": 34.5733585,
+       "lon": 75.3134203
+      },
+      {
+       "lat": 34.5732726,
+       "lon": 75.3135588
+      },
+      {
+       "lat": 34.5732246,
+       "lon": 75.3136332
+      },
+      {
+       "lat": 34.573128,
+       "lon": 75.3136811
+      },
+      {
+       "lat": 34.5730682,
+       "lon": 75.3138698
+      },
+      {
+       "lat": 34.5730272,
+       "lon": 75.3139027
+      },
+      {
+       "lat": 34.5729738,
+       "lon": 75.3140175
+      },
+      {
+       "lat": 34.5729341,
+       "lon": 75.3140539
+      },
+      {
+       "lat": 34.5729339,
+       "lon": 75.3140896
+      },
+      {
+       "lat": 34.5728406,
+       "lon": 75.3141737
+      },
+      {
+       "lat": 34.5727684,
+       "lon": 75.3141743
+      },
+      {
+       "lat": 34.5727222,
+       "lon": 75.3142241
+      },
+      {
+       "lat": 34.5726766,
+       "lon": 75.3143271
+      },
+      {
+       "lat": 34.5725804,
+       "lon": 75.314433
+      },
+      {
+       "lat": 34.5724568,
+       "lon": 75.3144025
+      },
+      {
+       "lat": 34.572424,
+       "lon": 75.3144278
+      },
+      {
+       "lat": 34.5722848,
+       "lon": 75.314426
+      },
+      {
+       "lat": 34.5720062,
+       "lon": 75.3144257
+      },
+      {
+       "lat": 34.5718826,
+       "lon": 75.3143379
+      },
+      {
+       "lat": 34.5718135,
+       "lon": 75.3143923
+      },
+      {
+       "lat": 34.5717465,
+       "lon": 75.3144015
+      },
+      {
+       "lat": 34.5716944,
+       "lon": 75.3144533
+      },
+      {
+       "lat": 34.5715808,
+       "lon": 75.314548
+      },
+      {
+       "lat": 34.571487,
+       "lon": 75.3145892
+      },
+      {
+       "lat": 34.5713267,
+       "lon": 75.3146511
+      },
+      {
+       "lat": 34.5712353,
+       "lon": 75.3146521
+      },
+      {
+       "lat": 34.5711493,
+       "lon": 75.3147062
+      },
+      {
+       "lat": 34.5710333,
+       "lon": 75.3147488
+      },
+      {
+       "lat": 34.5709296,
+       "lon": 75.314752
+      },
+      {
+       "lat": 34.5708823,
+       "lon": 75.3148142
+      },
+      {
+       "lat": 34.5707369,
+       "lon": 75.31483
+      },
+      {
+       "lat": 34.5706117,
+       "lon": 75.3148169
+      },
+      {
+       "lat": 34.5705713,
+       "lon": 75.3148433
+      },
+      {
+       "lat": 34.5704924,
+       "lon": 75.3148327
+      },
+      {
+       "lat": 34.570409,
+       "lon": 75.3147145
+      },
+      {
+       "lat": 34.5703559,
+       "lon": 75.3147342
+      },
+      {
+       "lat": 34.5702143,
+       "lon": 75.3147345
+      },
+      {
+       "lat": 34.5700477,
+       "lon": 75.3147647
+      },
+      {
+       "lat": 34.5699227,
+       "lon": 75.3147415
+      },
+      {
+       "lat": 34.5698323,
+       "lon": 75.3148319
+      },
+      {
+       "lat": 34.5697691,
+       "lon": 75.3148816
+      },
+      {
+       "lat": 34.5697615,
+       "lon": 75.3149333
+      },
+      {
+       "lat": 34.569707,
+       "lon": 75.3150602
+      },
+      {
+       "lat": 34.5695596,
+       "lon": 75.3152573
+      },
+      {
+       "lat": 34.5694744,
+       "lon": 75.3153685
+      },
+      {
+       "lat": 34.5694158,
+       "lon": 75.3154174
+      },
+      {
+       "lat": 34.5693176,
+       "lon": 75.3154377
+      },
+      {
+       "lat": 34.5691608,
+       "lon": 75.3153973
+      },
+      {
+       "lat": 34.5690584,
+       "lon": 75.3153607
+      },
+      {
+       "lat": 34.5689645,
+       "lon": 75.3156246
+      },
+      {
+       "lat": 34.5689015,
+       "lon": 75.3156993
+      },
+      {
+       "lat": 34.5687291,
+       "lon": 75.3158292
+      },
+      {
+       "lat": 34.5685413,
+       "lon": 75.3160674
+      },
+      {
+       "lat": 34.5684798,
+       "lon": 75.3161734
+      },
+      {
+       "lat": 34.5684716,
+       "lon": 75.3162166
+      },
+      {
+       "lat": 34.5684162,
+       "lon": 75.3162931
+      },
+      {
+       "lat": 34.5683282,
+       "lon": 75.3163799
+      },
+      {
+       "lat": 34.5681834,
+       "lon": 75.3164784
+      },
+      {
+       "lat": 34.5680892,
+       "lon": 75.3165606
+      },
+      {
+       "lat": 34.5679467,
+       "lon": 75.3166518
+      },
+      {
+       "lat": 34.5678846,
+       "lon": 75.3167687
+      },
+      {
+       "lat": 34.5677999,
+       "lon": 75.3169291
+      },
+      {
+       "lat": 34.5677088,
+       "lon": 75.3170603
+      },
+      {
+       "lat": 34.5674883,
+       "lon": 75.3172154
+      },
+      {
+       "lat": 34.5674421,
+       "lon": 75.3172549
+      },
+      {
+       "lat": 34.5672762,
+       "lon": 75.3173363
+      },
+      {
+       "lat": 34.5672288,
+       "lon": 75.3173787
+      },
+      {
+       "lat": 34.5671777,
+       "lon": 75.3174794
+      },
+      {
+       "lat": 34.5671042,
+       "lon": 75.3175144
+      },
+      {
+       "lat": 34.5670355,
+       "lon": 75.3175569
+      },
+      {
+       "lat": 34.5669966,
+       "lon": 75.3176749
+      },
+      {
+       "lat": 34.5668833,
+       "lon": 75.3177773
+      },
+      {
+       "lat": 34.5668438,
+       "lon": 75.3177878
+      },
+      {
+       "lat": 34.5667152,
+       "lon": 75.3179275
+      },
+      {
+       "lat": 34.5666205,
+       "lon": 75.3180407
+      },
+      {
+       "lat": 34.5665721,
+       "lon": 75.3181197
+      },
+      {
+       "lat": 34.5664257,
+       "lon": 75.318212
+      },
+      {
+       "lat": 34.5663951,
+       "lon": 75.3182941
+      },
+      {
+       "lat": 34.5662804,
+       "lon": 75.318362
+      },
+      {
+       "lat": 34.5661814,
+       "lon": 75.3183839
+      },
+      {
+       "lat": 34.5660986,
+       "lon": 75.3183898
+      },
+      {
+       "lat": 34.565986,
+       "lon": 75.3185387
+      },
+      {
+       "lat": 34.5658821,
+       "lon": 75.318784
+      },
+      {
+       "lat": 34.5658145,
+       "lon": 75.3188582
+      },
+      {
+       "lat": 34.5657445,
+       "lon": 75.3189245
+      },
+      {
+       "lat": 34.5657376,
+       "lon": 75.3190332
+      },
+      {
+       "lat": 34.5656351,
+       "lon": 75.3190749
+      },
+      {
+       "lat": 34.5655611,
+       "lon": 75.319193
+      },
+      {
+       "lat": 34.5654852,
+       "lon": 75.3192161
+      },
+      {
+       "lat": 34.5654074,
+       "lon": 75.319308
+      },
+      {
+       "lat": 34.5653265,
+       "lon": 75.3193596
+      },
+      {
+       "lat": 34.5652025,
+       "lon": 75.3193993
+      },
+      {
+       "lat": 34.5651038,
+       "lon": 75.319483
+      },
+      {
+       "lat": 34.5650584,
+       "lon": 75.3196275
+      },
+      {
+       "lat": 34.5650167,
+       "lon": 75.3197181
+      },
+      {
+       "lat": 34.5649632,
+       "lon": 75.3197555
+      },
+      {
+       "lat": 34.5649076,
+       "lon": 75.3197829
+      },
+      {
+       "lat": 34.5648693,
+       "lon": 75.3198414
+      },
+      {
+       "lat": 34.56484,
+       "lon": 75.3199168
+      },
+      {
+       "lat": 34.5648026,
+       "lon": 75.320012
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 711800850,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 831326962,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831326963,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831328508,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831368208,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831368207,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804847,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1327845756,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703114,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703113,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 741956963,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804844,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703158,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754090663,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 132959991,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "relation",
+     "ref": 3780130,
+     "role": "subarea"
+    },
+    {
+     "type": "relation",
+     "ref": 357995,
+     "role": "subarea"
+    }
+   ],
+   "tags": {
+    "boundary": "disputed",
+    "claimed_by": "IN",
+    "controlled_by": "PK",
+    "name": "\u067e\u0627\u06a9\u0633\u062a\u0627\u0646 \u06a9\u06d2 \u0632\u06cc\u0631 \u0627\u0646\u062a\u0638\u0627\u0645 \u06a9\u0634\u0645\u06cc\u0631",
+    "name:de": "Kaschmir unter Pakistanischer Verwaltung",
+    "name:el": "\u0394\u03b9\u03bf\u03b9\u03ba\u03bf\u03cd\u03bc\u03b5\u03bd\u03bf \u03b1\u03c0\u03cc \u03c4\u03bf \u03a0\u03b1\u03ba\u03b9\u03c3\u03c4\u03ac\u03bd \u039a\u03b1\u03c3\u03bc\u03af\u03c1",
+    "name:en": "Pakistani-Administered Kashmir",
+    "name:es": "Cachemira Administrada por Pakist\u00e1n",
+    "name:fr": "Cachemire sous administration pakistanaise",
+    "name:ko": "\ud30c\ud0a4\uc2a4\ud0c4\ub839 \uce74\uc288\ubbf8\ub974",
+    "name:ur": "\u067e\u0627\u06a9\u0633\u062a\u0627\u0646 \u06a9\u06d2 \u0632\u06cc\u0631 \u0627\u0646\u062a\u0638\u0627\u0645 \u06a9\u0634\u0645\u06cc\u0631",
+    "name:zh": "\u5df4\u63a7\u514b\u4ec0\u7c73\u5c14",
+    "type": "boundary"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13559516,
+   "bounds": {
+    "minlat": 34.5648026,
+    "minlon": 75.3041889,
+    "maxlat": 34.5811828,
+    "maxlon": 75.320012
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 1034042791,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 687791426,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1034042790,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753192811,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753220687,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208657659,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403826,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403827,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711403829,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703157,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1253359920,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1253359921,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208662329,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703156,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711425439,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753220693,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 687791386,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703109,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703155,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703153,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 914054260,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226350,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226352,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704559,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704556,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703151,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753226353,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753873784,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704558,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703152,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 715330050,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 715330049,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208704561,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703149,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703142,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753873786,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753862699,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703110,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 753881192,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703128,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1208805194,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703112,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 687745245,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754022064,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754022067,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703111,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168813188,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 711800848,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+       "lat": 34.5811828,
+       "lon": 75.3041889
+      },
+      {
+       "lat": 34.5810474,
+       "lon": 75.3043856
+      },
+      {
+       "lat": 34.5807922,
+       "lon": 75.3045568
+      },
+      {
+       "lat": 34.5807228,
+       "lon": 75.3046968
+      },
+      {
+       "lat": 34.5805374,
+       "lon": 75.3049025
+      },
+      {
+       "lat": 34.580418,
+       "lon": 75.3051022
+      },
+      {
+       "lat": 34.5803014,
+       "lon": 75.3052031
+      },
+      {
+       "lat": 34.5802193,
+       "lon": 75.3052528
+      },
+      {
+       "lat": 34.5800069,
+       "lon": 75.3055094
+      },
+      {
+       "lat": 34.5798166,
+       "lon": 75.3056442
+      },
+      {
+       "lat": 34.5795931,
+       "lon": 75.3058334
+      },
+      {
+       "lat": 34.5794091,
+       "lon": 75.3059586
+      },
+      {
+       "lat": 34.5792478,
+       "lon": 75.3060099
+      },
+      {
+       "lat": 34.5791375,
+       "lon": 75.306081
+      },
+      {
+       "lat": 34.5789774,
+       "lon": 75.3061615
+      },
+      {
+       "lat": 34.5789498,
+       "lon": 75.3062244
+      },
+      {
+       "lat": 34.5789172,
+       "lon": 75.3065677
+      },
+      {
+       "lat": 34.5789398,
+       "lon": 75.3069706
+      },
+      {
+       "lat": 34.5789397,
+       "lon": 75.3073694
+      },
+      {
+       "lat": 34.5789207,
+       "lon": 75.3075143
+      },
+      {
+       "lat": 34.5788913,
+       "lon": 75.3077724
+      },
+      {
+       "lat": 34.5789057,
+       "lon": 75.3079058
+      },
+      {
+       "lat": 34.578871,
+       "lon": 75.308042
+      },
+      {
+       "lat": 34.5788013,
+       "lon": 75.3081147
+      },
+      {
+       "lat": 34.5787874,
+       "lon": 75.3082467
+      },
+      {
+       "lat": 34.5787601,
+       "lon": 75.3083565
+      },
+      {
+       "lat": 34.5786956,
+       "lon": 75.3085335
+      },
+      {
+       "lat": 34.5786124,
+       "lon": 75.3086704
+      },
+      {
+       "lat": 34.5785593,
+       "lon": 75.3087336
+      },
+      {
+       "lat": 34.5784837,
+       "lon": 75.3087934
+      },
+      {
+       "lat": 34.5783731,
+       "lon": 75.3087943
+      },
+      {
+       "lat": 34.5783281,
+       "lon": 75.3088492
+      },
+      {
+       "lat": 34.5783044,
+       "lon": 75.3091025
+      },
+      {
+       "lat": 34.5782696,
+       "lon": 75.3091938
+      },
+      {
+       "lat": 34.5781871,
+       "lon": 75.3093173
+      },
+      {
+       "lat": 34.5781483,
+       "lon": 75.3095257
+      },
+      {
+       "lat": 34.5781145,
+       "lon": 75.3096105
+      },
+      {
+       "lat": 34.5780931,
+       "lon": 75.3098369
+      },
+      {
+       "lat": 34.5780625,
+       "lon": 75.3099222
+      },
+      {
+       "lat": 34.578059,
+       "lon": 75.3100122
+      },
+      {
+       "lat": 34.578016,
+       "lon": 75.3101125
+      },
+      {
+       "lat": 34.5780146,
+       "lon": 75.3101498
+      },
+      {
+       "lat": 34.5779881,
+       "lon": 75.3102055
+      },
+      {
+       "lat": 34.5779599,
+       "lon": 75.3102408
+      },
+      {
+       "lat": 34.5779217,
+       "lon": 75.3102542
+      },
+      {
+       "lat": 34.5778463,
+       "lon": 75.3103528
+      },
+      {
+       "lat": 34.5777826,
+       "lon": 75.3104246
+      },
+      {
+       "lat": 34.5776882,
+       "lon": 75.3104405
+      },
+      {
+       "lat": 34.5776198,
+       "lon": 75.3105346
+      },
+      {
+       "lat": 34.5775689,
+       "lon": 75.310589
+      },
+      {
+       "lat": 34.5774945,
+       "lon": 75.3107425
+      },
+      {
+       "lat": 34.5773669,
+       "lon": 75.3108311
+      },
+      {
+       "lat": 34.577196,
+       "lon": 75.3109148
+      },
+      {
+       "lat": 34.5771662,
+       "lon": 75.3109647
+      },
+      {
+       "lat": 34.5771045,
+       "lon": 75.310991
+      },
+      {
+       "lat": 34.5770579,
+       "lon": 75.3110112
+      },
+      {
+       "lat": 34.5770082,
+       "lon": 75.3110519
+      },
+      {
+       "lat": 34.5769408,
+       "lon": 75.3111416
+      },
+      {
+       "lat": 34.5768805,
+       "lon": 75.3111765
+      },
+      {
+       "lat": 34.5768702,
+       "lon": 75.3112256
+      },
+      {
+       "lat": 34.5768457,
+       "lon": 75.3112519
+      },
+      {
+       "lat": 34.5768064,
+       "lon": 75.3112488
+      },
+      {
+       "lat": 34.5767636,
+       "lon": 75.3112786
+      },
+      {
+       "lat": 34.5767148,
+       "lon": 75.3112804
+      },
+      {
+       "lat": 34.5766566,
+       "lon": 75.3112984
+      },
+      {
+       "lat": 34.5765456,
+       "lon": 75.3113656
+      },
+      {
+       "lat": 34.5764021,
+       "lon": 75.3114425
+      },
+      {
+       "lat": 34.5763484,
+       "lon": 75.3114655
+      },
+      {
+       "lat": 34.5762449,
+       "lon": 75.3114621
+      },
+      {
+       "lat": 34.5762167,
+       "lon": 75.311513
+      },
+      {
+       "lat": 34.5761336,
+       "lon": 75.3115247
+      },
+      {
+       "lat": 34.576035,
+       "lon": 75.3115031
+      },
+      {
+       "lat": 34.5758731,
+       "lon": 75.3115399
+      },
+      {
+       "lat": 34.5758244,
+       "lon": 75.3115831
+      },
+      {
+       "lat": 34.5756959,
+       "lon": 75.3116284
+      },
+      {
+       "lat": 34.5756542,
+       "lon": 75.3116737
+      },
+      {
+       "lat": 34.5755945,
+       "lon": 75.3117019
+      },
+      {
+       "lat": 34.5755668,
+       "lon": 75.3117517
+      },
+      {
+       "lat": 34.5755099,
+       "lon": 75.3118099
+      },
+      {
+       "lat": 34.5753344,
+       "lon": 75.3119955
+      },
+      {
+       "lat": 34.5752841,
+       "lon": 75.3120468
+      },
+      {
+       "lat": 34.5751942,
+       "lon": 75.3120873
+      },
+      {
+       "lat": 34.5751094,
+       "lon": 75.3121872
+      },
+      {
+       "lat": 34.5750412,
+       "lon": 75.3122242
+      },
+      {
+       "lat": 34.5749761,
+       "lon": 75.312224
+      },
+      {
+       "lat": 34.5748832,
+       "lon": 75.312326
+      },
+      {
+       "lat": 34.5747187,
+       "lon": 75.3123768
+      },
+      {
+       "lat": 34.5746294,
+       "lon": 75.3124501
+      },
+      {
+       "lat": 34.5745313,
+       "lon": 75.3125196
+      },
+      {
+       "lat": 34.5744392,
+       "lon": 75.312538
+      },
+      {
+       "lat": 34.5743253,
+       "lon": 75.3126471
+      },
+      {
+       "lat": 34.5742488,
+       "lon": 75.3127515
+      },
+      {
+       "lat": 34.5741272,
+       "lon": 75.3128211
+      },
+      {
+       "lat": 34.5740783,
+       "lon": 75.3129148
+      },
+      {
+       "lat": 34.5738965,
+       "lon": 75.3130114
+      },
+      {
+       "lat": 34.5738023,
+       "lon": 75.3130701
+      },
+      {
+       "lat": 34.5735963,
+       "lon": 75.3132676
+      },
+      {
+       "lat": 34.5734947,
+       "lon": 75.3133023
+      },
+      {
+       "lat": 34.5734401,
+       "lon": 75.3133619
+      },
+      {
+       "lat": 34.5733585,
+       "lon": 75.3134203
+      },
+      {
+       "lat": 34.5732726,
+       "lon": 75.3135588
+      },
+      {
+       "lat": 34.5732246,
+       "lon": 75.3136332
+      },
+      {
+       "lat": 34.573128,
+       "lon": 75.3136811
+      },
+      {
+       "lat": 34.5730682,
+       "lon": 75.3138698
+      },
+      {
+       "lat": 34.5730272,
+       "lon": 75.3139027
+      },
+      {
+       "lat": 34.5729738,
+       "lon": 75.3140175
+      },
+      {
+       "lat": 34.5729341,
+       "lon": 75.3140539
+      },
+      {
+       "lat": 34.5729339,
+       "lon": 75.3140896
+      },
+      {
+       "lat": 34.5728406,
+       "lon": 75.3141737
+      },
+      {
+       "lat": 34.5727684,
+       "lon": 75.3141743
+      },
+      {
+       "lat": 34.5727222,
+       "lon": 75.3142241
+      },
+      {
+       "lat": 34.5726766,
+       "lon": 75.3143271
+      },
+      {
+       "lat": 34.5725804,
+       "lon": 75.314433
+      },
+      {
+       "lat": 34.5724568,
+       "lon": 75.3144025
+      },
+      {
+       "lat": 34.572424,
+       "lon": 75.3144278
+      },
+      {
+       "lat": 34.5722848,
+       "lon": 75.314426
+      },
+      {
+       "lat": 34.5720062,
+       "lon": 75.3144257
+      },
+      {
+       "lat": 34.5718826,
+       "lon": 75.3143379
+      },
+      {
+       "lat": 34.5718135,
+       "lon": 75.3143923
+      },
+      {
+       "lat": 34.5717465,
+       "lon": 75.3144015
+      },
+      {
+       "lat": 34.5716944,
+       "lon": 75.3144533
+      },
+      {
+       "lat": 34.5715808,
+       "lon": 75.314548
+      },
+      {
+       "lat": 34.571487,
+       "lon": 75.3145892
+      },
+      {
+       "lat": 34.5713267,
+       "lon": 75.3146511
+      },
+      {
+       "lat": 34.5712353,
+       "lon": 75.3146521
+      },
+      {
+       "lat": 34.5711493,
+       "lon": 75.3147062
+      },
+      {
+       "lat": 34.5710333,
+       "lon": 75.3147488
+      },
+      {
+       "lat": 34.5709296,
+       "lon": 75.314752
+      },
+      {
+       "lat": 34.5708823,
+       "lon": 75.3148142
+      },
+      {
+       "lat": 34.5707369,
+       "lon": 75.31483
+      },
+      {
+       "lat": 34.5706117,
+       "lon": 75.3148169
+      },
+      {
+       "lat": 34.5705713,
+       "lon": 75.3148433
+      },
+      {
+       "lat": 34.5704924,
+       "lon": 75.3148327
+      },
+      {
+       "lat": 34.570409,
+       "lon": 75.3147145
+      },
+      {
+       "lat": 34.5703559,
+       "lon": 75.3147342
+      },
+      {
+       "lat": 34.5702143,
+       "lon": 75.3147345
+      },
+      {
+       "lat": 34.5700477,
+       "lon": 75.3147647
+      },
+      {
+       "lat": 34.5699227,
+       "lon": 75.3147415
+      },
+      {
+       "lat": 34.5698323,
+       "lon": 75.3148319
+      },
+      {
+       "lat": 34.5697691,
+       "lon": 75.3148816
+      },
+      {
+       "lat": 34.5697615,
+       "lon": 75.3149333
+      },
+      {
+       "lat": 34.569707,
+       "lon": 75.3150602
+      },
+      {
+       "lat": 34.5695596,
+       "lon": 75.3152573
+      },
+      {
+       "lat": 34.5694744,
+       "lon": 75.3153685
+      },
+      {
+       "lat": 34.5694158,
+       "lon": 75.3154174
+      },
+      {
+       "lat": 34.5693176,
+       "lon": 75.3154377
+      },
+      {
+       "lat": 34.5691608,
+       "lon": 75.3153973
+      },
+      {
+       "lat": 34.5690584,
+       "lon": 75.3153607
+      },
+      {
+       "lat": 34.5689645,
+       "lon": 75.3156246
+      },
+      {
+       "lat": 34.5689015,
+       "lon": 75.3156993
+      },
+      {
+       "lat": 34.5687291,
+       "lon": 75.3158292
+      },
+      {
+       "lat": 34.5685413,
+       "lon": 75.3160674
+      },
+      {
+       "lat": 34.5684798,
+       "lon": 75.3161734
+      },
+      {
+       "lat": 34.5684716,
+       "lon": 75.3162166
+      },
+      {
+       "lat": 34.5684162,
+       "lon": 75.3162931
+      },
+      {
+       "lat": 34.5683282,
+       "lon": 75.3163799
+      },
+      {
+       "lat": 34.5681834,
+       "lon": 75.3164784
+      },
+      {
+       "lat": 34.5680892,
+       "lon": 75.3165606
+      },
+      {
+       "lat": 34.5679467,
+       "lon": 75.3166518
+      },
+      {
+       "lat": 34.5678846,
+       "lon": 75.3167687
+      },
+      {
+       "lat": 34.5677999,
+       "lon": 75.3169291
+      },
+      {
+       "lat": 34.5677088,
+       "lon": 75.3170603
+      },
+      {
+       "lat": 34.5674883,
+       "lon": 75.3172154
+      },
+      {
+       "lat": 34.5674421,
+       "lon": 75.3172549
+      },
+      {
+       "lat": 34.5672762,
+       "lon": 75.3173363
+      },
+      {
+       "lat": 34.5672288,
+       "lon": 75.3173787
+      },
+      {
+       "lat": 34.5671777,
+       "lon": 75.3174794
+      },
+      {
+       "lat": 34.5671042,
+       "lon": 75.3175144
+      },
+      {
+       "lat": 34.5670355,
+       "lon": 75.3175569
+      },
+      {
+       "lat": 34.5669966,
+       "lon": 75.3176749
+      },
+      {
+       "lat": 34.5668833,
+       "lon": 75.3177773
+      },
+      {
+       "lat": 34.5668438,
+       "lon": 75.3177878
+      },
+      {
+       "lat": 34.5667152,
+       "lon": 75.3179275
+      },
+      {
+       "lat": 34.5666205,
+       "lon": 75.3180407
+      },
+      {
+       "lat": 34.5665721,
+       "lon": 75.3181197
+      },
+      {
+       "lat": 34.5664257,
+       "lon": 75.318212
+      },
+      {
+       "lat": 34.5663951,
+       "lon": 75.3182941
+      },
+      {
+       "lat": 34.5662804,
+       "lon": 75.318362
+      },
+      {
+       "lat": 34.5661814,
+       "lon": 75.3183839
+      },
+      {
+       "lat": 34.5660986,
+       "lon": 75.3183898
+      },
+      {
+       "lat": 34.565986,
+       "lon": 75.3185387
+      },
+      {
+       "lat": 34.5658821,
+       "lon": 75.318784
+      },
+      {
+       "lat": 34.5658145,
+       "lon": 75.3188582
+      },
+      {
+       "lat": 34.5657445,
+       "lon": 75.3189245
+      },
+      {
+       "lat": 34.5657376,
+       "lon": 75.3190332
+      },
+      {
+       "lat": 34.5656351,
+       "lon": 75.3190749
+      },
+      {
+       "lat": 34.5655611,
+       "lon": 75.319193
+      },
+      {
+       "lat": 34.5654852,
+       "lon": 75.3192161
+      },
+      {
+       "lat": 34.5654074,
+       "lon": 75.319308
+      },
+      {
+       "lat": 34.5653265,
+       "lon": 75.3193596
+      },
+      {
+       "lat": 34.5652025,
+       "lon": 75.3193993
+      },
+      {
+       "lat": 34.5651038,
+       "lon": 75.319483
+      },
+      {
+       "lat": 34.5650584,
+       "lon": 75.3196275
+      },
+      {
+       "lat": 34.5650167,
+       "lon": 75.3197181
+      },
+      {
+       "lat": 34.5649632,
+       "lon": 75.3197555
+      },
+      {
+       "lat": 34.5649076,
+       "lon": 75.3197829
+      },
+      {
+       "lat": 34.5648693,
+       "lon": 75.3198414
+      },
+      {
+       "lat": 34.56484,
+       "lon": 75.3199168
+      },
+      {
+       "lat": 34.5648026,
+       "lon": 75.320012
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 711800850,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 831326962,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831326963,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831328508,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831368208,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 831368207,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804847,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1327845756,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703114,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703113,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 741956963,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1168804844,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 586703158,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 754090663,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 132959991,
+     "role": "outer",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 1276291269,
+     "role": "",
+     "geometry": []
+    },
+    {
+     "type": "way",
+     "ref": 905717165,
+     "role": "outer",
+     "geometry": []
+    }
+   ],
+   "tags": {
+    "admin_level": "2",
+    "boundary": "disputed",
+    "disputed_by": "RU;PK;TR;IN",
+    "name": "Line of Control between India and Pakistan - \u0628\u06be\u0627\u0631\u062a \u0627\u0648\u0631 \u067e\u0627\u06a9\u0633\u062a\u0627\u0646 \u06a9\u06d2 \u062f\u0631\u0645\u06cc\u0627\u0646 \u0644\u0627\u0626\u0646 \u0622\u0641 \u06a9\u0646\u0679\u0631\u0648\u0644",
+    "name:de": "Linie der Kontrolle zwischen Indien und Pakistan",
+    "name:en": "Line of Control between India and Pakistan",
+    "name:es": "L\u00ednea de Control entre India y Pakist\u00e1n",
+    "name:ks": "\u0628\u06be\u0627\u0631\u062a \u0627\u0648\u0631 \u067e\u0627\u06a9\u0633\u062a\u0627\u0646 \u06a9\u06d2 \u062f\u0631\u0645\u06cc\u0627\u0646 \u0644\u0627\u0626\u0646 \u0622\u0641 \u06a9\u0646\u0679\u0631\u0648\u0644",
+    "name:ur": "\u0628\u06be\u0627\u0631\u062a \u0627\u0648\u0631 \u067e\u0627\u06a9\u0633\u062a\u0627\u0646 \u06a9\u06d2 \u062f\u0631\u0645\u06cc\u0627\u0646 \u0644\u0627\u0626\u0646 \u0622\u0641 \u06a9\u0646\u0679\u0631\u0648\u0644",
+    "ne:brk_a3": "B05",
+    "ne_id": "1746709133",
+    "type": "linestring",
+    "wikidata": "Q1366583",
+    "wikipedia": "ur:\u0644\u0627\u0626\u0646 \u0622\u0641 \u06a9\u0646\u0679\u0631\u0648\u0644"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13932538,
+   "bounds": {
+    "minlat": 34.5648026,
+    "minlon": 75.3041889,
+    "maxlat": 34.5811828,
+    "maxlon": 75.320012
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 711800848,
+     "role": "outer",
+     "geometry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+       "lat": 34.5811828,
+       "lon": 75.3041889
+      },
+      {
+       "lat": 34.5810474,
+       "lon": 75.3043856
+      },
+      {
+       "lat": 34.5807922,
+       "lon": 75.3045568
+      },
+      {
+       "lat": 34.5807228,
+       "lon": 75.3046968
+      },
+      {
+       "lat": 34.5805374,
+       "lon": 75.3049025
+      },
+      {
+       "lat": 34.580418,
+       "lon": 75.3051022
+      },
+      {
+       "lat": 34.5803014,
+       "lon": 75.3052031
+      },
+      {
+       "lat": 34.5802193,
+       "lon": 75.3052528
+      },
+      {
+       "lat": 34.5800069,
+       "lon": 75.3055094
+      },
+      {
+       "lat": 34.5798166,
+       "lon": 75.3056442
+      },
+      {
+       "lat": 34.5795931,
+       "lon": 75.3058334
+      },
+      {
+       "lat": 34.5794091,
+       "lon": 75.3059586
+      },
+      {
+       "lat": 34.5792478,
+       "lon": 75.3060099
+      },
+      {
+       "lat": 34.5791375,
+       "lon": 75.306081
+      },
+      {
+       "lat": 34.5789774,
+       "lon": 75.3061615
+      },
+      {
+       "lat": 34.5789498,
+       "lon": 75.3062244
+      },
+      {
+       "lat": 34.5789172,
+       "lon": 75.3065677
+      },
+      {
+       "lat": 34.5789398,
+       "lon": 75.3069706
+      },
+      {
+       "lat": 34.5789397,
+       "lon": 75.3073694
+      },
+      {
+       "lat": 34.5789207,
+       "lon": 75.3075143
+      },
+      {
+       "lat": 34.5788913,
+       "lon": 75.3077724
+      },
+      {
+       "lat": 34.5789057,
+       "lon": 75.3079058
+      },
+      {
+       "lat": 34.578871,
+       "lon": 75.308042
+      },
+      {
+       "lat": 34.5788013,
+       "lon": 75.3081147
+      },
+      {
+       "lat": 34.5787874,
+       "lon": 75.3082467
+      },
+      {
+       "lat": 34.5787601,
+       "lon": 75.3083565
+      },
+      {
+       "lat": 34.5786956,
+       "lon": 75.3085335
+      },
+      {
+       "lat": 34.5786124,
+       "lon": 75.3086704
+      },
+      {
+       "lat": 34.5785593,
+       "lon": 75.3087336
+      },
+      {
+       "lat": 34.5784837,
+       "lon": 75.3087934
+      },
+      {
+       "lat": 34.5783731,
+       "lon": 75.3087943
+      },
+      {
+       "lat": 34.5783281,
+       "lon": 75.3088492
+      },
+      {
+       "lat": 34.5783044,
+       "lon": 75.3091025
+      },
+      {
+       "lat": 34.5782696,
+       "lon": 75.3091938
+      },
+      {
+       "lat": 34.5781871,
+       "lon": 75.3093173
+      },
+      {
+       "lat": 34.5781483,
+       "lon": 75.3095257
+      },
+      {
+       "lat": 34.5781145,
+       "lon": 75.3096105
+      },
+      {
+       "lat": 34.5780931,
+       "lon": 75.3098369
+      },
+      {
+       "lat": 34.5780625,
+       "lon": 75.3099222
+      },
+      {
+       "lat": 34.578059,
+       "lon": 75.3100122
+      },
+      {
+       "lat": 34.578016,
+       "lon": 75.3101125
+      },
+      {
+       "lat": 34.5780146,
+       "lon": 75.3101498
+      },
+      {
+       "lat": 34.5779881,
+       "lon": 75.3102055
+      },
+      {
+       "lat": 34.5779599,
+       "lon": 75.3102408
+      },
+      {
+       "lat": 34.5779217,
+       "lon": 75.3102542
+      },
+      {
+       "lat": 34.5778463,
+       "lon": 75.3103528
+      },
+      {
+       "lat": 34.5777826,
+       "lon": 75.3104246
+      },
+      {
+       "lat": 34.5776882,
+       "lon": 75.3104405
+      },
+      {
+       "lat": 34.5776198,
+       "lon": 75.3105346
+      },
+      {
+       "lat": 34.5775689,
+       "lon": 75.310589
+      },
+      {
+       "lat": 34.5774945,
+       "lon": 75.3107425
+      },
+      {
+       "lat": 34.5773669,
+       "lon": 75.3108311
+      },
+      {
+       "lat": 34.577196,
+       "lon": 75.3109148
+      },
+      {
+       "lat": 34.5771662,
+       "lon": 75.3109647
+      },
+      {
+       "lat": 34.5771045,
+       "lon": 75.310991
+      },
+      {
+       "lat": 34.5770579,
+       "lon": 75.3110112
+      },
+      {
+       "lat": 34.5770082,
+       "lon": 75.3110519
+      },
+      {
+       "lat": 34.5769408,
+       "lon": 75.3111416
+      },
+      {
+       "lat": 34.5768805,
+       "lon": 75.3111765
+      },
+      {
+       "lat": 34.5768702,
+       "lon": 75.3112256
+      },
+      {
+       "lat": 34.5768457,
+       "lon": 75.3112519
+      },
+      {
+       "lat": 34.5768064,
+       "lon": 75.3112488
+      },
+      {
+       "lat": 34.5767636,
+       "lon": 75.3112786
+      },
+      {
+       "lat": 34.5767148,
+       "lon": 75.3112804
+      },
+      {
+       "lat": 34.5766566,
+       "lon": 75.3112984
+      },
+      {
+       "lat": 34.5765456,
+       "lon": 75.3113656
+      },
+      {
+       "lat": 34.5764021,
+       "lon": 75.3114425
+      },
+      {
+       "lat": 34.5763484,
+       "lon": 75.3114655
+      },
+      {
+       "lat": 34.5762449,
+       "lon": 75.3114621
+      },
+      {
+       "lat": 34.5762167,
+       "lon": 75.311513
+      },
+      {
+       "lat": 34.5761336,
+       "lon": 75.3115247
+      },
+      {
+       "lat": 34.576035,
+       "lon": 75.3115031
+      },
+      {
+       "lat": 34.5758731,
+       "lon": 75.3115399
+      },
+      {
+       "lat": 34.5758244,
+       "lon": 75.3115831
+      },
+      {
+       "lat": 34.5756959,
+       "lon": 75.3116284
+      },
+      {
+       "lat": 34.5756542,
+       "lon": 75.3116737
+      },
+      {
+       "lat": 34.5755945,
+       "lon": 75.3117019
+      },
+      {
+       "lat": 34.5755668,
+       "lon": 75.3117517
+      },
+      {
+       "lat": 34.5755099,
+       "lon": 75.3118099
+      },
+      {
+       "lat": 34.5753344,
+       "lon": 75.3119955
+      },
+      {
+       "lat": 34.5752841,
+       "lon": 75.3120468
+      },
+      {
+       "lat": 34.5751942,
+       "lon": 75.3120873
+      },
+      {
+       "lat": 34.5751094,
+       "lon": 75.3121872
+      },
+      {
+       "lat": 34.5750412,
+       "lon": 75.3122242
+      },
+      {
+       "lat": 34.5749761,
+       "lon": 75.312224
+      },
+      {
+       "lat": 34.5748832,
+       "lon": 75.312326
+      },
+      {
+       "lat": 34.5747187,
+       "lon": 75.3123768
+      },
+      {
+       "lat": 34.5746294,
+       "lon": 75.3124501
+      },
+      {
+       "lat": 34.5745313,
+       "lon": 75.3125196
+      },
+      {
+       "lat": 34.5744392,
+       "lon": 75.312538
+      },
+      {
+       "lat": 34.5743253,
+       "lon": 75.3126471
+      },
+      {
+       "lat": 34.5742488,
+       "lon": 75.3127515
+      },
+      {
+       "lat": 34.5741272,
+       "lon": 75.3128211
+      },
+      {
+       "lat": 34.5740783,
+       "lon": 75.3129148
+      },
+      {
+       "lat": 34.5738965,
+       "lon": 75.3130114
+      },
+      {
+       "lat": 34.5738023,
+       "lon": 75.3130701
+      },
+      {
+       "lat": 34.5735963,
+       "lon": 75.3132676
+      },
+      {
+       "lat": 34.5734947,
+       "lon": 75.3133023
+      },
+      {
+       "lat": 34.5734401,
+       "lon": 75.3133619
+      },
+      {
+       "lat": 34.5733585,
+       "lon": 75.3134203
+      },
+      {
+       "lat": 34.5732726,
+       "lon": 75.3135588
+      },
+      {
+       "lat": 34.5732246,
+       "lon": 75.3136332
+      },
+      {
+       "lat": 34.573128,
+       "lon": 75.3136811
+      },
+      {
+       "lat": 34.5730682,
+       "lon": 75.3138698
+      },
+      {
+       "lat": 34.5730272,
+       "lon": 75.3139027
+      },
+      {
+       "lat": 34.5729738,
+       "lon": 75.3140175
+      },
+      {
+       "lat": 34.5729341,
+       "lon": 75.3140539
+      },
+      {
+       "lat": 34.5729339,
+       "lon": 75.3140896
+      },
+      {
+       "lat": 34.5728406,
+       "lon": 75.3141737
+      },
+      {
+       "lat": 34.5727684,
+       "lon": 75.3141743
+      },
+      {
+       "lat": 34.5727222,
+       "lon": 75.3142241
+      },
+      {
+       "lat": 34.5726766,
+       "lon": 75.3143271
+      },
+      {
+       "lat": 34.5725804,
+       "lon": 75.314433
+      },
+      {
+       "lat": 34.5724568,
+       "lon": 75.3144025
+      },
+      {
+       "lat": 34.572424,
+       "lon": 75.3144278
+      },
+      {
+       "lat": 34.5722848,
+       "lon": 75.314426
+      },
+      {
+       "lat": 34.5720062,
+       "lon": 75.3144257
+      },
+      {
+       "lat": 34.5718826,
+       "lon": 75.3143379
+      },
+      {
+       "lat": 34.5718135,
+       "lon": 75.3143923
+      },
+      {
+       "lat": 34.5717465,
+       "lon": 75.3144015
+      },
+      {
+       "lat": 34.5716944,
+       "lon": 75.3144533
+      },
+      {
+       "lat": 34.5715808,
+       "lon": 75.314548
+      },
+      {
+       "lat": 34.571487,
+       "lon": 75.3145892
+      },
+      {
+       "lat": 34.5713267,
+       "lon": 75.3146511
+      },
+      {
+       "lat": 34.5712353,
+       "lon": 75.3146521
+      },
+      {
+       "lat": 34.5711493,
+       "lon": 75.3147062
+      },
+      {
+       "lat": 34.5710333,
+       "lon": 75.3147488
+      },
+      {
+       "lat": 34.5709296,
+       "lon": 75.314752
+      },
+      {
+       "lat": 34.5708823,
+       "lon": 75.3148142
+      },
+      {
+       "lat": 34.5707369,
+       "lon": 75.31483
+      },
+      {
+       "lat": 34.5706117,
+       "lon": 75.3148169
+      },
+      {
+       "lat": 34.5705713,
+       "lon": 75.3148433
+      },
+      {
+       "lat": 34.5704924,
+       "lon": 75.3148327
+      },
+      {
+       "lat": 34.570409,
+       "lon": 75.3147145
+      },
+      {
+       "lat": 34.5703559,
+       "lon": 75.3147342
+      },
+      {
+       "lat": 34.5702143,
+       "lon": 75.3147345
+      },
+      {
+       "lat": 34.5700477,
+       "lon": 75.3147647
+      },
+      {
+       "lat": 34.5699227,
+       "lon": 75.3147415
+      },
+      {
+       "lat": 34.5698323,
+       "lon": 75.3148319
+      },
+      {
+       "lat": 34.5697691,
+       "lon": 75.3148816
+      },
+      {
+       "lat": 34.5697615,
+       "lon": 75.3149333
+      },
+      {
+       "lat": 34.569707,
+       "lon": 75.3150602
+      },
+      {
+       "lat": 34.5695596,
+       "lon": 75.3152573
+      },
+      {
+       "lat": 34.5694744,
+       "lon": 75.3153685
+      },
+      {
+       "lat": 34.5694158,
+       "lon": 75.3154174
+      },
+      {
+       "lat": 34.5693176,
+       "lon": 75.3154377
+      },
+      {
+       "lat": 34.5691608,
+       "lon": 75.3153973
+      },
+      {
+       "lat": 34.5690584,
+       "lon": 75.3153607
+      },
+      {
+       "lat": 34.5689645,
+       "lon": 75.3156246
+      },
+      {
+       "lat": 34.5689015,
+       "lon": 75.3156993
+      },
+      {
+       "lat": 34.5687291,
+       "lon": 75.3158292
+      },
+      {
+       "lat": 34.5685413,
+       "lon": 75.3160674
+      },
+      {
+       "lat": 34.5684798,
+       "lon": 75.3161734
+      },
+      {
+       "lat": 34.5684716,
+       "lon": 75.3162166
+      },
+      {
+       "lat": 34.5684162,
+       "lon": 75.3162931
+      },
+      {
+       "lat": 34.5683282,
+       "lon": 75.3163799
+      },
+      {
+       "lat": 34.5681834,
+       "lon": 75.3164784
+      },
+      {
+       "lat": 34.5680892,
+       "lon": 75.3165606
+      },
+      {
+       "lat": 34.5679467,
+       "lon": 75.3166518
+      },
+      {
+       "lat": 34.5678846,
+       "lon": 75.3167687
+      },
+      {
+       "lat": 34.5677999,
+       "lon": 75.3169291
+      },
+      {
+       "lat": 34.5677088,
+       "lon": 75.3170603
+      },
+      {
+       "lat": 34.5674883,
+       "lon": 75.3172154
+      },
+      {
+       "lat": 34.5674421,
+       "lon": 75.3172549
+      },
+      {
+       "lat": 34.5672762,
+       "lon": 75.3173363
+      },
+      {
+       "lat": 34.5672288,
+       "lon": 75.3173787
+      },
+      {
+       "lat": 34.5671777,
+       "lon": 75.3174794
+      },
+      {
+       "lat": 34.5671042,
+       "lon": 75.3175144
+      },
+      {
+       "lat": 34.5670355,
+       "lon": 75.3175569
+      },
+      {
+       "lat": 34.5669966,
+       "lon": 75.3176749
+      },
+      {
+       "lat": 34.5668833,
+       "lon": 75.3177773
+      },
+      {
+       "lat": 34.5668438,
+       "lon": 75.3177878
+      },
+      {
+       "lat": 34.5667152,
+       "lon": 75.3179275
+      },
+      {
+       "lat": 34.5666205,
+       "lon": 75.3180407
+      },
+      {
+       "lat": 34.5665721,
+       "lon": 75.3181197
+      },
+      {
+       "lat": 34.5664257,
+       "lon": 75.318212
+      },
+      {
+       "lat": 34.5663951,
+       "lon": 75.3182941
+      },
+      {
+       "lat": 34.5662804,
+       "lon": 75.318362
+      },
+      {
+       "lat": 34.5661814,
+       "lon": 75.3183839
+      },
+      {
+       "lat": 34.5660986,
+       "lon": 75.3183898
+      },
+      {
+       "lat": 34.565986,
+       "lon": 75.3185387
+      },
+      {
+       "lat": 34.5658821,
+       "lon": 75.318784
+      },
+      {
+       "lat": 34.5658145,
+       "lon": 75.3188582
+      },
+      {
+       "lat": 34.5657445,
+       "lon": 75.3189245
+      },
+      {
+       "lat": 34.5657376,
+       "lon": 75.3190332
+      },
+      {
+       "lat": 34.5656351,
+       "lon": 75.3190749
+      },
+      {
+       "lat": 34.5655611,
+       "lon": 75.319193
+      },
+      {
+       "lat": 34.5654852,
+       "lon": 75.3192161
+      },
+      {
+       "lat": 34.5654074,
+       "lon": 75.319308
+      },
+      {
+       "lat": 34.5653265,
+       "lon": 75.3193596
+      },
+      {
+       "lat": 34.5652025,
+       "lon": 75.3193993
+      },
+      {
+       "lat": 34.5651038,
+       "lon": 75.319483
+      },
+      {
+       "lat": 34.5650584,
+       "lon": 75.3196275
+      },
+      {
+       "lat": 34.5650167,
+       "lon": 75.3197181
+      },
+      {
+       "lat": 34.5649632,
+       "lon": 75.3197555
+      },
+      {
+       "lat": 34.5649076,
+       "lon": 75.3197829
+      },
+      {
+       "lat": 34.5648693,
+       "lon": 75.3198414
+      },
+      {
+       "lat": 34.56484,
+       "lon": 75.3199168
+      },
+      {
+       "lat": 34.5648026,
+       "lon": 75.320012
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "tags": {
+    "admin_level": "4",
+    "boundary": "disputed",
+    "disputed_by": "IN;PK",
+    "name": "Disputed province boundary at Jammu And Kashmir",
+    "type": "linestring"
+   }
+  }
+ ]
+}

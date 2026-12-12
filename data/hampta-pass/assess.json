@@ -1,0 +1,81 @@
+{
+ "trek": "Hampta Pass",
+ "page_bbox": [
+  32.1577,
+  77.17,
+  32.4623,
+  77.48
+ ],
+ "trail_ways_in_box": 1002,
+ "route": {
+  "via": [
+   "Jobri",
+   "Chhika",
+   "Hamta la base camp",
+   "Chhatru"
+  ],
+  "km": 19.9,
+  "on_osm_paths_km": 19.95,
+  "gap_km": 0.0,
+  "gaps_m": [],
+  "route_ways": 8,
+  "snap_m": [
+   [
+    "Jobri",
+    110
+   ],
+   [
+    "Chhika",
+    47
+   ],
+   [
+    "Hamta la base camp",
+    57
+   ],
+   [
+    "Chhatru",
+    168
+   ]
+  ],
+  "continuity_pct": 100.0
+ },
+ "named_peaks": [
+  "ASHAGIRI CB 42",
+  "Baan 4900",
+  "Beas Rishi 4600",
+  "Bhrigu  Peak 4270",
+  "CB 26",
+  "CB 31 6096",
+  "CB-10 Tara Pahar 6227",
+  "Consolation Peak 5170",
+  "Deo Tibba 6001",
+  "Dhanush 4850",
+  "Gohru",
+  "Harshin Jot",
+  "Indar Kila",
+  "Indrasan 6221",
+  "Khrei Ra Jot 4680",
+  "Mahura",
+  "Maxypa Tan 5087",
+  "Norbu 5226",
+  "Patalsu Peak 4230",
+  "Pataori Jot",
+  "Pha Khanda",
+  "Sethan Dome",
+  "Shirgan Tungu",
+  "Tung"
+ ],
+ "named_lakes": [
+  "Allain Duhangan Hydro Project Barrage & Intermediate Reservoir",
+  "Bhrigu Lake",
+  "Chandar Tal",
+  "Dashaur Lake",
+  "Naag Saur",
+  "Shubh Narayan Lake"
+ ],
+ "named_passes": [
+  "Khrei Pass",
+  "Rohtang Pass"
+ ],
+ "international_boundary_or_loc_inside": []
+}

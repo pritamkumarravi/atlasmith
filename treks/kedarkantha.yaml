@@ -1,0 +1,8 @@
+# Kedarkantha. Shortlist candidate: bbox is a first guess around the trek, widened to the page's aspect.
+id: kedarkantha
+name: Kedarkantha
+region: Uttarkashi, Uttarakhand, India
+bbox: [30.98, 78.10, 31.12, 78.26]
+route:
+  via: [Sankri, Juda ka Talab, Kedarkantha Base Camp, Kedar Kantha]
+  label: Sankri to the Kedarkantha summit, one way

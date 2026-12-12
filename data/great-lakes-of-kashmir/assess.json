@@ -1,0 +1,128 @@
+{
+ "trek": "Great Lakes of Kashmir",
+ "page_bbox": [
+  34.2025,
+  74.93,
+  34.5575,
+  75.3
+ ],
+ "trail_ways_in_box": 489,
+ "route": {
+  "via": [
+   "Sonamarg",
+   "Nichinai Campsite",
+   "Vishensar Campsite",
+   "Gadsar campsite",
+   "Gangbal campsite",
+   "Naranag"
+  ],
+  "km": 64.7,
+  "on_osm_paths_km": 61.43,
+  "gap_km": 3.24,
+  "gaps_m": [
+   3241
+  ],
+  "route_ways": 10,
+  "snap_m": [
+   [
+    "Sonamarg",
+    37
+   ],
+   [
+    "Nichinai Campsite",
+    21
+   ],
+   [
+    "Vishensar Campsite",
+    6
+   ],
+   [
+    "Gadsar campsite",
+    24
+   ],
+   [
+    "Gangbal campsite",
+    36
+   ],
+   [
+    "Naranag",
+    246
+   ]
+  ],
+  "continuity_pct": 95.0
+ },
+ "named_peaks": [
+  "Aihanzan Hijhan",
+  "Baro Nagai Chhish",
+  "Basmai peak",
+  "Cafn Carnedd",
+  "Eastern pinnacle",
+  "Hampathar",
+  "Karkut",
+  "Kutbal/ Kotwal peak 4345",
+  "Loharkut peak (4,558) 4558",
+  "Pandshur",
+  "Pandshur Bal",
+  "Serkur Bal",
+  "Thajiwas peak)",
+  "The Blade",
+  "Tsurnar",
+  "Umberella peak"
+ ],
+ "named_lakes": [
+  "ATMAS",
+  "Andarun Sar",
+  "Baibnar Sar",
+  "Braham Sar",
+  "Doda Sar",
+  "Doth Sar",
+  "Dudhnag",
+  "Durinar III / Barfsar / Adilsar",
+  "Gadsar",
+  "Gangabal",
+  "Glacial lake",
+  "Gumbar Sar",
+  "Gumbur Sar",
+  "Handil Sar",
+  "Hoka Sar",
+  "Hoksar Lake",
+  "Kan Sar",
+  "Karun pathar sar",
+  "Kaul Sar",
+  "Khem Sar",
+  "Krim Sar",
+  "Krishansar",
+  "Lake",
+  "Masthokar Sar",
+  "Naranag Spring",
+  "Nundkol",
+  "Salma Sar",
+  "Sarbal",
+  "Sarband lake",
+  "Sat sar",
+  "Soma Sar",
+  "Sona Sar",
+  "Unnamed lake",
+  "Vishansar",
+  "Watal sar",
+  "Yamsar lake",
+  "Yemsar lake",
+  "adisar",
+  "baribal sar",
+  "kana sar",
+  "lolgul sar",
+  "nadisar",
+  "parisar",
+  "salnai sar",
+  "shira sar"
+ ],
+ "named_passes": [
+  "Biabnar Bar",
+  "Gumbar Gali",
+  "Krishnan Bar",
+  "Lahtu Gali",
+  "Pandshur Bar",
+  "Yamhar"
+ ],
+ "international_boundary_or_loc_inside": []
+}

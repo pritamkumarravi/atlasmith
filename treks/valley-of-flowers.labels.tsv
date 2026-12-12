@@ -1,0 +1,20 @@
+drawn	osm_tag	osm_element	note	status
+VALLEY OF FLOWERS	Valley of Flowers National Park	way/129547191 boundary=national_park	shortened from the park boundary name	drawn
+Pandukeshwar	Pandukeshar	node/342105645 place=hamlet	override of OSM tag 'Pandukeshar'	drawn
+Govindghat	Govindghat	node/440867595 place=village	verbatim	drawn
+Ghangaria	Ghangaria	node/616268996 place=village	verbatim	drawn
+Bhyundar	Bhyudar	node/4992439560 place=village	override of OSM tag 'Bhyudar'	drawn
+Pulna	Pulna	node/11163148404 place=village	verbatim	drawn
+Gauri Parbat  6708 m	Gauri Parbat	node/5243867815 natural=peak	verbatim	drawn
+Kankul Pass  4651 m	Kankul Pass	node/7650575930 natural=saddle	verbatim	drawn
+Bamai Khal	Bamai Khal	node/7650575931 natural=saddle	verbatim	drawn
+Kunth Khal  4419 m	Kunth Khal	node/7650633203 natural=saddle	verbatim	drawn
+Buinder Khal	Buinder Khal	node/7667949883 natural=saddle	verbatim	drawn
+Hemkund	Hemkund	way/229004910 natural=water	verbatim	drawn
+Machchhi Tal	Machchhi Tal	way/229595372 natural=water	verbatim	drawn
+Kagbhusand Tal	Kagbhusand Tal	way/229595375 natural=water	verbatim	drawn
+Alaknanda	Alaknanda	way/129547190 waterway=river	verbatim	drawn
+Bhyundar Ganga	Bhlundhar Ganga	way/367599240 waterway=river	override of OSM tag 'Bhlundhar Ganga'	drawn
+Laxman Ganga	Laxman Ganga	way/932196078 waterway=stream	verbatim	drawn
+Pushpawati Nal	Pushpawati Nal	way/1074462207 waterway=stream	verbatim	drawn
+Bhyundar Ganga	Bhiundar Ganga	way/227295946 waterway=river	override of OSM tag 'Bhiundar Ganga'	not drawn (label carried by another way of the same feature)

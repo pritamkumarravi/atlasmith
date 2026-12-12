@@ -7,8 +7,8 @@ Usage (from the repo root, laptop):
   modal run modal_app.py --only anchor --seeds 4         # test: 4 anchor candidates
   modal run modal_app.py --only icon_peak,icon_tree --seeds 3
   modal run modal_app.py --seeds 3                        # everything (anchor must be picked first)
-Candidates land in assets/_candidates/<name>_s<seed>.png. Pick one per asset with
-  python pipeline/pick.py <name> <seed>      (cuts out white, forces hard alpha, writes assets/<name>.png)
+Candidates land in styles/klein/_candidates/<name>_s<seed>.png. Pick one per asset with
+  python pipeline/pick.py <name> <seed>      (cuts out white, forces hard alpha, writes styles/klein/<name>.png)
 
 Secrets: a Modal secret named "huggingface" holding HF_TOKEN (gated model). Never in the repo.
 GPU: ATLASMITH_GPU env var, default L40S (48 GB; BF16 peak is ~31 GB with the upsampler off).
@@ -113,17 +113,17 @@ class Klein:
 @app.local_entrypoint()
 def main(only: str = "", seeds: int = 3, seed0: int = 1000):
     root = Path(__file__).parent
-    cand = root / "assets" / "_candidates"
+    cand = root / "styles" / "klein" / "_candidates"
     cand.mkdir(parents=True, exist_ok=True)
     names = [n.strip() for n in only.split(",") if n.strip()] or list(ASSETS)
-    anchor_path = root / "assets" / "anchor.png"
+    anchor_path = root / "styles" / "klein" / "anchor.png"
     ref = anchor_path.read_bytes() if anchor_path.exists() else None
 
     jobs = []
     for name in names:
         subject, ref_note = ASSETS[name]
         if name != "anchor" and ref is None:
-            raise SystemExit("pick an anchor first: assets/anchor.png is missing")
+            raise SystemExit("pick an anchor first: styles/klein/anchor.png is missing")
         prompt = f"{subject} Style: {STYLE}." + (f" {ref_note}." if ref_note else "")
         w, h = SIZES.get(name, (1024, 1024))
         for i in range(seeds):

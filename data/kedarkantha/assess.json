@@ -1,0 +1,55 @@
+{
+ "trek": "Kedarkantha",
+ "page_bbox": [
+  30.9703,
+  78.1,
+  31.1297,
+  78.26
+ ],
+ "trail_ways_in_box": 64,
+ "route": {
+  "via": [
+   "Sankri",
+   "Juda ka Talab",
+   "Kedarkantha Base Camp",
+   "Kedar Kantha"
+  ],
+  "km": 10.4,
+  "on_osm_paths_km": 9.58,
+  "gap_km": 0.78,
+  "gaps_m": [
+   780
+  ],
+  "route_ways": 8,
+  "snap_m": [
+   [
+    "Sankri",
+    27
+   ],
+   [
+    "Juda ka Talab",
+    15
+   ],
+   [
+    "Kedarkantha Base Camp",
+    18
+   ],
+   [
+    "Kedar Kantha",
+    99
+   ]
+  ],
+  "continuity_pct": 92.5
+ },
+ "named_peaks": [
+  "Chaunda",
+  "Kedar Kantha 3800"
+ ],
+ "named_lakes": [
+  "Juda ka Talab"
+ ],
+ "named_passes": [
+  "Pass"
+ ],
+ "international_boundary_or_loc_inside": []
+}

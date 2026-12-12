@@ -1,0 +1,44 @@
+# Hampta Pass, Kullu to Lahaul, Himachal Pradesh. Crossing from the green Kullu side to the bare Chandra valley.
+id: hampta-pass
+name: Hampta Pass
+region: Kullu and Lahaul, Himachal Pradesh, India
+
+# Map area (S, W, N, E), widened to the page's aspect around its centre.
+# data/hampta-pass/osm.json was fetched for the first-guess box [32.20, 77.17, 32.42, 77.48], widened; it covers this one.
+bbox: [32.22, 77.20, 32.36, 77.41]
+
+route:
+  # Jobri is the road head above Prini; OSM has no node named for the pass itself.
+  via: [Jobri, Chhika, Hamta la base camp, Chhatru]
+  label: Jobri road head to Chhatru over the Hampta Pass, one way
+  description: Jobri → Chhika → Hampta Pass → Chhatru
+trails: route                 # draw only the matched route in red; Manali's other paths stay off the map
+
+cartouche:
+  title: Hampta Pass
+  subtitle: Jobri · Chhika · Chhatru · Himachal Pradesh   # place names as tagged in OSM
+
+labels:
+  show: [feature, towns, summits, lakes, rivers]
+  overrides:
+    Bhrigu  Peak: Bhrigu Peak          # double space in the OSM tag
+  skip: [Allain Duhangan Hydro Project Barrage & Intermediate Reservoir]
+  towns: [Prini, Sethan, Hamtah, Chhatru]
+  rivers:
+    Hamta Nallah: hamta
+    Chandra: chandra
+    Chandra River: chandra
+    Duhangan Nala: duhangan
+    Jobri Nallah: jobri
+  feature:
+    text: HAMPTA  PASS
+    osm_name: Hamta Pass Trek       # the route's own way name; the pass has no named node in OSM
+    lonlat: [77.352, 32.262]        # just south of the route's highest point, 4285 m at 77.3474, 32.2699
+    angle: 0
+
+landcover:
+  treeline: 3400
+  rockline: 4300
+  snowline: 4900
+dem_peaks:
+  min_ele: 4800

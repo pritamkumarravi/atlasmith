@@ -1,0 +1,52 @@
+# Valley of Flowers, Chamoli, Uttarakhand. The hero trek; its page must not change when the pipeline does.
+id: vof                       # short id: data/<id>/, build/<id>/, exports/<id>_*.png, web/img/<id>_*
+name: Valley of Flowers
+region: Chamoli, Uttarakhand, India
+
+# Map area, south, west, north, east (degrees). Widened south to include Govindghat, the trek start.
+bbox: [30.60, 79.52, 30.78, 79.70]
+fit_page: false               # this bbox already has the page's aspect ratio
+site_extras: true             # export also writes the hero site's images (slider pair, close-ups, mockups)
+
+# The trek route, used for its distance and (with trails: route) for what is drawn in red.
+# Matching rule: the shortest path over OSM paths, tracks, footways and steps through these points,
+# each an OSM name (place, peak, pass or camp node) or a [lon, lat] pair snapped to the nearest path.
+route:
+  # The walk now starts at Pulna, the road head 2 km above Govindghat; OSM has no path below it.
+  via: [Pulna, Ghangaria, [79.625, 30.7265]]
+  label: Pulna road head to Ghangaria and into the valley, one way
+  description: Govindghat → Ghangaria → Valley of Flowers, with the Hemkund spur
+trails: all                   # all: every OSM path is drawn as the trek route; route: only the matched route
+
+cartouche:
+  title: Valley of Flowers
+  subtitle: Govindghat · Ghangaria · Hemkund · Uttarakhand   # place names as tagged in OSM
+
+labels:
+  show: [feature, towns, summits, lakes, rivers]
+  # every label is the OSM name tag verbatim, except these clear spelling typos (logged in labels.tsv)
+  overrides:
+    Pandukeshar: Pandukeshwar
+    Bhyudar: Bhyundar
+    Bhiundar Ganga: Bhyundar Ganga
+    Bhlundhar Ganga: Bhyundar Ganga
+  skip: [Will Pulna, Lokpāl, Kajila, Ghangharia Camping Ground]
+  towns: [Govindghat, Ghangaria, Pulna, Bhyudar, Pandukeshar]
+  rivers:                     # OSM name -> river key (one label per river, on its longest way)
+    Alaknanda: alaknanda
+    Bhiundar Ganga: bhyundar
+    Bhlundhar Ganga: bhyundar
+    Laxman Ganga: laxman
+    Pushpawati Nal: pushpawati
+  feature:                    # one large italic name over the landscape
+    text: VALLEY  OF  FLOWERS
+    lonlat: [79.625, 30.7265]
+    angle: 14
+    source: park              # the text is shortened from the national park boundary's name tag
+
+landcover:                    # elevation bands in metres (no land-cover data is used)
+  treeline: 3350
+  rockline: 4300
+  snowline: 4900
+dem_peaks:
+  min_ele: 4300

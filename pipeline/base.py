@@ -1,6 +1,6 @@
 """Step 2: deterministic base map from OSM + DEM.
 
-Outputs (build/vof/):
+Outputs (build/<trek id>/):
   layers/hillshade.png         L, 0..255 (multiply-ready, 255 = flat light)
   layers/mask_{forest,meadow,rock,snow,water}.png   L, 0/255
   layers/{contours,rivers,trails,boundary}.png      RGBA line art (preview styling)
@@ -16,15 +16,17 @@ import rasterio
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
-from common import (BUILD, DATA, E, LAYERS, M_PER_PX, MAP_H, MAP_W, N, S, W,
+import route
+from common import (BUILD, DATA, E, LAYERS, M_PER_PX, MAP_H, MAP_W, N, S, TREK, W,
                     to_lonlat, to_px)
 
 LAYERS.mkdir(parents=True, exist_ok=True)
 
 # --- elevation-band land cover (approximate; no land-cover data used) -------
-TREELINE = 3350   # m, birch/fir limit around Ghangaria
-ROCKLINE = 4300   # m, alpine meadow gives way to scree
-SNOWLINE = 4900   # m
+LC = TREK.get("landcover", {})
+TREELINE = LC.get("treeline", 3350)   # m, birch/fir limit (3350 around Ghangaria)
+ROCKLINE = LC.get("rockline", 4300)   # m, alpine meadow gives way to scree
+SNOWLINE = LC.get("snowline", 4900)   # m
 STEEP = 38        # deg, steeper than this reads as rock
 
 CONTOUR_STEP = 100
@@ -99,7 +101,7 @@ def parse_osm():
     return g, nodes
 
 
-def dem_maxima(z, n=14, radius_m=1500, min_ele=4300):
+def dem_maxima(z, n=14, radius_m=1500, min_ele=TREK.get("dem_peaks", {}).get("min_ele", 4300)):
     f = 8
     zc = z[::f, ::f]
     size = int(2 * radius_m / (M_PER_PX * f)) | 1
@@ -191,7 +193,12 @@ def main():
     contours = contour_lines(z)
     anchors = [n for n in nodes if n["kind"]] + dem_maxima(z)
 
+    rt = route.match()
+    print(f"route: {rt['km']} km ({rt['trail_km']} km on OSM paths, {rt['gap_km']} km of gaps), "
+          f"{len(rt['way_ids'])} ways, snaps {rt['snaps']}")
+    (BUILD / "route.json").write_text(json.dumps(rt))
     geom = {"size": [MAP_W, MAP_H], "bbox": [S, W, N, E], "m_per_px": M_PER_PX,
+            "route": [[to_px(lon, lat) for lon, lat in ln] for ln in rt["lines"]],
             "contours": contours,
             **{k: [{"pts": v["pts"], "name": v["name"],
                     "kind": v["tags"].get("highway") or v["tags"].get("waterway") or v["tags"].get("role")}

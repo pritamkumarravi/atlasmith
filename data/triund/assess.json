@@ -1,0 +1,56 @@
+{
+ "trek": "Triund",
+ "page_bbox": [
+  32.2009,
+  76.29,
+  32.3091,
+  76.4
+ ],
+ "trail_ways_in_box": 680,
+ "route": {
+  "via": [
+   "Dharamkot",
+   "Galu Devi",
+   "Triund",
+   "Snow line"
+  ],
+  "km": 8.5,
+  "on_osm_paths_km": 8.48,
+  "gap_km": 0.01,
+  "gaps_m": [
+   5
+  ],
+  "route_ways": 13,
+  "snap_m": [
+   [
+    "Dharamkot",
+    49
+   ],
+   [
+    "Galu Devi",
+    11
+   ],
+   [
+    "Triund",
+    0
+   ],
+   [
+    "Snow line",
+    16
+   ]
+  ],
+  "continuity_pct": 99.9
+ },
+ "named_peaks": [
+  "Mun Peak 4650",
+  "Triund Hill 3240"
+ ],
+ "named_lakes": [
+  "Cattle Watering Trough",
+  "Dal Lake"
+ ],
+ "named_passes": [
+  "Indrahar Pass"
+ ],
+ "international_boundary_or_loc_inside": []
+}

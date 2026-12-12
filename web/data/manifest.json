@@ -6,13 +6,57 @@
       "name": "Valley of Flowers",
       "region": "Chamoli, Uttarakhand, India",
       "route": "Govindghat → Ghangaria → Valley of Flowers, with the Hemkund spur",
-      "distance_km": null,
+      "distance_km": 16.2,
       "bbox": [
-        30.68,
-        79.55,
+        30.6,
+        79.52,
         30.78,
-        79.68
-      ]
+        79.7
+      ],
+      "distance_note": "Pulna road head to Ghangaria and into the valley, one way, 16.2 km measured on OpenStreetMap paths",
+      "thumb": {
+        "src": "img/vof_klein_thumb.webp",
+        "w": 192,
+        "h": 192
+      }
+    },
+    {
+      "id": "hampta-pass",
+      "name": "Hampta Pass",
+      "region": "Kullu and Lahaul, Himachal Pradesh, India",
+      "route": "Jobri → Chhika → Hampta Pass → Chhatru",
+      "distance_km": 19.9,
+      "distance_note": "Jobri road head to Chhatru over the Hampta Pass, one way, 19.9 km measured on OpenStreetMap paths",
+      "bbox": [
+        32.1868,
+        77.2,
+        32.3932,
+        77.41
+      ],
+      "thumb": {
+        "src": "img/hampta-pass_klein_thumb.webp",
+        "w": 192,
+        "h": 192
+      }
+    },
+    {
+      "id": "triund",
+      "name": "Triund",
+      "region": "Kangra, Himachal Pradesh, India",
+      "route": "Dharamkot → Galu Devi → Triund → Snow line",
+      "distance_km": 8.5,
+      "distance_note": "Dharamkot to Triund and on to the snow line, one way, 8.5 km measured on OpenStreetMap paths",
+      "bbox": [
+        32.2157,
+        76.3,
+        32.3043,
+        76.39
+      ],
+      "thumb": {
+        "src": "img/triund_klein_thumb.webp",
+        "w": 192,
+        "h": 192
+      }
     }
   ],
   "styles": [
@@ -85,6 +129,130 @@
           "size": 62,
           "font": "IM Fell English italic",
           "default": "Govindghat · Ghangaria · Hemkund · Uttarakhand"
+        },
+        "date": {
+          "x": 2250,
+          "y": 920,
+          "max_w": 760,
+          "size": 52,
+          "font": "IM Fell English italic",
+          "default": ""
+        },
+        "ink": "#483220"
+      }
+    },
+    {
+      "trek": "hampta-pass",
+      "style": "klein",
+      "preview": {
+        "src": "img/hampta-pass_klein_page.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "before": {
+        "src": "img/hampta-pass_klein_before.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "blank": {
+        "src": "img/hampta-pass_klein_blank.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "print_blank": {
+        "src": "img/hampta-pass_klein_print_blank.webp",
+        "w": 2500,
+        "h": 3000
+      },
+      "tee_blank": {
+        "src": "img/hampta-pass_klein_tee_blank.webp",
+        "w": 750,
+        "h": 900
+      },
+      "full_res": null,
+      "page": {
+        "w": 4500,
+        "h": 5400,
+        "dpi": 300
+      },
+      "cartouche": {
+        "title": {
+          "x": 2250,
+          "y": 690,
+          "max_w": 1254,
+          "size": 160,
+          "font": "IM Fell English SC",
+          "default": "Hampta Pass"
+        },
+        "subtitle": {
+          "x": 2250,
+          "y": 830,
+          "max_w": 1178,
+          "size": 62,
+          "font": "IM Fell English italic",
+          "default": "Jobri · Chhika · Chhatru · Himachal Pradesh"
+        },
+        "date": {
+          "x": 2250,
+          "y": 920,
+          "max_w": 760,
+          "size": 52,
+          "font": "IM Fell English italic",
+          "default": ""
+        },
+        "ink": "#483220"
+      }
+    },
+    {
+      "trek": "triund",
+      "style": "klein",
+      "preview": {
+        "src": "img/triund_klein_page.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "before": {
+        "src": "img/triund_klein_before.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "blank": {
+        "src": "img/triund_klein_blank.webp",
+        "w": 1600,
+        "h": 1920
+      },
+      "print_blank": {
+        "src": "img/triund_klein_print_blank.webp",
+        "w": 2500,
+        "h": 3000
+      },
+      "tee_blank": {
+        "src": "img/triund_klein_tee_blank.webp",
+        "w": 750,
+        "h": 900
+      },
+      "full_res": null,
+      "page": {
+        "w": 4500,
+        "h": 5400,
+        "dpi": 300
+      },
+      "cartouche": {
+        "title": {
+          "x": 2250,
+          "y": 690,
+          "max_w": 1254,
+          "size": 160,
+          "font": "IM Fell English SC",
+          "default": "Triund"
+        },
+        "subtitle": {
+          "x": 2250,
+          "y": 830,
+          "max_w": 1178,
+          "size": 62,
+          "font": "IM Fell English italic",
+          "default": "Dharamkot · Galu Devi · Triund · Himachal Pradesh"
         },
         "date": {
           "x": 2250,

@@ -3,12 +3,18 @@
 Everything is drawn at final page resolution (4500 x 5400 = 15 x 18 in at 300 DPI) so every
 stroke is >= 5 px for print-on-demand. Same inputs always give the same page (fixed RNG seed).
 
-If an asset PNG is missing from assets/, a plain code-drawn placeholder is used and a warning
-is printed, so the pipeline runs end to end before the Klein pack is frozen.
+  python pipeline/composite.py --trek <slug> --style <name> [--placeholders]
 
-Out: build/vof/atlas.png (RGBA, opaque paper inside the outer rule, transparent outside),
-     build/vof/atlas_art.png (tee artwork, no parchment fill)
-     --placeholders: build/vof/atlas_code_only.png, the same page with code-drawn stand-in art only
+Trek text, labels and route come from treks/<slug>.yaml; the art comes from styles/<name>/.
+If an asset PNG is missing there, a plain code-drawn placeholder is used and a warning is printed.
+
+Out, in build/<trek id>/<style>/:
+  atlas.png            RGBA, opaque paper inside the outer rule, transparent outside (poster page)
+  atlas_art.png        tee artwork, no parchment fill
+  atlas_blank.png, atlas_art_blank.png   the same two with the cartouche text left blank (the site
+                       sets the buyer's own title there)
+  labels.tsv           every drawn label against its OSM tag (also copied to treks/<slug>.labels.tsv)
+  --placeholders: atlas_code_only.png, the same page with code-drawn stand-in art only
 """
 import json
 import math
@@ -18,7 +24,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
 
 from base import draw_lines
-from common import ASSETS, BUILD, DATA, LAYERS, M_PER_PX, MAP_H, MAP_W, ROOT, to_px
+from common import (ASSETS, DATA, LAYERS, M_PER_PX, MAP_H, MAP_W, PAGES, ROOT, TREK, TREK_SLUG,
+                    to_px)
 
 RNG_SEED = 7
 PAGE_W, PAGE_H = 4500, 5400
@@ -39,16 +46,17 @@ SNOW = (247, 244, 236)
 FONTS = ROOT / "fonts"
 ATTRIBUTION = "© OpenStreetMap contributors  ·  Elevation: Copernicus DEM GLO-30  ·  Not for navigation"
 
-# Every label is drawn verbatim from its OSM name tag, except the clear spelling typos below.
-# Each override is logged in build/vof/labels.tsv next to the original OSM tag.
-OVERRIDES = {"Pandukeshar": "Pandukeshwar", "Bhyudar": "Bhyundar",
-             "Bhiundar Ganga": "Bhyundar Ganga", "Bhlundhar Ganga": "Bhyundar Ganga"}
-SKIP_NAMES = {"Will Pulna", "Lokpāl", "Kajila", "Ghangharia Camping Ground"}
-TOWNS = {"Govindghat", "Ghangaria", "Pulna", "Bhyudar", "Pandukeshar"}
+# Every label is drawn verbatim from its OSM name tag, except the clear spelling typos listed in the
+# trek's YAML (labels.overrides). Each override is logged in labels.tsv next to the original OSM tag.
+LAB = TREK.get("labels", {})
+SHOW = set(LAB.get("show", ["towns", "summits", "lakes", "rivers"]))
+OVERRIDES = LAB.get("overrides") or {}
+SKIP_NAMES = set(LAB.get("skip") or [])
+TOWNS = set(LAB.get("towns") or [])
 # OSM name -> river it belongs to (one label per river, on its longest way; the text is that way's tag)
-RIVER_LABELS = {"Alaknanda": "alaknanda", "Bhiundar Ganga": "bhyundar", "Bhlundhar Ganga": "bhyundar",
-                "Laxman Ganga": "laxman", "Pushpawati Nal": "pushpawati"}
-VALLEY = {"lonlat": (79.625, 30.7265), "angle": 14}   # the meadow upstream of Ghangaria
+RIVER_LABELS = LAB.get("rivers") or {}
+FEATURE = LAB.get("feature")             # one large italic name over the landscape, optional
+TRAILS = TREK.get("trails", "all")       # all: every OSM path drawn as the route; route: the matched route only
 
 
 def font(kind, size):
@@ -193,6 +201,10 @@ def scaled(lines):
     return [[P(x, y) for x, y in ln] for ln in lines if len(ln) >= 2]
 
 
+def trail_lines(geom):
+    return [t["pts"] for t in geom["trails"]] if TRAILS == "all" else geom["route"]
+
+
 def draw_strokes(m, geom):
     lay = Image.new("RGBA", m.size, (0, 0, 0, 0))
     cont = [c for c in geom["contours"] if c["ele"] % 200 == 0]
@@ -212,7 +224,7 @@ def draw_strokes(m, geom):
 
     # trail: paper casing, then red dashes
     lay = Image.new("RGBA", m.size, (0, 0, 0, 0))
-    tr = scaled([t["pts"] for t in geom["trails"]])
+    tr = scaled(trail_lines(geom))
     draw_lines(lay, tr, PAPER + (255,), 17)
     draw_lines(lay, tr, TRAIL + (255,), 10, dash=(34, 14))
     m.alpha_composite(lay)
@@ -226,7 +238,7 @@ def place_icons(m, anchors, geom):
 
     # keep-out: water and trails (so trees never sit on a stroke)
     keep = Image.new("L", m.size, 0)
-    draw_lines(keep, scaled([t["pts"] for t in geom["trails"]]), 255, 90)
+    draw_lines(keep, scaled(trail_lines(geom)), 255, 90)
     draw_lines(keep, scaled([r["pts"] for r in geom["rivers"] + geom["streams"]]), 255, 70)
     keep = np.asarray(keep) > 0
     forest = load_layer("mask_forest.png", m.size) > 0.5
@@ -351,6 +363,11 @@ def osm_names():
         if "name" in t:
             kind = next((f"{k}={t[k]}" for k in ("place", "natural", "waterway", "tourism", "boundary") if k in t), "")
             out.setdefault(t["name"], f"{el['type']}/{el['id']} {kind}")
+    for el in data["elements"]:      # names drawn from name:en, e.g. Indrahar Pass (name=Indrahar Jot)
+        t = el.get("tags", {})
+        if "name:en" in t and t["name:en"] not in out:
+            kind = next((f"{k}={t[k]}" for k in ("place", "natural", "waterway", "tourism", "boundary") if k in t), "")
+            out[t["name:en"]] = f"{el['type']}/{el['id']} {kind} name={t.get('name', '')}"
     return out
 
 
@@ -358,6 +375,9 @@ def label_map(m, anchors, geom):
     f_town, f_peak, f_water = font("sc", 74), font("it", 58), font("it", 62)
     L = Placer(m)
     tags = osm_names()
+    # the title scroll sits over the top of the map: no label may hide under it
+    c = fit(asset("cartouche"), w=1900)
+    L.block(PAGE_W // 2 - c.width // 2 - MX, 0, PAGE_W // 2 + c.width // 2 - MX, OUTER + 70 + c.height - MY)
 
     def src(orig):
         note = f"override of OSM tag '{orig}'" if orig in OVERRIDES else "verbatim"
@@ -366,12 +386,19 @@ def label_map(m, anchors, geom):
     def disp(orig):
         return OVERRIDES.get(orig, orig)
 
-    # 1. the valley: name taken from the national park boundary (OSM name "Valley of Flowers National Park")
-    vx, vy = P(*to_px(*VALLEY["lonlat"]))
-    park = next((b["name"] for b in geom["boundary"] if b["name"]), None)
-    L.place(text_img("VALLEY  OF  FLOWERS", font("it", 120), fill=(96, 48, 70), spacing=1, halo_w=9),
-            [(vx, vy, "mm", VALLEY["angle"])], "VALLEY OF FLOWERS",
-            (park, tags.get(park, "NOT IN OSM"), "shortened from the park boundary name"), force=True)
+    # 1. the feature name, e.g. the valley: name taken from the national park boundary
+    #    (OSM name "Valley of Flowers National Park")
+    if FEATURE and "feature" in SHOW:
+        vx, vy = P(*to_px(*FEATURE["lonlat"]))
+        if FEATURE.get("source") == "park":
+            orig = next((b["name"] for b in geom["boundary"] if b["name"]), None)
+            note = "shortened from the park boundary name"
+        else:
+            orig, note = FEATURE.get("osm_name", FEATURE["text"]), "feature name"
+        shown = " ".join(FEATURE["text"].split())
+        L.place(text_img(FEATURE["text"], font("it", 120), fill=(96, 48, 70), spacing=1, halo_w=9),
+                [(vx, vy, "mm", FEATURE.get("angle", 0))], shown,
+                (orig, tags.get(orig, "NOT IN OSM"), note), force=True)
 
     # symbols first, so labels avoid them
     towns, summits = [], []
@@ -400,18 +427,23 @@ def label_map(m, anchors, geom):
     # 2. towns  3. named summits and passes  4. lakes  5. rivers  (names beat everything below them)
     for name, x, y in towns:
         L.place(text_img(disp(name), f_town), around(x, y), disp(name), src(name))
-    for name, ele, x, y in summits:
-        txt = f"{disp(name)}  {ele} m" if ele else disp(name)
+    def ele_m(ele):          # OSM ele is metres; some tags carry the unit too ("4175 m", "5080m")
+        import re
+        g = re.match(r"\s*(\d+(?:\.\d+)?)", str(ele or ""))
+        return f"{g.group(1)} m" if g else None
+
+    for name, ele, x, y in (summits if "summits" in SHOW else []):
+        txt = f"{disp(name)}  {ele_m(ele)}" if ele_m(ele) else disp(name)
         L.place(text_img(txt, f_peak), around(x, y, 46), txt, src(name))
-    for w in geom["water"]:
-        if w["name"] and len(w["pts"]) > 2:
+    for w in (geom["water"] if "lakes" in SHOW else []):
+        if w["name"] and w["name"] not in SKIP_NAMES and len(w["pts"]) > 2:
             xs, ys = zip(*scaled([w["pts"]])[0])
             cy = sum(ys) / len(ys)
             cands = [(max(xs) + 24, cy, "lm", 0), (min(xs) - 24, cy, "rm", 0),
                      (sum(xs) / len(xs), min(ys) - 20, "mb", 0), (sum(xs) / len(xs), max(ys) + 20, "mt", 0)]
             L.place(text_img(disp(w["name"]), f_water, fill=WATER_INK), cands, disp(w["name"]), src(w["name"]))
     best = {}
-    for r in geom["rivers"] + geom["streams"]:
+    for r in (geom["rivers"] + geom["streams"] if "rivers" in SHOW else []):
         key = RIVER_LABELS.get(r["name"])
         if key:
             ln = scaled([r["pts"]])[0]
@@ -434,8 +466,9 @@ def label_map(m, anchors, geom):
     print(f"  {'drawn':24s} {'OSM tag':32s} {'OSM element':36s} {'note':40s} status")
     for row in L.log:
         print("  {:24s} {:32s} {:36s} {:40s} {}".format(*row))
-    (BUILD / "labels.tsv").write_text("drawn\tosm_tag\tosm_element\tnote\tstatus\n"
-                                      + "".join("\t".join(r) + "\n" for r in L.log))
+    tsv = "drawn\tosm_tag\tosm_element\tnote\tstatus\n" + "".join("\t".join(map(str, r)) + "\n" for r in L.log)
+    (PAGES / "labels.tsv").write_text(tsv)
+    (ROOT / "treks" / f"{TREK_SLUG}.labels.tsv").write_text(tsv)
 
 
 # --- page furniture -----------------------------------------------------------
@@ -465,15 +498,17 @@ def frame(page):
     d.rectangle([MX - 34, MY - 34, MX + MW + 34, MY + MH + 34], outline=INK, width=6)
     d.rectangle([MX - 6, MY - 6, MX + MW + 6, MY + MH + 6], outline=INK, width=12)
     from common import E, N, S as S_, W
-    for i in range(0, 19):
+    nx, ny = int((E - W) / 0.01 + 1e-6), int((N - S_) / 0.01 + 1e-6)   # whole 0.01 deg steps that fit
+    for i in range(0, max(nx, ny) + 1):
         x = MX + (i * 0.01) / (E - W) * MW
         y = MY + (i * 0.01) / (N - S_) * MH
         fill = INK if i % 2 == 0 else PAPER
-        if i < 18:
+        if i < nx:
             x1 = MX + ((i + 1) * 0.01) / (E - W) * MW
-            y1 = MY + ((i + 1) * 0.01) / (N - S_) * MH
             for yy in (MY - 30, MY + MH + 10):
                 d.rectangle([x, yy, x1, yy + 20], fill=fill)
+        if i < ny:
+            y1 = MY + ((i + 1) * 0.01) / (N - S_) * MH
             for xx in (MX - 30, MX + MW + 10):
                 d.rectangle([xx, y, xx + 20, y1], fill=fill)
     if border is not None:
@@ -481,16 +516,19 @@ def frame(page):
         page.alpha_composite(b, (OUTER, OUTER))
 
 
-def cartouche(page):
+def cartouche(page, text=True):
     c = fit(asset("cartouche"), w=1900)
     cx, top = PAGE_W // 2, OUTER + 70
     page.alpha_composite(c, (cx - c.width // 2, top))
+    if not text:            # blank scroll: the site draws the buyer's own title here
+        return
     cy = top + c.height // 2
+    title = TREK["cartouche"]["title"]
     size = 200
-    while font("sc", size).getlength("Valley of Flowers") > c.width * 0.66:
+    while font("sc", size).getlength(title) > c.width * 0.66:
         size -= 4
-    put(page, text_img("Valley of Flowers", font("sc", size), halo=None), cx, cy - 55, anchor="mm")
-    sub = "Govindghat · Ghangaria · Hemkund · Uttarakhand"   # place names as tagged in OSM
+    put(page, text_img(title, font("sc", size), halo=None), cx, cy - 55, anchor="mm")
+    sub = TREK["cartouche"]["subtitle"]
     size = 66
     while font("it", size).getlength(sub) > c.width * 0.62:
         size -= 2
@@ -511,22 +549,28 @@ def band_strip(page):
     d.rounded_rectangle([x0 + 16, y0 + 16, x1 - 16, y1 - 16], 18, outline=INK + (255,), width=3)
 
 
-def bottom_band(page):
+def bottom_band(page, park=True):
     d = ImageDraw.Draw(page)
     y = BAND_Y + 150
     # scale bar, 0-1-2-3 km
     px_per_km = 1000 / (M_PER_PX / S)
+    unit = 1 if 3 * px_per_km <= 800 else 0.5      # small maps: 0.5 km steps so the bar clears the legend
+    step = px_per_km * unit
     x0 = MX + 520
     for k in range(3):
-        d.rectangle([x0 + k * px_per_km, y, x0 + (k + 1) * px_per_km, y + 26],
+        d.rectangle([x0 + k * step, y, x0 + (k + 1) * step, y + 26],
                     fill=INK if k % 2 == 0 else PAPER, outline=INK, width=6)
     f = font("it", 52)
     for k in range(4):
-        put(page, text_img(f"{k}" + (" km" if k == 3 else ""), f, halo=None), x0 + k * px_per_km, y + 70, anchor="mm")
+        v = k * unit
+        num = f"{v:g}"
+        put(page, text_img(num + (" km" if k == 3 else ""), f, halo=None), x0 + k * step, y + 70, anchor="mm")
     # legend
     lx = MX + 1340
     items = [("Trek route", "trail"), ("National park boundary", "park"), ("River", "river"),
              ("Contour, 200 m", "contour")]
+    if not park:
+        items = [i for i in items if i[1] != "park"]
     for i, (txt, kind) in enumerate(items):
         ix, iy = lx + (i % 2) * 720, y - 20 + (i // 2) * 100
         seg = [(ix, iy), (ix + 150, iy)]
@@ -550,38 +594,44 @@ def bottom_band(page):
 
 
 def main():
+    from common import BUILD
+    PAGES.mkdir(parents=True, exist_ok=True)
     geom = json.loads((BUILD / "geom.json").read_text())
     anchors = json.loads((BUILD / "anchors.json").read_text())
+    park = bool(geom["boundary"])
 
     m = paint_landcover()
     draw_strokes(m, geom)
     place_icons(m, anchors, geom)
     label_map(m, anchors, geom)
 
-    def build(bg, strip=False):
+    def build(bg, strip=False, text=True):
         page = bg
         page.alpha_composite(m, (MX, MY))
         frame(page)
-        cartouche(page)
+        cartouche(page, text)
         if strip:
             band_strip(page)
-        bottom_band(page)
+        bottom_band(page, park)
         return page
 
     # parchment page (poster) and the same artwork with no parchment fill (tee)
     page = build(page_background())
     if FORCE_PLACEHOLDERS:
         # same seed, layout and geometry; only the art differs. Used for the site's before/after slider.
-        out = BUILD / "atlas_code_only.png"
+        out = PAGES / "atlas_code_only.png"
         page.save(out, dpi=(300, 300))
         print("code-drawn stand-ins for:", ", ".join(sorted(set(MISSING))))
         print("wrote", out)
         return
-    build(Image.new("RGBA", (PAGE_W, PAGE_H), (0, 0, 0, 0)), strip=True).save(BUILD / "atlas_art.png", dpi=(300, 300))
+    clear = lambda: Image.new("RGBA", (PAGE_W, PAGE_H), (0, 0, 0, 0))
+    build(clear(), strip=True).save(PAGES / "atlas_art.png", dpi=(300, 300))
+    build(page_background(), text=False).save(PAGES / "atlas_blank.png", dpi=(300, 300))
+    build(clear(), strip=True, text=False).save(PAGES / "atlas_art_blank.png", dpi=(300, 300))
 
-    out = BUILD / "atlas.png"
+    out = PAGES / "atlas.png"
     page.save(out, dpi=(300, 300))
-    page.convert("RGB").resize((PAGE_W // 5, PAGE_H // 5), Image.LANCZOS).save(BUILD / "atlas_preview.png")
+    page.convert("RGB").resize((PAGE_W // 5, PAGE_H // 5), Image.LANCZOS).save(PAGES / "atlas_preview.png")
     if MISSING:
         print("WARNING placeholders used for:", ", ".join(sorted(set(MISSING))))
     print("wrote", out)

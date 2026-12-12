@@ -1,20 +1,28 @@
-"""Step 5: print exports + mockups from build/vof/atlas.png, with print checks.
+"""Step 5: print exports + mockups from build/<trek id>/<style>/atlas.png, with print checks.
 
-  exports/vof_tee.png      4500 x 5400 PNG-24 + alpha, sRGB, 300 DPI, hard alpha (0/255 only)
-  exports/vof_poster.png   16 x 20 in at 300 DPI (4800 x 6000), opaque, sRGB
-  exports/mockup_tee.jpg, exports/mockup_poster.jpg   previews for the gallery and demo video
-  web/img/*.webp           web-sized previews for the static gallery (full-res files stay in exports/)
+  python pipeline/export.py --trek <slug> --style <name>
+
+  exports/<id>_tee.png      4500 x 5400 PNG-24 + alpha, sRGB, 300 DPI, hard alpha (0/255 only)
+  exports/<id>_poster.png   16 x 20 in at 300 DPI (4800 x 6000), opaque, sRGB
+  exports/<id>_mockup_tee.jpg, ..._mockup_poster.jpg   previews (Valley of Flowers keeps its
+                            original names, exports/mockup_*.jpg)
+  web/img/<id>_<style>_{page,before,blank,print_blank,tee_blank,thumb}.webp   the studio's images
+  (a style other than klein adds _<style> to the export names)
 """
+import json
+
 import numpy as np
 from PIL import Image, ImageCms, ImageDraw, ImageFilter
 
-from common import BUILD, ROOT
+from common import BUILD, PAGES, REGION, ROOT, STYLE, TREK
 
 OUT = ROOT / "exports"
 WEB = ROOT / "web" / "img"
 SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
 PAPER = (238, 227, 200)
 MAT = (243, 236, 220)
+PREFIX = REGION if STYLE == "klein" else f"{REGION}_{STYLE}"
+LEGACY = TREK.get("site_extras", False)     # Valley of Flowers: the hero site's own extra images
 
 
 def tee(page):
@@ -24,7 +32,7 @@ def tee(page):
     assert im.size == (4500, 5400), im.size
     assert set(np.unique(a[..., 3])) <= {0, 255}, "soft alpha in tee export"
     assert (a[..., 3] == 255).any() and (a[..., 3] == 0).any()
-    im.save(OUT / "vof_tee.png", dpi=(300, 300), icc_profile=SRGB)
+    im.save(OUT / f"{PREFIX}_tee.png", dpi=(300, 300), icc_profile=SRGB)
     return im
 
 
@@ -33,7 +41,7 @@ def poster(page):
     im = Image.new("RGBA", (W, H), MAT + (255,))
     im.alpha_composite(page, ((W - page.width) // 2, (H - page.height) // 2))
     im = im.convert("RGB")
-    im.save(OUT / "vof_poster.png", dpi=(300, 300), icc_profile=SRGB)
+    im.save(OUT / f"{PREFIX}_poster.png", dpi=(300, 300), icc_profile=SRGB)
     return im
 
 
@@ -87,21 +95,26 @@ def mockup_poster(post):
 def main():
     OUT.mkdir(exist_ok=True)
     WEB.mkdir(parents=True, exist_ok=True)
-    page = Image.open(BUILD / "atlas.png").convert("RGBA")
-    t = tee(Image.open(BUILD / "atlas_art.png").convert("RGBA"))   # no parchment fill
+    page = Image.open(PAGES / "atlas.png").convert("RGBA")
+    t = tee(Image.open(PAGES / "atlas_art.png").convert("RGBA"))   # no parchment fill
     p = poster(page)
     mt = mockup_tee(t)                                            # dark shirt
     ml = mockup_tee(t, shirt=(236, 234, 228), bg_col=(196, 200, 206))  # light shirt
     mp = mockup_poster(p)
-    mt.save(OUT / "mockup_tee.jpg", quality=90)
-    ml.save(OUT / "mockup_tee_light.jpg", quality=90)
-    mp.save(OUT / "mockup_poster.jpg", quality=90)
+    mk = "" if LEGACY else f"{PREFIX}_"
+    mt.save(OUT / f"{mk}mockup_tee.jpg", quality=90)
+    ml.save(OUT / f"{mk}mockup_tee_light.jpg", quality=90)
+    mp.save(OUT / f"{mk}mockup_poster.jpg", quality=90)
 
     # print checks (reported, and asserted where they are hard requirements)
     a = np.asarray(t)[..., 3]
     print(f"tee: {t.size} {t.mode} alpha values {sorted(set(np.unique(a).tolist()))} "
           f"opaque {100 * (a == 255).mean():.1f}%  dpi 300  sRGB icc embedded")
     print(f"poster: {p.size} {p.mode} = {p.width / 300:.0f} x {p.height / 300:.0f} in at 300 DPI")
+    studio_images()
+    if not LEGACY:
+        print("wrote", OUT)
+        return
 
     # web copies
     page_rgb = Image.new("RGB", page.size, MAT)
@@ -135,16 +148,65 @@ def webp_under(im, path, limit_kb=400, q=84):
         q -= 4
 
 
+def flat(path):
+    pg = Image.open(path).convert("RGBA")
+    out = Image.new("RGB", pg.size, MAT)
+    out.paste(pg, mask=pg.split()[3])
+    return out
+
+
+def studio_images(width=1600):
+    """The studio's images for this trek x style (web/data/manifest.json points at them):
+    page / before (slider pair, one shared quality), blank (no cartouche text), print_blank
+    (2500 x 3000, the personalised poster download), tee_blank (750 x 900, hard alpha) and thumb."""
+    pre = f"{REGION}_{STYLE}"
+    pair = [(PAGES / "atlas_code_only.png", WEB / f"{pre}_before.webp"), (PAGES / "atlas.png", WEB / f"{pre}_page.webp")]
+    if pair[0][0].exists():
+        ims = [(flat(s).resize((width, width * 6 // 5), Image.LANCZOS), d) for s, d in pair]
+        q = min(webp_under(im, path, limit_kb=420) for im, path in ims)
+        for im, path in ims:
+            im.save(path, quality=q, method=6)
+    else:
+        print("studio: run `composite.py --placeholders` for the before image; skipped it")
+        webp_under(flat(pair[1][0]).resize((width, width * 6 // 5), Image.LANCZOS), pair[1][1], limit_kb=420)
+    blank = flat(PAGES / "atlas_blank.png")
+    webp_under(blank.resize((width, width * 6 // 5), Image.LANCZOS), WEB / f"{pre}_blank.webp", limit_kb=420)
+    webp_under(blank.resize((2500, 3000), Image.LANCZOS), WEB / f"{pre}_print_blank.webp", limit_kb=1300)
+    art = Image.open(PAGES / "atlas_art_blank.png").convert("RGBA").resize((750, 900), Image.LANCZOS)
+    a = np.asarray(art).copy()
+    a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
+    a[a[..., 3] == 0] = 0
+    Image.fromarray(a, "RGBA").save(WEB / f"{pre}_tee_blank.webp", quality=82, method=6, exact=True)
+    card_thumb()
+    for f in sorted(WEB.glob(f"{pre}_*.webp")):
+        print(f"studio: {f.name} {Image.open(f).size} {f.stat().st_size // 1024} KiB")
+
+
+def card_thumb():
+    """The trek card's thumbnail: a square of the map around the middle of the route."""
+    pre = f"{REGION}_{STYLE}"
+    from composite import MX, MY, MW, MH, S as K
+    geom = json.loads((BUILD / "geom.json").read_text())
+    pts = [p for ln in geom["route"] for p in ln]
+    x, y = pts[len(pts) // 2]
+    cx, cy = MX + x * K, MY + y * K
+    half = 700
+    cx = min(max(cx, MX + half), MX + MW - half)
+    cy = min(max(cy, MY + half), MY + MH - half)
+    flat(PAGES / "atlas.png").crop((int(cx - half), int(cy - half), int(cx + half), int(cy + half))) \
+        .resize((192, 192), Image.LANCZOS).save(WEB / f"{pre}_thumb.webp", quality=80, method=6)
+
+
 def slider_pair(width=1600):
     """before/after previews for the site: identical size and crop, so the divider lines up exactly.
     before = composite.py --placeholders (code-drawn stand-ins), after = the page with the frozen Klein art."""
     pair = [("atlas_code_only.png", "before.webp"), ("atlas.png", "after.webp")]
-    if not (BUILD / pair[0][0]).exists():
+    if not (PAGES / pair[0][0]).exists():
         print("slider: run `composite.py --placeholders` first; skipped")
         return
     ims = []
     for src, dst in pair:
-        pg = Image.open(BUILD / src).convert("RGBA")
+        pg = Image.open(PAGES / src).convert("RGBA")
         flat = Image.new("RGB", pg.size, MAT)
         flat.paste(pg, mask=pg.split()[3])
         ims.append((flat.resize((width, round(width * flat.height / flat.width)), Image.LANCZOS), WEB / dst))

@@ -140,14 +140,21 @@
     $("ba-before").alt = "Before: the same page with simple code-drawn stand-in art.";
     $("ba-tag-right").textContent = `With ${s.model} art`;
     const fr = r.full_res;
-    $("dl-tee").href = fr.tee;
     $("dl-links").innerHTML = "";
-    // tertiary: the full-resolution poster only (the tee has its own button under the mockup)
     const li = document.createElement("li");
-    li.innerHTML = `<a></a> <span></span>`;
-    li.querySelector("a").href = fr.poster; li.querySelector("a").textContent = "Full-resolution poster";
-    li.querySelector("span").textContent = "· 4800 × 6000 PNG, about 32 MB, with the map's original title";
+    if (fr) {
+      $("dl-tee").href = fr.tee;
+      // tertiary: the full-resolution poster only (the tee has its own button under the mockup)
+      li.innerHTML = `<a></a> <span></span>`;
+      li.querySelector("a").href = fr.poster; li.querySelector("a").textContent = "Full-resolution poster";
+      li.querySelector("span").textContent = "· 4800 × 6000 PNG, about 32 MB, with the map's original title";
+    } else {
+      li.textContent = "Full-resolution print files for this trek are not published yet.";
+    }
+    $("tee-dl").hidden = !fr;
     $("dl-links").appendChild(li);
+    const t = state.m.treks.find((x) => x.id === state.trek);
+    if (state.m.treks.length > 1) $("trek-note").textContent = t.distance_note || "";
     drawPreview(); drawTee(r);
   }
   function resetFields() {
@@ -214,7 +221,7 @@
     };
     picker($("trek-list"), m.treks, state.trek, (id) => { state.trek = id; setRender(); }, (t, tag) => {
       const r = m.renders.find((x) => x.trek === t.id);
-      return card(r ? r.preview.src : "img/logo-mark.svg", t.name,
+      return card(t.thumb ? t.thumb.src : r ? r.preview.src : "img/logo-mark.svg", t.name,
         [t.region, t.distance_km ? `${t.distance_km} km` : null].filter(Boolean).join(" · "), tag);
     }, $("trek-note"), "Only this trek is rendered so far. More are coming.");
     picker($("style-list"), m.styles, state.style, (id) => { state.style = id; setRender(); },

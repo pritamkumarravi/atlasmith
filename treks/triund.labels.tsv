@@ -1,0 +1,12 @@
+drawn	osm_tag	osm_element	note	status
+TRIUND	Triund	node/539994204 place=locality	feature name	drawn
+Naddi	Naddi	node/622316123 place=village	verbatim	drawn
+Dharamkot	Dharamkot	node/622316377 place=village	verbatim	drawn
+Bhagsu	Bhagsu	node/695054933 place=village	verbatim	drawn
+Indrahar Pass  4342 m	Indrahar Pass	node/553912584 natural=saddle name=Indrahar Jot	verbatim	drawn
+Triund Hill  3240 m	Triund Hill	node/2371682461 natural=peak	verbatim	drawn
+Mun Peak  4650 m	Mun Peak	node/2960003178 natural=peak	verbatim	drawn
+Dal Lake	Dal Lake	way/193660016 natural=water	verbatim	drawn
+Gaj Khad	Gaj Khad	way/596505746 waterway=river	verbatim	DROPPED (collision)
+Churan Khad	Churan Khad	way/41695721 waterway=stream	verbatim	drawn
+Bhated Khad	Bhated Khad	way/293038736 waterway=stream	verbatim	drawn

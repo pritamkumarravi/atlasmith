@@ -23,15 +23,15 @@ Image models draw beautiful but wrong geography, and navigation maps are accurat
 - **The image model paints only the art assets.** FLUX 3 Image Klein, run through Diffusers on Modal, painted
   nine art assets (four textures, three icons, a border and a cartouche), generated against one anchor style image.
   Three seeds were made per asset, the best was picked by eye, cut out on white with hard
-  alpha, and committed to `assets/`. The pipeline never calls the model again.
+  alpha, and committed to `styles/klein/`. The pipeline never calls the model again.
 - **Labels are real fonts and follow OSM.** Every name is set in IM Fell English and drawn as tagged in
-  OpenStreetMap, with the corrections listed below. `composite.py` writes `build/vof/labels.tsv`, which puts each drawn
-  label beside its OSM tag and element. No model-rendered text appears anywhere.
+  OpenStreetMap, with the corrections listed below. `composite.py` writes `treks/<trek>.labels.tsv`, which puts each
+  drawn label beside its OSM tag and element. No model-rendered text appears anywhere.
 
 ### Label corrections
 
-Clear spelling typos in the OSM tags are overridden in `OVERRIDES` in `pipeline/composite.py`. Every other name is
-drawn exactly as tagged.
+Clear spelling typos in the OSM tags are overridden in each trek's config, `labels.overrides` in
+`treks/<trek>.yaml`. Every other name is drawn exactly as tagged. For Valley of Flowers:
 
 | OSM tag | OSM element | Drawn as |
 |---|---|---|
@@ -43,35 +43,52 @@ drawn exactly as tagged.
 The valley label "VALLEY OF FLOWERS" is shortened from the park boundary's name, "Valley of Flowers National Park".
 "Uttarakhand" in the title subtitle is not taken from the OSM data.
 
+## Treks and styles
+
+Each trek is one config file, `treks/<slug>.yaml`: name, region, map box (south, west, north, east), the route rule,
+the cartouche title and subtitle, label overrides and the labels to show. Its route is matched on OSM path geometry
+(the shortest path through named points), and its length is written to the site's manifest as `distance_km`.
+Each art style is a folder of frozen assets, `styles/<name>/`. Every step takes `--trek <slug>` and
+`--style <name>` (defaults: `valley-of-flowers`, `klein`).
+
+Rendered so far: Valley of Flowers, Hampta Pass and Triund. `pipeline/assess.py --trek <slug>` reports a candidate's
+route continuity, named peaks, lakes and passes, and any international boundary or line of control inside its box;
+a trek with one is cropped or rejected.
+
 ## Run it
 
 Five steps, in order. Steps 1, 2, 4 and 5 run on a laptop. Step 3 runs once on a Modal GPU.
+The commands below build Valley of Flowers; add `--trek <slug>` (and `--style <name>`) to build another.
 
 ```sh
 uv venv && uv pip install --python .venv/bin/python -r requirements.txt
 cd pipeline
 
-# 1. fetch: one Overpass query (falls back to the OSM API if every mirror is down) + the DEM tile
-export ATLASMITH_CONTACT="you@example.com"      # optional, for the User-Agent; never stored in the repo
+# 1. fetch: one Overpass query (falls back to the OSM API if every mirror is down), a boundary check
+#    and the DEM tiles; every Overpass response is cached in data/<id>/overpass/
+export ATLASMITH_CONTACT="you@example.com"      # required for Overpass; never stored in the repo
 ../.venv/bin/python fetch.py
+../.venv/bin/python assess.py                   # route continuity, named features, boundaries
 
-# 2. base map: hillshade, land-cover masks, contours, projected OSM geometry -> build/vof/
+# 2. base map: hillshade, land-cover masks, contours, projected OSM geometry, the route -> build/<id>/
 ../.venv/bin/python base.py
 
 # 3. art assets, once (Klein is gated: needs a Modal secret "huggingface" holding HF_TOKEN)
 cd ..
-modal run modal_app.py --only anchor --seeds 4               # anchor candidates -> assets/_candidates/
+modal run modal_app.py --only anchor --seeds 4               # anchor candidates -> styles/klein/_candidates/
 .venv/bin/python pipeline/pick.py anchor <seed>              # freeze the anchor
 modal run modal_app.py --seeds 3                             # the other nine, against the anchor
 .venv/bin/python pipeline/pick.py <name> <seed> [keep]       # freeze each; keep=0.6 trims texture edges
 cd pipeline
 
-# 4. composite: the 4500 x 5400 atlas page (build/vof/atlas.png) and parchment-free art for the tee
+# 4. composite: the 4500 x 5400 atlas page (build/<id>/<style>/atlas.png), parchment-free art for the tee,
+#    and both again with a blank cartouche for the studio
 ../.venv/bin/python composite.py
 ../.venv/bin/python composite.py --placeholders   # same page with code-drawn stand-in art, for the site's slider
 
-# 5. export: tee, poster, mockups, web previews, with print checks
+# 5. export: tee, poster, mockups, the studio's images, with print checks; then the site's manifest
 ../.venv/bin/python export.py
+../.venv/bin/python manifest.py
 ```
 
 The frozen assets are committed, so steps 1, 2, 4 and 5 reproduce the page without a GPU.

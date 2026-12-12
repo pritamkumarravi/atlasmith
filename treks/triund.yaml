@@ -1,0 +1,38 @@
+# Triund, above McLeod Ganj, Kangra, Himachal Pradesh. A short ridge walk under the Dhauladhar.
+id: triund
+name: Triund
+region: Kangra, Himachal Pradesh, India
+
+# data/triund/osm.json was fetched for the first-guess box [32.21, 76.29, 32.30, 76.40], widened; it covers this one.
+bbox: [32.22, 76.30, 32.30, 76.39]
+
+route:
+  via: [Dharamkot, Galu Devi, Triund, Snow line]
+  label: Dharamkot to Triund and on to the snow line, one way
+  description: Dharamkot → Galu Devi → Triund → Snow line
+trails: route
+
+cartouche:
+  title: Triund
+  subtitle: Dharamkot · Galu Devi · Triund · Himachal Pradesh   # place names as tagged in OSM
+
+labels:
+  show: [feature, towns, summits, lakes, rivers]
+  skip: [Cattle Watering Trough]
+  towns: [Dharamkot, Bhagsu, Naddi]
+  rivers:
+    Gaj Khad: gaj
+    Bhated Khad: bhated
+    Churan Khad: churan
+  feature:
+    text: TRIUND
+    osm_name: Triund
+    lonlat: [76.346, 32.266]
+    angle: 0
+
+landcover:
+  treeline: 2800                    # Triund's ridge top (about 2850 m) is open meadow
+  rockline: 3600
+  snowline: 4300
+dem_peaks:
+  min_ele: 3800
