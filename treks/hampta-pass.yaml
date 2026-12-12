@@ -33,6 +33,7 @@ labels:
   feature:
     text: HAMPTA  PASS
     osm_name: Hamta Pass Trek       # the route's own way name; the pass has no named node in OSM
+    note: The Hampta Pass label position is approximate. OpenStreetMap has no named node for the pass, so the label sits just south of the route's highest point (4285 m).
     lonlat: [77.352, 32.262]        # just south of the route's highest point, 4285 m at 77.3474, 32.2699
     angle: 0
 

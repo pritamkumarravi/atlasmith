@@ -30,8 +30,12 @@ def main():
         "id": REGION, "name": TREK["name"], "region": TREK["region"],
         "route": TREK["route"].get("description", ""),
         "distance_km": rt["km"],
-        "distance_note": f"{TREK['route']['label']}, {rt['km']} km measured on OpenStreetMap paths"
-                         + (f" ({rt['gap_km']} km of it bridges gaps in the OSM paths)" if rt["gap_km"] >= 0.05 else ""),   # snap gaps of a few metres are noise
+        # "Mapped trail": the length of the route as mapped in OSM, not an official trek length
+        "distance_note": " ".join(filter(None, [
+            f"Mapped trail: {rt['km']} km. {TREK['route']['label']}.",
+            TREK["route"].get("note"),
+            f"{rt['gap_km']} km of it bridges gaps in the OSM paths." if rt["gap_km"] >= 0.05 else None])),  # metre-scale snaps are noise
+        "label_notes": [n for n in [TREK.get("labels", {}).get("feature", {}).get("note")] if n],
         "bbox": [round(v, 4) for v in (S, W, N, E)],
         "thumb": img(f"{pre}_thumb.webp"),
     }

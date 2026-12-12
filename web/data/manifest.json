@@ -13,12 +13,13 @@
         30.78,
         79.7
       ],
-      "distance_note": "Pulna road head to Ghangaria and into the valley, one way, 16.2 km measured on OpenStreetMap paths",
+      "distance_note": "Mapped trail: 16.2 km. Pulna road head to Ghangaria and into the valley, one way. It starts at Pulna because OpenStreetMap has no path for the Govindghat to Pulna road.",
       "thumb": {
         "src": "img/vof_klein_thumb.webp",
         "w": 192,
         "h": 192
-      }
+      },
+      "label_notes": []
     },
     {
       "id": "hampta-pass",
@@ -26,7 +27,7 @@
       "region": "Kullu and Lahaul, Himachal Pradesh, India",
       "route": "Jobri → Chhika → Hampta Pass → Chhatru",
       "distance_km": 19.9,
-      "distance_note": "Jobri road head to Chhatru over the Hampta Pass, one way, 19.9 km measured on OpenStreetMap paths",
+      "distance_note": "Mapped trail: 19.9 km. Jobri road head to Chhatru over the Hampta Pass, one way.",
       "bbox": [
         32.1868,
         77.2,
@@ -37,7 +38,10 @@
         "src": "img/hampta-pass_klein_thumb.webp",
         "w": 192,
         "h": 192
-      }
+      },
+      "label_notes": [
+        "The Hampta Pass label position is approximate. OpenStreetMap has no named node for the pass, so the label sits just south of the route's highest point (4285 m)."
+      ]
     },
     {
       "id": "triund",
@@ -45,7 +49,7 @@
       "region": "Kangra, Himachal Pradesh, India",
       "route": "Dharamkot → Galu Devi → Triund → Snow line",
       "distance_km": 8.5,
-      "distance_note": "Dharamkot to Triund and on to the snow line, one way, 8.5 km measured on OpenStreetMap paths",
+      "distance_note": "Mapped trail: 8.5 km. Dharamkot to Triund and on to the snow line, one way.",
       "bbox": [
         32.2157,
         76.3,
@@ -56,7 +60,8 @@
         "src": "img/triund_klein_thumb.webp",
         "w": 192,
         "h": 192
-      }
+      },
+      "label_notes": []
     }
   ],
   "styles": [

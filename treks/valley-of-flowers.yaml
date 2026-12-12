@@ -16,6 +16,7 @@ route:
   via: [Pulna, Ghangaria, [79.625, 30.7265]]
   label: Pulna road head to Ghangaria and into the valley, one way
   description: Govindghat → Ghangaria → Valley of Flowers, with the Hemkund spur
+  note: It starts at Pulna because OpenStreetMap has no path for the Govindghat to Pulna road.
 trails: all                   # all: every OSM path is drawn as the trek route; route: only the matched route
 
 cartouche:

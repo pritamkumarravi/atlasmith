@@ -132,8 +132,7 @@
   function setRender() {
     const r = render(); if (!r) return;
     const s = styleOf(r.style);
-    if (state.resetOnSwitch) resetFields();
-    state.resetOnSwitch = true;
+    resetFields(false);       // a field you typed in keeps your text when you switch trek or style
     $("ba-after").src = r.preview.src; $("ba-after").width = r.preview.w; $("ba-after").height = r.preview.h;
     $("ba-after").alt = `After: the page with ${s.model} art.`;
     $("ba-before").src = r.before.src; $("ba-before").width = r.before.w; $("ba-before").height = r.before.h;
@@ -142,24 +141,32 @@
     const fr = r.full_res;
     $("dl-links").innerHTML = "";
     const li = document.createElement("li");
+    // No dead buttons: when a trek has no published print files, its download links are hidden and a note says so.
+    $("dl-tee").hidden = !fr;
     if (fr) {
       $("dl-tee").href = fr.tee;
+      $("tee-note").textContent = "Prints on any shirt colour. 4500 × 5400, about 35 MB. Uses the map's original title.";
       // tertiary: the full-resolution poster only (the tee has its own button under the mockup)
       li.innerHTML = `<a></a> <span></span>`;
       li.querySelector("a").href = fr.poster; li.querySelector("a").textContent = "Full-resolution poster";
       li.querySelector("span").textContent = "· 4800 × 6000 PNG, about 32 MB, with the map's original title";
     } else {
-      li.textContent = "Full-resolution print files for this trek are not published yet.";
+      li.textContent = "Full-resolution poster: not available yet for this trek. It comes with the v1.1 release.";
+      $("tee-note").textContent = "Tee art download: not available yet for this trek. It comes with the v1.1 release.";
     }
-    $("tee-dl").hidden = !fr;
     $("dl-links").appendChild(li);
     const t = state.m.treks.find((x) => x.id === state.trek);
-    if (state.m.treks.length > 1) $("trek-note").textContent = t.distance_note || "";
+    $("trek-note").textContent = t.distance_note || "";
     drawPreview(); drawTee(r);
   }
-  function resetFields() {
+  // edited: fields the visitor has typed in. Switching trek refills only the others; "Reset" refills all.
+  const edited = new Set();
+  function resetFields(all = true) {
     const c = render().cartouche;
-    $("f-title").value = c.title.default; $("f-sub").value = c.subtitle.default; $("f-date").value = c.date.default;
+    if (all) edited.clear();
+    [["f-title", c.title], ["f-sub", c.subtitle], ["f-date", c.date]].forEach(([id, spec]) => {
+      if (!edited.has(id)) $(id).value = spec.default;
+    });
   }
 
   // ---------- download ----------
@@ -222,8 +229,8 @@
     picker($("trek-list"), m.treks, state.trek, (id) => { state.trek = id; setRender(); }, (t, tag) => {
       const r = m.renders.find((x) => x.trek === t.id);
       return card(t.thumb ? t.thumb.src : r ? r.preview.src : "img/logo-mark.svg", t.name,
-        [t.region, t.distance_km ? `${t.distance_km} km` : null].filter(Boolean).join(" · "), tag);
-    }, $("trek-note"), "Only this trek is rendered so far. More are coming.");
+        [t.region, t.distance_km ? `Mapped trail: ${t.distance_km} km` : null].filter(Boolean).join(" · "), tag);
+    }, $("trek-note"), "");
     picker($("style-list"), m.styles, state.style, (id) => { state.style = id; setRender(); },
       (s, tag) => card(s.swatch_img.src, s.name, `Painted by ${s.model}`, tag), $("style-note"), "Only this style is painted so far. More are coming.");
     radioGroup($("shirt-list"), SHIRTS, state.shirt, (id) => {
@@ -240,9 +247,8 @@
       [s.name, s.model, s.engine, s.licence].forEach((v) => { tr.insertCell().textContent = v; });
     });
 
-    resetFields(); state.resetOnSwitch = false;
     setRender();
-    ["f-title", "f-sub", "f-date"].forEach((id) => $(id).addEventListener("input", drawPreview));
+    ["f-title", "f-sub", "f-date"].forEach((id) => $(id).addEventListener("input", () => { edited.add(id); drawPreview(); }));
     // the subtitle wraps on screen but is one line on the map, so Enter does not add a line break
     $("f-sub").addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
     $("f-reset").addEventListener("click", () => { resetFields(); drawPreview(); });

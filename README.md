@@ -43,6 +43,13 @@ Clear spelling typos in the OSM tags are overridden in each trek's config, `labe
 The valley label "VALLEY OF FLOWERS" is shortened from the park boundary's name, "Valley of Flowers National Park".
 "Uttarakhand" in the title subtitle is not taken from the OSM data.
 
+The Hampta Pass label position is approximate. OpenStreetMap has no named node for the pass, so the label sits just
+south of the route's highest point (4285 m on the DEM, at 77.3474 E, 32.2699 N). Its other labels are drawn as tagged.
+
+Trek distances are labelled "Mapped trail": the length of the matched route as mapped in OpenStreetMap, not an
+official trek length. The Valley of Flowers route starts at Pulna because OSM has no path for the Govindghat to
+Pulna road.
+
 ## Treks and styles
 
 Each trek is one config file, `treks/<slug>.yaml`: name, region, map box (south, west, north, east), the route rule,
